@@ -228,3 +228,9 @@ body.has-header-intranet-compact .q.container.comments.intranet-comments {
     color: #007eb1;
   }
 }
+
+[data-slot='popover-content'] div:has(> .person-pill) + div > div > div > span {
+  > span + span::before {
+    content: ', ';
+  }
+}

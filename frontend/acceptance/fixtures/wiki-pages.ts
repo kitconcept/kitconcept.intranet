@@ -37,11 +37,17 @@ export const TABLES = {
   },
 } as const;
 
-function apiConfig() {
+/** The REST API address and the Basic auth header of `user` (admin). */
+export function apiConfig({
+  username = 'admin',
+  password = 'secret',
+}: { username?: string; password?: string } = {}) {
   const hostname = process.env.BACKEND_HOST || '127.0.0.1';
   const siteId = process.env.SITE_ID || 'plone';
   const apiURL = process.env.API_PATH || `http://${hostname}:55001/${siteId}`;
-  const auth = Buffer.from('admin:secret', 'utf8').toString('base64');
+  const auth = Buffer.from(`${username}:${password}`, 'utf8').toString(
+    'base64',
+  );
   return { apiURL, authorization: `Basic ${auth}` };
 }
 

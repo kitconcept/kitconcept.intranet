@@ -26,6 +26,11 @@ describe('getTableFieldChoices', () => {
     expect(choices).toContainEqual(['Subject', 'Tags']);
   });
 
+  it("offers the intranet's metadata fields with their labels", () => {
+    const choices = getTableFieldChoices(intl);
+    expect(choices).toContainEqual(['last_change_note', 'Last change note']);
+  });
+
   it('leaves out the ignored fields', () => {
     const fields = getTableFieldChoices(intl).map(([field]) => field);
     ignoredTableFields.forEach((field) => expect(fields).not.toContain(field));
@@ -80,6 +85,15 @@ describe('normalizeColumn', () => {
       title: 'Tags',
       type: 'array',
       hideTitle: false,
+    });
+  });
+
+  it("takes label and type of the intranet's fields", () => {
+    expect(normalizeColumn('last_change_note')).toMatchObject({
+      id: 'last_change_note',
+      fields: ['last_change_note'],
+      title: 'Last change note',
+      type: 'string',
     });
   });
 

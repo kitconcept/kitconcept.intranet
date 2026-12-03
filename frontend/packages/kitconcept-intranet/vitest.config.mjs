@@ -13,6 +13,11 @@ const addonAliases = {
     __dirname,
     '../../core/packages/volto/node_modules/react-router-dom',
   ),
+  // Volto's, as the build resolves it for the add-on (#893)
+  'react-toastify': path.resolve(
+    __dirname,
+    '../../core/packages/volto/node_modules/react-toastify',
+  ),
   '@kitconcept/volto-light-theme': path.resolve(
     __dirname,
     'node_modules/@kitconcept/volto-light-theme/src',

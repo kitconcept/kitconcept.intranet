@@ -55,6 +55,7 @@ import { SearchResultInfo } from '@kitconcept/volto-solr/components/theme/SolrSe
 import { SearchTabs } from '@kitconcept/volto-solr/components/theme/SolrSearch/SearchTabs';
 import { SearchConditions } from '@kitconcept/volto-solr/components/theme/SolrSearch/SearchConditions';
 import {
+  extraConditionsWithSubject,
   queryStateFromParams,
   queryStateToParams,
 } from '@kitconcept/volto-solr/components/theme/SolrSearch/SearchQuery';
@@ -291,6 +292,10 @@ class SolrSearch extends Component {
     // in the workspace search dialog only (see OVERRIDE header).
     this.props.searchContent('', {
       ...params,
+      extra_conditions: extraConditionsWithSubject(
+        params.extra_conditions,
+        params.Subject,
+      ),
       sort_on: params.sort_on !== 'relevance' ? params.sort_on : '',
       b_start: (this.state.currentPage - 1) * config.settings.defaultPageSize,
       path_prefix: this.searchPathPrefix(params),

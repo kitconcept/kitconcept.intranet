@@ -49,6 +49,10 @@
  *    `tableAlign: 'center'`, set from the cell toolbar).
  *    https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/836
  *    @reekitconcept
+ *  - Register `MissingNodeLookupPlugin` (a lookup of a missing path no
+ *    longer serialises the whole document: large pastes froze the editor).
+ *    https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/893
+ *    @reekitconcept
  */
 
 import { KEYS, type Value, TrailingBlockPlugin } from 'platejs';
@@ -89,6 +93,7 @@ import { WikiTableCalcPlugin } from '@kitconcept/intranet/components/WikiTable/w
 import { WikiTableWidthPlugin } from '@kitconcept/intranet/components/WikiTable/wikiTableWidthPlugin';
 import { WikiTableCustomWidthPlugin } from '@kitconcept/intranet/components/WikiTable/wikiTableCustomWidth';
 import { WikiTableAlignPlugin } from '@kitconcept/intranet/components/WikiTable/wikiTableAlign';
+import { MissingNodeLookupPlugin } from '@kitconcept/intranet/components/WikiEditor/missingNodeLookupPlugin';
 
 import { discussionSlotRender } from '@kitconcept/volto-plate/plate/discussion-slot';
 import { CodeDrawingKit } from '@kitconcept/volto-plate/plate/plugins/code-drawing-kit';
@@ -118,6 +123,10 @@ const WikiSlashKit = overrideKitPlugin(
 );
 
 export const WikiEditorKit = [
+  // OVERRIDE (893): a lookup of a missing path doesn't serialise the
+  // document (Plate's list plugin made large pastes take 40 s)
+  MissingNodeLookupPlugin,
+
   // ...AIKit,
   ...BlockMenuKit,
 

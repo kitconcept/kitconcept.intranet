@@ -32,8 +32,17 @@ export type TableColumn = {
   rowHeader: boolean;
 };
 
-// Volto's catalog metadata registry, the columns of the folder contents view
-const volto_indexes: Record<string, { label: string; type: string }> = Indexes;
+// Catalog metadata columns the intranet backend adds to Volto's
+const intranetIndexes: Record<string, { label: string; type: string }> = {
+  last_change_note: { label: 'Last change note', type: 'string' },
+};
+
+// Volto's catalog metadata registry, the columns of the folder contents view,
+// and the intranet's
+const volto_indexes: Record<string, { label: string; type: string }> = {
+  ...Indexes,
+  ...intranetIndexes,
+};
 
 // Metadata fields of Volto's registry that editors cannot pick as columns
 export const ignoredTableFields: string[] = [
@@ -82,10 +91,15 @@ export const defaultTableFields: string[] = [
   'ModificationDate',
 ];
 
-// Header labels of the fixed columns, so that they get extracted for i18n
+// Header labels of the fixed columns and the intranet's metadata columns, so
+// that they get extracted for i18n
 defineMessages({
   contentType: { id: 'Content type', defaultMessage: 'Content type' },
   title: { id: 'Title', defaultMessage: 'Title' },
+  lastChangeNote: {
+    id: 'Last change note',
+    defaultMessage: 'Last change note',
+  },
 });
 
 export const getTableFieldChoices = (intl: IntlShape) =>

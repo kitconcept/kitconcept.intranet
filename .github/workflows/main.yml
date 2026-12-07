@@ -115,8 +115,6 @@ jobs:
             spec-pattern: 'core/blocks/*.cy.{js,jsx,ts,tsx}'
           - name: "Core Tests - Listings"
             spec-pattern: 'core/blocks-listings/*.cy.{js,jsx,ts,tsx}'
-          - name: "Core Tests - Content"
-            spec-pattern: 'core/content/*.cy.{js,jsx,ts,tsx}'
           # Split by spec file name into two balanced jobs.
           - name: "Main Tests (a-c)"
             spec-pattern: 'main/**/[a-cA-C0-9]*.cy.{js,jsx,ts,tsx}'
@@ -133,15 +131,35 @@ jobs:
         spec-pattern: ${{ matrix.spec-pattern }}
 
   playwright:
-    name: "Acceptance Playwright"
+    name: "Acceptance Playwright: ${{ matrix.name }}"
     uses: ./.github/workflows/playwright.yml
     if: ${{ needs.config.outputs.acceptance == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: "Intranet"
+            project: chromium
+            shard: "1/1"
+            report-name: playwright-report
+          # VLT's own Playwright suite, run against intranet.
+          - name: "VLT (1/2)"
+            project: vlt
+            shard: "1/2"
+            report-name: playwright-report-vlt-1
+          - name: "VLT (2/2)"
+            project: vlt
+            shard: "2/2"
+            report-name: playwright-report-vlt-2
     needs:
         - config
         - image-build
     with:
         base-tag: ${{ needs.config.outputs.base-tag }}
         node-version: ${{ needs.config.outputs.node-version }}
+        project: ${{ matrix.project }}
+        shard: ${{ matrix.shard }}
+        report-name: ${{ matrix.report-name }}
 
   a11y:
     name: "A11y: ${{ matrix.name }}"

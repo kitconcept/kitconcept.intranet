@@ -1,17 +1,40 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// VLT's Playwright suite, checked out by mrs-developer at the tag pinned in
+// mrs.developer.json.
+const VLT_TESTS = 'packages/volto-light-theme/frontend/acceptance/tests';
+
+// VLT tests that fail on intranet because the test is VLT-specific, not because
+// intranet is broken. Each one is to be fixed in VLT (or moved out of its shared
+// tests); remove the entry once the fixed VLT version is pinned. Until then, the
+// intranet Cypress copy of each test keeps covering it.
+const VLT_SKIPPED = [
+  // Uses News Item's `image` field; intranet's News Item has `preview_image_link`.
+  'As editor I am able to see the preview of uploading image',
+  // The login form helper uses `#login`/`#password`; intranet's form has no ids.
+  'Login Tests as a registered user I can log in',
+  'Logout Tests as a registered user I can log out',
+  // Asserts VLT's active navigation item in the mobile menu.
+  'Navigation menu menu hamburger',
+  // Intranet gives a small floating image the default container width.
+  'A small floating image gets the narrow container width',
+  // Opens the header search through a toggle; intranet's search is always open.
+  'Block Indexing Tests Index Text Block',
+  // Its selector also matches intranet's byline.
+  'Blocks Tests Handles unknown blocks',
+  // The query criterion is "Location" in VLT and "Path" in kitconcept.core.
+  'Summary listing should render default preview images',
+  'Should render Image gallery listing view',
+  'Listing block - Test Criteria: Location',
+];
+
+const escapeRegExp = (text: string) =>
+  text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 export default defineConfig({
   testDir: 'acceptance/tests',
   testMatch: ['**/*.{spec,test}.{ts,tsx}'],
   outputDir: 'playwright/results',
-  testIgnore: [
-    '**/node_modules/**',
-    '**/core/**',
-    '**/seven/**',
-    '**/aurora/**',
-    '**/packages/**',
-    '**/playwright/**',
-  ],
   // Disable parallel tests to avoid conflicts creating/deleting content
   workers: 1,
   // Fail the build on CI if you accidentally left test.only in the source code.
@@ -23,7 +46,8 @@ export default defineConfig({
     timeout: 10_000,
   },
   use: {
-    baseURL: 'http://localhost:3000',
+    // FRONTEND_URL is also what the shared login helpers read.
+    baseURL: process.env.FRONTEND_URL || 'http://localhost:3000',
     browserName: 'chromium',
     viewport: { width: 1440, height: 1000 },
     trace: 'retain-on-failure',
@@ -33,6 +57,26 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: [
+        '**/node_modules/**',
+        '**/core/**',
+        '**/seven/**',
+        '**/aurora/**',
+        '**/packages/**',
+        '**/playwright/**',
+      ],
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 1000 },
+      },
+    },
+    {
+      name: 'vlt',
+      testDir: VLT_TESTS,
+      outputDir: 'playwright/results/vlt',
+      grepInvert: new RegExp(VLT_SKIPPED.map(escapeRegExp).join('|')),
+      // Match VLT's own acceptance project settings.
+      timeout: 30_000,
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1440, height: 1000 },

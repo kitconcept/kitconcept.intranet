@@ -92,7 +92,7 @@ pnpm --dir frontend --filter @kitconcept/intranet test:acceptance:a11y-pages
 `frontend/playwright.config.ts` has three projects. They run serially (`workers: 1`) because tests can conflict while creating and deleting content.
 
 - `chromium`: the intranet's own tests, under `frontend/acceptance/tests`. Backend: `kitconcept.intranet.testing.ROBOT_TESTING` (`make acceptance-backend-dev-start`).
-- `vlt`: volto-light-theme's Playwright suite, from the VLT checkout that mrs-developer makes in `frontend/packages/volto-light-theme`. Same backend as `chromium`. VLT tests that do not apply to the intranet are listed in `VLT_SKIPPED`, each with the reason; do not copy VLT tests into this repository.
+- `vlt`: volto-light-theme's Playwright suite, from the VLT checkout that mrs-developer makes in `frontend/packages/volto-light-theme`. Same backend as `chromium`. Every VLT test runs except the few that check VLT's own design choices (`VLT_ONLY` in `frontend/playwright.config.ts`). VLT's `common/` tests are the contract every VLT distribution passes: fix a failure there in VLT, don't skip it here, and do not copy VLT tests into this repository.
 - `a11y`: accessibility of the intranet's example content (`frontend/acceptance/a11y`), for the blocks and content types that VLT's own accessibility tests do not cover. Backend: `kitconcept.intranet.testing.A11Y_TESTING` (`make -C backend acceptance-a11y-backend-start`).
 
 `FRONTEND_URL` sets the frontend URL (default `http://localhost:3000`), and `API_PATH` the backend URL that VLT's helpers use (default `http://127.0.0.1:55001/plone`).

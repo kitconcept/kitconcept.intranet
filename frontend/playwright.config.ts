@@ -4,41 +4,16 @@ import { defineConfig, devices } from '@playwright/test';
 // mrs.developer.json.
 const VLT_TESTS = 'packages/volto-light-theme/frontend/acceptance/tests';
 
-// VLT tests that fail on intranet because the test is VLT-specific, not because
-// intranet is broken. Each one is to be fixed in VLT (or moved out of its shared
-// tests); remove the entry once the fixed VLT version is pinned. Until then, the
-// intranet Cypress copy of each test keeps covering it.
-const VLT_SKIPPED = [
-  // Uses News Item's `image` field; intranet's News Item has `preview_image_link`.
-  'As editor I am able to see the preview of uploading image',
-  // The login form helper uses `#login`/`#password`; intranet's form has no ids.
-  'Login Tests as a registered user I can log in',
-  'Logout Tests as a registered user I can log out',
-  // Asserts VLT's active navigation item in the mobile menu.
-  'Navigation menu menu hamburger',
-  // VLT's width rule for floating images; the intranet keeps them at the
-  // default width on purpose (acceptance/tests/image-block-floating.test.ts).
-  // Moved to VLT's main/ tests in kitconcept/volto-light-theme#986.
-  'A small floating image gets the narrow container width',
-  // Opens the header search through a toggle; intranet's search is always open.
-  'Block Indexing Tests Index Text Block',
-  // Its selector also matches intranet's byline.
-  'Blocks Tests Handles unknown blocks',
-  // The query criterion is "Location" in VLT and "Path" in kitconcept.core.
-  'Summary listing should render default preview images',
-  'Should render Image gallery listing view',
-  'Listing block - Test Criteria: Location',
-  // On the production build, clicking the month select only focuses it; the
-  // test needs to open the menu with the keyboard (kitconcept/volto-light-theme#986).
-  'Recurrence widget Test Yearly recurrence',
-  // Flaky on slow CI runs: Volto renders the new Text block read-only while it
-  // is out of view, and the test does not scroll to it
-  // (kitconcept/volto-light-theme#986).
-  'Pressing Enter on a focused Text block opens Slate editor or block chooser',
+// VLT's own checks of its design choices, which the intranet makes differently
+// on purpose. Everything else in VLT's suite, `common/` above all, must pass
+// on the intranet unchanged; fix a failure there in VLT, don't skip it here.
+const VLT_ONLY = [
+  // VLT gives small and medium floating images the narrow width; the intranet
+  // keeps the default width (acceptance/tests/image-block-floating.test.ts).
+  'main/blocks-image-floating.test.ts',
+  // VLT's active item in the mobile menu.
+  'main/mobile-navigation.test.ts',
 ];
-
-const escapeRegExp = (text: string) =>
-  text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 export default defineConfig({
   testDir: 'acceptance/tests',
@@ -95,7 +70,7 @@ export default defineConfig({
       name: 'vlt',
       testDir: VLT_TESTS,
       outputDir: 'playwright/results/vlt',
-      grepInvert: new RegExp(VLT_SKIPPED.map(escapeRegExp).join('|')),
+      testIgnore: VLT_ONLY.map((file) => `**/${file}`),
       // Match VLT's own acceptance project settings.
       timeout: 30_000,
       use: {

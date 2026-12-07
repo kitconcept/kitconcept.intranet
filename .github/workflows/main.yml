@@ -113,8 +113,6 @@ jobs:
             spec-pattern: 'core/basic/*.cy.{js,jsx,ts,tsx}'
           - name: "Core Tests - Blocks"
             spec-pattern: 'core/blocks/*.cy.{js,jsx,ts,tsx}'
-          - name: "Core Tests - Listings"
-            spec-pattern: 'core/blocks-listings/*.cy.{js,jsx,ts,tsx}'
           # Split by spec file name into two balanced jobs.
           - name: "Main Tests (a-c)"
             spec-pattern: 'main/**/[a-cA-C0-9]*.cy.{js,jsx,ts,tsx}'

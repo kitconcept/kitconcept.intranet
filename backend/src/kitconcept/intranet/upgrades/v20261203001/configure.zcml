@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+  <genericsetup:upgradeSteps
+      profile="kitconcept.intranet:default"
+      source="20261120001"
+      destination="20261203001"
+      >
+    <genericsetup:upgradeDepends
+        title="Add the last_change_note catalog column"
+        import_steps="catalog"
+        />
+    <genericsetup:upgradeStep
+        title="Fill the last_change_note column of versioned content"
+        handler=".index_last_change_note"
+        />
+  </genericsetup:upgradeSteps>
+</configure>

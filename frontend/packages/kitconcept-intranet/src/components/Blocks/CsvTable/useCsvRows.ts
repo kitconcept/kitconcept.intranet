@@ -25,11 +25,35 @@ export type CsvState =
   | { status: 'error'; reason: 'request' | 'empty'; detail?: string }
   | { status: 'ready'; rows: string[][]; key: number };
 
-/** The download address of a file inside the intranet, or `null`. */
+/** A download view of a file field, bare at the end or with the field. */
+const DOWNLOAD_VIEW = /\/@@(download|display-file)(\/|$)/;
+
+/**
+ * The download address of a file inside the intranet, or `null`.
+ *
+ * `url` is the address of the File, or already one of its download
+ * addresses (`…/@@download/file`, possibly followed by the file name), as
+ * a pasted download link or the address plone.restapi resolves the stored
+ * `resolveuid` link to for a visitor who cannot edit the File. A download
+ * address is used as it is, a bare `…/@@download` gets the field `file`
+ * (the frontend forwards only `@@download/*` to the backend); any other
+ * address gets `/@@download/file`. Query and fragment are dropped.
+ *
+ * Ticket: https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/887
+ */
 export function csvDownloadUrl(url: string): string | null {
   if (!isInternalURL(url)) return null;
-  const path = flattenToAppURL(url).replace(/\/+$/, '');
-  return `${path}/@@download/file`;
+  const path = flattenToAppURL(url)
+    .replace(/[?#].*$/, '')
+    .replace(/\/+$/, '');
+  const view = path.match(DOWNLOAD_VIEW);
+  if (!view) {
+    return `${path}/@@download/file`;
+  } else if (view[2]) {
+    return path;
+  } else {
+    return `${path}/file`;
+  }
 }
 
 export function useCsvRows(url: string | undefined): CsvState {

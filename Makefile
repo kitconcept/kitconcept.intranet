@@ -320,6 +320,15 @@ acceptance-a11y-test: ## Open the a11y Playwright tests of the example content (
 ci-acceptance-a11y-test: ## Run the a11y Playwright tests of the example content
 	$(MAKE) -C "./frontend/" ci-acceptance-a11y-test
 
+## Visual regression tests
+.PHONY: visual-screenshots
+visual-screenshots: ## Check out (or update) the baseline screenshots of the example content
+	$(MAKE) -C "./frontend/" visual-screenshots
+
+.PHONY: visual-test
+visual-test: ## Compare the example content against the baseline screenshots
+	$(MAKE) -C "./frontend/" visual-test
+
 ## A11y tests with Containers
 .PHONY: acceptance-a11y-images-build
 acceptance-a11y-images-build: ## Build A11y frontend/backend images

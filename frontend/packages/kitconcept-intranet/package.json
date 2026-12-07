@@ -25,6 +25,7 @@
     "test:acceptance:a11y": "pnpm --dir ../.. exec playwright test -c playwright.config.ts --project chromium -g @a11y",
     "test:acceptance:a11y-pages": "pnpm --dir ../.. exec playwright test -c playwright.config.ts --project a11y",
     "test:acceptance:vlt": "pnpm --dir ../.. exec playwright test -c playwright.config.ts --project vlt",
+    "test:visual": "pnpm --dir ../.. exec playwright test -c playwright-visual.config.ts --project pages",
     "dry-release": "release-it --dry-run",
     "release": "release-it",
     "release-major-alpha": "release-it major --preRelease=alpha",

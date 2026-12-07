@@ -21,6 +21,5 @@ namespace Cypress {
       path?: string;
     }): Chainable<JQuery<HTMLElement>>;
     addNewBlock(value: string): Chainable<JQuery<HTMLElement>>;
-    matchImage(): Chainable<JQuery<HTMLElement>>;
   }
 }

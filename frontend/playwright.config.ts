@@ -16,7 +16,9 @@ const VLT_SKIPPED = [
   'Logout Tests as a registered user I can log out',
   // Asserts VLT's active navigation item in the mobile menu.
   'Navigation menu menu hamburger',
-  // Intranet gives a small floating image the default container width.
+  // VLT's width rule for floating images; the intranet keeps them at the
+  // default width on purpose (acceptance/tests/image-block-floating.test.ts).
+  // Moved to VLT's main/ tests in kitconcept/volto-light-theme#986.
   'A small floating image gets the narrow container width',
   // Opens the header search through a toggle; intranet's search is always open.
   'Block Indexing Tests Index Text Block',

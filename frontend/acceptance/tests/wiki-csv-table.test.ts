@@ -22,11 +22,13 @@ import {
   viewTable,
 } from '../fixtures/table';
 import {
-  SOMERSAULT_KEY,
+  MAIN_REGION,
+  PLATE_TYPE,
   apiConfig,
   createWikiPageWithValue,
   getContent,
   patchContent,
+  plateRegion,
 } from '../fixtures/wiki-pages';
 import { login } from './login';
 import { expect, test } from './test';
@@ -93,8 +95,8 @@ async function createPageWithStoredCsvBlock(
   await patchContent(page, contentPath, {
     blocks: {
       ...blocks,
-      [SOMERSAULT_KEY]: {
-        '@type': SOMERSAULT_KEY,
+      [MAIN_REGION]: {
+        '@type': PLATE_TYPE,
         value: [
           { type: 'title', children: [{ text: title }] },
           paragraph('Vor der Tabelle.'),
@@ -142,7 +144,7 @@ async function csvBlockUrlFor(
   });
   expect(response.ok()).toBeTruthy();
   const content = await response.json();
-  const block = content.blocks[SOMERSAULT_KEY].value.find(
+  const block = plateRegion(content.blocks)!.value.find(
     (node: { '@type'?: string }) => node['@type'] === 'csvtable',
   );
   const url: string = block.url;

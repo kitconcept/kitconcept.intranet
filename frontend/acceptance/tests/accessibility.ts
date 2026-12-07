@@ -7,6 +7,10 @@ type AccessibilityCheckOptions = {
   exclude?: SerialFrameSelector[];
   axeOptions?: RunOptions;
   disabledRules?: string[];
+  // Leave the content of iframes out of the scan. Embedded third-party pages
+  // (maps, other sites) are not ours to fix. The iframe element itself is
+  // still checked (for example, that it has a title).
+  skipIframeContent?: boolean;
 };
 
 export async function expectNoAccessibilityViolations(
@@ -25,6 +29,14 @@ export async function expectNoAccessibilityViolations(
 
   if (options.axeOptions) {
     builder.options(options.axeOptions);
+  }
+
+  if (options.skipIframeContent) {
+    // Set before `disableRules`: `options()` replaces the rules.
+    // axe's `iframes: false` is only honoured by a single `axe.run` in the
+    // page, which is what legacy mode does.
+    builder.options({ ...options.axeOptions, iframes: false });
+    builder.setLegacyMode(true);
   }
 
   if (options.disabledRules?.length) {

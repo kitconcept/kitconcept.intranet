@@ -85,10 +85,17 @@ Primary Playwright commands:
 ```sh
 pnpm --dir frontend --filter @kitconcept/intranet test:acceptance
 pnpm --dir frontend --filter @kitconcept/intranet test:acceptance:a11y
+pnpm --dir frontend --filter @kitconcept/intranet test:acceptance:vlt
+pnpm --dir frontend --filter @kitconcept/intranet test:acceptance:a11y-pages
 ```
 
-Playwright tests live under `frontend/acceptance/tests`.
-They run through `frontend/playwright.config.ts` and are configured serially (`workers: 1`) because tests can conflict while creating and deleting content.
+`frontend/playwright.config.ts` has three projects. They run serially (`workers: 1`) because tests can conflict while creating and deleting content.
+
+- `chromium`: the intranet's own tests, under `frontend/acceptance/tests`. Backend: `kitconcept.intranet.testing.ROBOT_TESTING` (`make acceptance-backend-dev-start`).
+- `vlt`: volto-light-theme's Playwright suite, from the VLT checkout that mrs-developer makes in `frontend/packages/volto-light-theme`. Same backend as `chromium`. Every VLT test runs except the few that check VLT's own design choices (`VLT_ONLY` in `frontend/playwright.config.ts`). VLT's `common/` tests are the contract every VLT distribution passes: fix a failure there in VLT, don't skip it here, and do not copy VLT tests into this repository.
+- `a11y`: accessibility of the intranet's example content (`frontend/acceptance/a11y`), for the blocks and content types that VLT's own accessibility tests do not cover. Backend: `kitconcept.intranet.testing.A11Y_TESTING` (`make -C backend acceptance-a11y-backend-start`).
+
+`FRONTEND_URL` sets the frontend URL (default `http://localhost:3000`), and `API_PATH` the backend URL that VLT's helpers use (default `http://127.0.0.1:55001/plone`).
 
 Fixtures for tests of the Plate editor live under `frontend/acceptance/fixtures`:
 
@@ -105,8 +112,6 @@ Legacy Cypress commands:
 ```sh
 make -C frontend acceptance-test
 make -C frontend ci-acceptance-test
-make -C frontend acceptance-a11y-test
-make -C frontend ci-acceptance-a11y-test
 ```
 
 Use the Cypress path mainly to maintain or debug existing legacy specs under `frontend/cypress/tests`.

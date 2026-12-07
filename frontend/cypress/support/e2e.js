@@ -5,6 +5,10 @@ import 'cypress-axe';
 import { setup, teardown } from '@plone/volto/cypress/support/reset-fixture';
 
 beforeEach(function () {
+  cy.setCookie('confirm_cookies', '1');
+  cy.setCookie('confirm_google', '1');
+  cy.setCookie('confirm_vimeo', '1');
+  cy.setCookie('confirm_youtube', '1');
   cy.log('Setting up API fixture');
   if (!Cypress.env('a11y')) {
     setup();

@@ -8,6 +8,10 @@
       name="watchers"
       />
   <adapter
+      factory=".change_note.last_change_note"
+      name="last_change_note"
+      />
+  <adapter
       factory=".tasks.review_state"
       name="review_state"
       />

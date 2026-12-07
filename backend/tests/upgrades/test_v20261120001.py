@@ -134,7 +134,7 @@ class TestUpgradeRestricted:
     def test_upgrade_grants_roles(self, permission: str, role: str):
         with api.env.adopt_user(SITE_OWNER_NAME):
             assert role not in roles_on(self.portal, permission)
-            self.setup_tool.upgradeProfile(DEFAULT_PROFILE)
+            self.setup_tool.upgradeProfile(DEFAULT_PROFILE, dest=DESTINATION)
             assert role in roles_on(self.portal, permission)
 
     def test_upgrade_bumps_versions(self):
@@ -169,7 +169,7 @@ class TestUpgradeNotRestricted:
     @pytest.mark.parametrize("permission", PERMISSIONS)
     def test_roles_not_granted(self, permission: str):
         with api.env.adopt_user(SITE_OWNER_NAME):
-            self.setup_tool.upgradeProfile(DEFAULT_PROFILE)
+            self.setup_tool.upgradeProfile(DEFAULT_PROFILE, dest=DESTINATION)
             roles = roles_on(self.portal, permission)
             assert not self.setup_tool.getProfileImportDate(
                 f"profile-{RESTRICTED_PROFILE}"

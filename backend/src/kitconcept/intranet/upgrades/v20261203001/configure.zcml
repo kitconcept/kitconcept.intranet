@@ -5,16 +5,15 @@
   <genericsetup:upgradeSteps
       profile="kitconcept.intranet:default"
       source="20261120001"
-      destination="20261126001"
+      destination="20261203001"
       >
     <genericsetup:upgradeDepends
-        title="Add Dashboard content type, dashboard_workflow and versioning"
-        import_profile="kitconcept.intranet:default"
-        import_steps="typeinfo workflow repositorytool"
+        title="Add the last_change_note catalog column"
+        import_steps="catalog"
         />
     <genericsetup:upgradeStep
-        title="Set the default layout of the Dashboard type"
-        handler="kitconcept.intranet.upgrades.set_dashboard_layout"
+        title="Fill the last_change_note column of versioned content"
+        handler=".index_last_change_note"
         />
   </genericsetup:upgradeSteps>
 </configure>

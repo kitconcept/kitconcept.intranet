@@ -116,7 +116,7 @@ Volto layout editor (`PATCH /@types/Dashboard`).
 `Dashboard.xml` intentionally doesn't set `model_source`: re-importing
 `typeinfo` would overwrite a layout edited through the web. The shipped layout
 is set by `kitconcept.intranet.upgrades.set_dashboard_layout`. It runs from the
-install handler and the `20261126001` upgrade step, and does nothing if the type
+install handler and the `20261207001` upgrade step, and does nothing if the type
 already has a `blocks` field.
 
 ## Related change to `PATCH /@types`

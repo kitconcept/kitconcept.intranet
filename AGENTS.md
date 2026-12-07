@@ -72,13 +72,7 @@ make -C frontend lint
 
 ## Acceptance Tests
 
-There are two acceptance-test paths in this repo:
-
-- Playwright: current and preferred
-- Cypress: legacy coverage kept for older tests and workflows
-
-Prefer Playwright for new acceptance coverage and when updating existing tests around active features.
-Cypress tests are considered legacy/obsolete and should only be extended when there is a concrete reason you cannot cover the scenario in Playwright yet.
+Acceptance tests are Playwright tests. The Cypress acceptance specs have all been ported or replaced by VLT's suite; only the Cypress visual specs under `frontend/cypress/tests/visual` are left, and no CI job runs them. Do not add Cypress tests.
 
 Primary Playwright commands:
 
@@ -104,17 +98,10 @@ Fixtures for tests of the Plate editor live under `frontend/acceptance/fixtures`
 - `wiki-tables.json`, `wiki-diff.json`: the wiki demo content, exported with `backend/scripts/export_acceptance_fixtures.py`. Re-run the script after changing the demo content.
 
 The backend is reset around every test, so each test creates the page it needs through the REST API.
+Shared helpers of the `chromium` tests: `content.ts` (`createContent`), `login.ts`, `backend.ts` (setup through the REST API: registry, users, images, persons, Solr, mail settings) and `editor.ts` (steps in the edit form: block chooser, object browser, select widgets, `save`).
+The Solr search tests need the acceptance Solr on `localhost:8983` (`make acceptance-solr-start`; in CI the `acceptance` compose profile starts it).
 Use `createWikiPageWithValue` or `createTablePage` for pages that a test saves in the editor: a page made by volto-plate's `createNativeBlocksPage` cannot be saved.
 Wait for the expected state (`expect.poll`, locator assertions) instead of fixed waits; tests must not be flaky.
-
-Legacy Cypress commands:
-
-```sh
-make -C frontend acceptance-test
-make -C frontend ci-acceptance-test
-```
-
-Use the Cypress path mainly to maintain or debug existing legacy specs under `frontend/cypress/tests`.
 
 ## Editing Rules
 

@@ -101,33 +101,6 @@ jobs:
       pages: write
       id-token: write
 
-  acceptance:
-    name: "Acceptance: ${{ matrix.name }}"
-    uses: ./.github/workflows/acceptance.yml
-    if: ${{ needs.config.outputs.acceptance == 'true' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: "Core Tests - Basic"
-            spec-pattern: 'core/basic/*.cy.{js,jsx,ts,tsx}'
-          - name: "Core Tests - Blocks"
-            spec-pattern: 'core/blocks/*.cy.{js,jsx,ts,tsx}'
-          # Split by spec file name into two balanced jobs.
-          - name: "Main Tests (a-c)"
-            spec-pattern: 'main/**/[a-cA-C0-9]*.cy.{js,jsx,ts,tsx}'
-          - name: "Main Tests (d-z)"
-            spec-pattern: 'main/**/[d-zD-Z]*.cy.{js,jsx,ts,tsx}'
-
-    needs:
-        - config
-        - image-build
-    with:
-        base-tag: ${{ needs.config.outputs.base-tag }}
-        node-version: ${{ needs.config.outputs.node-version }}
-        name: ${{ matrix.name }}
-        spec-pattern: ${{ matrix.spec-pattern }}
-
   playwright:
     name: "Acceptance Playwright: ${{ matrix.name }}"
     uses: ./.github/workflows/playwright.yml
@@ -136,10 +109,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: "Intranet"
+          - name: "Intranet (1/2)"
             project: chromium
-            shard: "1/1"
-            report-name: playwright-report
+            shard: "1/2"
+            report-name: playwright-report-1
+          - name: "Intranet (2/2)"
+            project: chromium
+            shard: "2/2"
+            report-name: playwright-report-2
           # Intranet's own example content, on the `a11y` backend.
           - name: "A11y"
             project: a11y
@@ -172,7 +149,6 @@ jobs:
     uses: ./.github/workflows/backend-release.yml
     needs:
         - config
-        - acceptance
         - playwright
         - backend
     with:
@@ -190,7 +166,6 @@ jobs:
     uses: ./.github/workflows/frontend-release.yml
     needs:
         - config
-        - acceptance
         - playwright
         - frontend
     with:
@@ -252,7 +227,6 @@ jobs:
     needs:
       - config
       - image-build
-      - acceptance
       - playwright
       - backend
       - frontend
@@ -265,7 +239,6 @@ jobs:
           echo '| --- | --- |' >> $GITHUB_STEP_SUMMARY
           echo '| config | ${{ needs.config.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| image-build | ${{ needs.image-build.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| acceptance | ${{ needs.acceptance.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| playwright | ${{ needs.playwright.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| frontend | ${{ needs.frontend.result }} |' >> $GITHUB_STEP_SUMMARY

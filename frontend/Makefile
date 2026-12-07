@@ -130,12 +130,12 @@ acceptance-frontend-prod-start: ## Start acceptance frontend in production mode
 	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone SITE_DEFAULT_LANGUAGE=en pnpm build && pnpm start:prod
 
 .PHONY: acceptance-test
-acceptance-test: ## Start Cypress in interactive mode
-	pnpm --filter @plone/volto exec cypress open --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern=$(CURRENT_DIR)'/cypress/tests/**/*.{js,jsx,ts,tsx},excludeSpecPattern='$(CURRENT_DIR)'/cypress/tests/{a11y,visual}*/**/*.{js,jsx,ts,tsx}'
+acceptance-test: ## Start the Playwright acceptance tests (intranet and VLT) in UI mode
+	pnpm exec playwright test --project chromium --project vlt --ui
 
 .PHONY: ci-acceptance-test
-ci-acceptance-test: ## Run cypress tests in headless mode for CI
-	pnpm --filter @plone/volto exec cypress run --config-file $(CURRENT_DIR)/cypress.config.js --config specPattern=$(CURRENT_DIR)'/cypress/tests/**/*.{js,jsx,ts,tsx},excludeSpecPattern='$(CURRENT_DIR)'/cypress/tests/{a11y,visual}*/**/*.{js,jsx,ts,tsx}'
+ci-acceptance-test: ## Run the Playwright acceptance tests (intranet and VLT) headless
+	pnpm exec playwright test --project chromium --project vlt
 
 ## Visual regression (on demand, e.g. around a volto-plate upgrade; not run in CI)
 ## Set FRONTEND_URL if the frontend doesn't run on http://localhost:3000.

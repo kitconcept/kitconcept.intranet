@@ -104,11 +104,6 @@ test-ci                              Run unit tests in CI
 storybook-start                      Start Storybook server on port 6006
 storybook-build                      Build Storybook
 start-backend-docker                 Starts a Docker-based backend for developing
-start-test-acceptance-frontend-dev   Start acceptance frontend in dev mode
-start-test-acceptance-frontend       Start acceptance frontend in prod mode
-start-test-acceptance-server         Start acceptance server
-test-acceptance                      Start Cypress in interactive mode
-test-acceptance-headless             Run cypress tests in headless mode for CI
 ```
 
 ### Development environment set up
@@ -165,27 +160,9 @@ Run unit tests.
 make test
 ```
 
-### Run Cypress tests
+### Acceptance and visual regression tests
 
-Run each of these steps in separate terminal sessions.
-
-In the first session, start the frontend in development mode.
-
-```shell
-make start-test-acceptance-frontend-dev
-```
-
-In the second session, start the backend acceptance server.
-
-```shell
-make start-test-acceptance-server
-```
-
-In the third session, start the Cypress interactive test runner.
-
-```shell
-make test-acceptance
-```
+They are Playwright tests. See "Acceptance Tests" in the repository's `AGENTS.md`.
 
 ## License
 

@@ -72,7 +72,7 @@ make -C frontend lint
 
 ## Acceptance Tests
 
-Acceptance tests are Playwright tests. The Cypress acceptance specs have all been ported or replaced by VLT's suite; only the Cypress visual specs under `frontend/cypress/tests/visual` are left, and no CI job runs them. Do not add Cypress tests.
+Acceptance and visual regression tests are Playwright tests. The repository has no Cypress tests anymore; do not add any.
 
 Primary Playwright commands:
 
@@ -102,6 +102,25 @@ Shared helpers of the `chromium` tests: `content.ts` (`createContent`), `login.t
 The Solr search tests need the acceptance Solr on `localhost:8983` (`make acceptance-solr-start`; in CI the `acceptance` compose profile starts it).
 Use `createWikiPageWithValue` or `createTablePage` for pages that a test saves in the editor: a page made by volto-plate's `createNativeBlocksPage` cannot be saved.
 Wait for the expected state (`expect.poll`, locator assertions) instead of fixed waits; tests must not be flaky.
+
+### Visual regression tests
+
+`frontend/playwright-visual.config.ts` has two projects:
+
+- `pages`: full-page screenshots of the intranet's example content (`frontend/acceptance/visual/pages`: blocks, listings and search, content types, homepage, typography, vertical spacing), in a desktop and a mobile viewport, as an anonymous user. Backend: `kitconcept.intranet.testing.A11Y_TESTING`, as for the `a11y` project. The baselines live in the [kitconcept/kitconcept-intranet-visual-regression](https://github.com/kitconcept/kitconcept-intranet-visual-regression) repository, checked out into `frontend/playwright/__screenshots__` (gitignored).
+- `wiki`: the wiki's native blocks and tables (`frontend/acceptance/visual/*.visual.ts`), a local before/after check around upgrades of volto-plate or Plone Aurora. Its baseline is local and machine-specific: `make -C frontend visual-baseline` before the upgrade, `make -C frontend visual-compare` after it.
+
+```sh
+make -C frontend visual-screenshots   # clone or update the baselines
+make -C frontend visual-test          # compare the example content
+make -C frontend visual-test-ui       # same, in Playwright's UI mode
+make -C frontend visual-report        # open the report, with the diffs
+```
+
+Baselines of the `pages` project are only made in CI, never locally: screenshots depend on the OS, fonts and browser build. Local runs allow 5% of the pixels to differ, CI 10 pixels.
+In CI, the "Visual Regression Tests" workflow (`.github/workflows/visual-regression.yml`) compares them nightly on `main`, or on any branch when started by hand, with the container images that the "Main" workflow built for that commit. A failing nightly run opens an issue labeled `vrt-nightly`.
+To accept an intended change, run the "Update VRT Screenshots" workflow (`.github/workflows/update-visual-regression-screenshots.yml`) on the branch, optionally limited to tests matching a `grep` pattern; it commits the new baselines to the baseline repository.
+Do not add the Storybook visual tests here: volto-light-theme has them for its components.
 
 ## Editing Rules
 

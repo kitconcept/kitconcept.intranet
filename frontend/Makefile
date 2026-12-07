@@ -137,18 +137,37 @@ acceptance-test: ## Start the Playwright acceptance tests (intranet and VLT) in 
 ci-acceptance-test: ## Run the Playwright acceptance tests (intranet and VLT) headless
 	pnpm exec playwright test --project chromium --project vlt
 
-## Visual regression (on demand, e.g. around a volto-plate upgrade; not run in CI)
+## Visual regression
 ## Set FRONTEND_URL if the frontend doesn't run on http://localhost:3000.
+VISUAL_REPOSITORY ?= https://github.com/kitconcept/kitconcept-intranet-visual-regression.git
+VISUAL_CONFIG = playwright-visual.config.ts
+
+.PHONY: visual-screenshots
+visual-screenshots: ## Check out (or update) the baseline screenshots of the example content
+	@if [ -d playwright/__screenshots__/.git ]; then \
+		git -C playwright/__screenshots__ pull --ff-only; \
+	else \
+		git clone --depth 1 $(VISUAL_REPOSITORY) playwright/__screenshots__; \
+	fi
+
+.PHONY: visual-test
+visual-test: ## Compare the example content against the baseline screenshots (A11Y_TESTING backend)
+	pnpm exec playwright test --config $(VISUAL_CONFIG) --project pages
+
+.PHONY: visual-test-ui
+visual-test-ui: ## Open the visual tests of the example content in Playwright's UI mode
+	pnpm exec playwright test --config $(VISUAL_CONFIG) --project pages --ui
+
 .PHONY: visual-baseline
-visual-baseline: ## Take the baseline screenshots of the wiki blocks and tables (before an upgrade)
-	pnpm exec playwright test --config playwright-visual.config.ts --update-snapshots=all
+visual-baseline: ## Take the local baseline screenshots of the wiki blocks and tables (before an upgrade)
+	pnpm exec playwright test --config $(VISUAL_CONFIG) --project wiki --update-snapshots=all
 
 .PHONY: visual-compare
-visual-compare: ## Compare the wiki blocks and tables against the baseline screenshots (after an upgrade)
-	pnpm exec playwright test --config playwright-visual.config.ts
+visual-compare: ## Compare the wiki blocks and tables against the local baseline screenshots (after an upgrade)
+	pnpm exec playwright test --config $(VISUAL_CONFIG) --project wiki
 
 .PHONY: visual-report
-visual-report: ## Open the report of the last visual comparison, with the diffs
+visual-report: ## Open the report of the last visual test run, with the diffs
 	pnpm exec playwright show-report playwright/visual-report
 
 ## A11y tests

@@ -109,14 +109,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: "Intranet (1/2)"
+          - name: "Intranet (1/3)"
             project: chromium
-            shard: "1/2"
+            shard: "1/3"
             report-name: playwright-report-1
-          - name: "Intranet (2/2)"
+          - name: "Intranet (2/3)"
             project: chromium
-            shard: "2/2"
+            shard: "2/3"
             report-name: playwright-report-2
+          - name: "Intranet (3/3)"
+            project: chromium
+            shard: "3/3"
+            report-name: playwright-report-3
           # Intranet's own example content, on the `a11y` backend.
           - name: "A11y"
             project: a11y
@@ -125,14 +129,18 @@ jobs:
             api-url: localhost:8080/plone
             report-name: playwright-report-a11y
           # VLT's own Playwright suite, run against intranet.
-          - name: "VLT (1/2)"
+          - name: "VLT (1/3)"
             project: vlt
-            shard: "1/2"
+            shard: "1/3"
             report-name: playwright-report-vlt-1
-          - name: "VLT (2/2)"
+          - name: "VLT (2/3)"
             project: vlt
-            shard: "2/2"
+            shard: "2/3"
             report-name: playwright-report-vlt-2
+          - name: "VLT (3/3)"
+            project: vlt
+            shard: "3/3"
+            report-name: playwright-report-vlt-3
     needs:
         - config
         - image-build

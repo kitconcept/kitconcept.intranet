@@ -21,6 +21,9 @@ export default defineConfig({
   outputDir: 'playwright/results',
   // Disable parallel tests to avoid conflicts creating/deleting content
   workers: 1,
+  // Tests still run one at a time (one worker), but CI's `--shard` then splits
+  // by test instead of by file, so the shards get the same number of tests.
+  fullyParallel: true,
   // Fail the build on CI if you accidentally left test.only in the source code.
   forbidOnly: !!process.env.CI,
   // Retry on CI only.

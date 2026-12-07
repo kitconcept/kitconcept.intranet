@@ -17,6 +17,46 @@ export function slug(path: string, prefix: string) {
 }
 
 /**
+ * Waits until the page stops changing. `networkidle` alone isn't enough on a
+ * slow machine (CI): after hydration, listing and search blocks query the
+ * catalog again and re-render their results, with new lazy images. So, until
+ * the page looks the same twice in a row a second apart: wait for the network,
+ * load every image eagerly (a full-page screenshot enlarges the viewport,
+ * which would otherwise start loading the lazy ones between the two shots of
+ * the stability check), and wait for the fonts.
+ */
+async function waitForSettledPage(page: Page) {
+  let previous = '';
+  const deadline = Date.now() + 30_000;
+  while (Date.now() < deadline) {
+    await page.waitForLoadState('networkidle');
+    const current = await page.evaluate(async () => {
+      const images = Array.from(document.images);
+      for (const image of images) image.loading = 'eager';
+      await Promise.all(
+        images.map((image) =>
+          image.complete
+            ? undefined
+            : new Promise((resolve) => {
+                image.addEventListener('load', resolve, { once: true });
+                image.addEventListener('error', resolve, { once: true });
+              }),
+        ),
+      );
+      await document.fonts.ready;
+      return JSON.stringify([
+        document.documentElement.scrollHeight,
+        images.map((image) => image.currentSrc),
+      ]);
+    });
+    if (current === previous) return;
+    previous = current;
+    await page.waitForTimeout(1_000);
+  }
+  throw new Error('The page kept changing for 30s');
+}
+
+/**
  * Opens `path` and compares the whole page with the baseline `name`.
  * Embedded third-party content (videos, maps) is masked: it changes on its
  * own and is not ours.
@@ -28,24 +68,7 @@ export async function expectPageScreenshot(
 ) {
   await page.goto(path, { waitUntil: 'networkidle' });
   await expect(page.locator('#main')).toBeVisible();
-  // A full-page screenshot enlarges the viewport, which starts loading the
-  // lazy images below the fold while it compares two shots: load them all
-  // first, so the page is stable.
-  await page.evaluate(async () => {
-    const images = Array.from(document.images);
-    for (const image of images) image.loading = 'eager';
-    await Promise.all(
-      images.map((image) =>
-        image.complete
-          ? undefined
-          : new Promise((resolve) => {
-              image.addEventListener('load', resolve, { once: true });
-              image.addEventListener('error', resolve, { once: true });
-            }),
-      ),
-    );
-    await document.fonts.ready;
-  });
+  await waitForSettledPage(page);
   // Move the pointer away, so hover styles don't leak into the screenshot.
   await page.mouse.move(0, 0);
   await expect(page).toHaveScreenshot(name, {

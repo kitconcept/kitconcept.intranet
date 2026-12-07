@@ -118,7 +118,7 @@ make -C frontend visual-report        # open the report, with the diffs
 ```
 
 Baselines of the `pages` project are only made in CI, never locally: screenshots depend on the OS, fonts and browser build. Local runs allow 5% of the pixels to differ, CI 10 pixels.
-In CI, the "Visual Regression Tests" workflow (`.github/workflows/visual-regression.yml`) compares them nightly on `main`, or on any branch when started by hand, with the container images that the "Main" workflow built for that commit. A failing nightly run opens an issue labeled `vrt-nightly`.
+In CI, the "Visual Regression Tests" workflow (`.github/workflows/visual-regression.yml`) compares them nightly on `main`, or on any branch when started by hand, with the container images that the "Main" workflow built for that commit. A failing run lists the failing tests in its summary and keeps the screenshots and diffs as the `visual-regression-results` artifact.
 To accept an intended change, run the "Update VRT Screenshots" workflow (`.github/workflows/update-visual-regression-screenshots.yml`) on the branch, optionally limited to tests matching a `grep` pattern; it commits the new baselines to the baseline repository.
 Do not add the Storybook visual tests here: volto-light-theme has them for its components.
 

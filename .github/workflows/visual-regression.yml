@@ -14,9 +14,10 @@ name: Visual Regression Tests
 # backend with the example content and the production frontend. Start it on a
 # commit whose "Main" run built the images.
 #
-# When a nightly run (or a manual run on main) fails, the "Report nightly
-# result" job opens an issue labeled "vrt-nightly", or comments on the open
-# one. When such a run passes again, it closes the issue.
+# A failing run is the report: its summary lists the failing tests, and the
+# `visual-regression-results` artifact has the screenshots, diffs and the HTML
+# report. (Issues are disabled in this repository.) GitHub emails a failed
+# scheduled run only to whoever last changed the cron line.
 on:
   schedule:
     - cron: "0 3 * * *"
@@ -104,6 +105,32 @@ jobs:
         run: pnpm exec playwright test --config playwright-visual.config.ts --project pages --reporter=list,html,json
         working-directory: ./frontend
 
+      - name: Summary
+        if: failure()
+        working-directory: ./frontend
+        run: |
+          report=playwright/visual-json/results.json
+          {
+            echo "## Visual regression tests failed"
+            echo
+            if [ -f "$report" ]; then
+              # A spec is "ok": false when it still failed after its retries.
+              failing=$(jq -r '.. | objects | select(has("specs")) | .specs[]
+                | select(.ok == false) | "- `\(.file)` › \(.title)"' "$report")
+              if [ -n "$failing" ]; then
+                echo "Failing tests:"
+                echo
+                echo "$failing"
+              else
+                echo "No failing tests in the results: the run failed before or outside the tests. See the log."
+              fi
+            else
+              echo "The tests didn't run. See the log."
+            fi
+            echo
+            echo "Screenshots, diffs and the HTML report are in the \`visual-regression-results\` artifact. If the changes are intended, run the \"Update VRT Screenshots\" workflow."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
@@ -113,84 +140,3 @@ jobs:
             frontend/playwright/visual-report/
             frontend/playwright/visual-json/
           retention-days: 15
-
-  # Makes the nightly result visible to the team: GitHub only emails a failed
-  # scheduled run to whoever last changed the cron line. Runs started by hand
-  # on other branches don't report.
-  report:
-    name: Report nightly result
-    needs: visual-regression
-    if: ${{ !cancelled() && (github.event_name == 'schedule' || github.ref == 'refs/heads/main') }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      issues: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-      LABEL: vrt-nightly
-      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-    steps:
-      - name: Download the test results
-        if: needs.visual-regression.result == 'failure'
-        # The artifact is missing when the run failed before the tests ran.
-        continue-on-error: true
-        uses: actions/download-artifact@v8
-        with:
-          name: visual-regression-results
-          path: results
-
-      - name: Open or update the failure issue
-        if: needs.visual-regression.result == 'failure'
-        run: |
-          gh label create "$LABEL" --force --color D93F0B \
-            --description "The nightly visual regression tests are failing"
-
-          # A spec is "ok": false when it still failed after its retries.
-          failing=""
-          report=results/visual-json/results.json
-          if [ -f "$report" ]; then
-            failing=$(jq -r '.. | objects | select(has("specs")) | .specs[]
-              | select(.ok == false) | "- `\(.file)` › \(.title)"' "$report")
-          fi
-          count=$(printf '%s' "$failing" | grep -c . || true)
-          if [ "$count" -gt 100 ]; then
-            failing="$(printf '%s\n' "$failing" | head -n 100)"$'\n'"- … and $((count - 100)) more"
-          fi
-          if [ "$count" -eq 0 ]; then
-            failing="No failing tests were found in the results: the run probably failed before or outside the tests. See the run log."
-          else
-            failing="Failing tests ($count):"$'\n\n'"$failing"
-          fi
-
-          {
-            echo "The nightly visual regression tests failed on $(date -u +%Y-%m-%d)."
-            echo
-            echo "Run: $RUN_URL"
-            echo
-            echo "Screenshots, diffs and the HTML report are in the \`visual-regression-results\` artifact of [the run]($RUN_URL#artifacts)."
-            echo
-            echo "$failing"
-          } > body.md
-
-          issue=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')
-          if [ -n "$issue" ]; then
-            gh issue comment "$issue" --body-file body.md
-          else
-            {
-              cat body.md
-              echo
-              echo "The \"Visual Regression Tests\" workflow comments here on every failing nightly run, and closes this issue when the tests pass again. To update the baselines, run the \"Update VRT Screenshots\" workflow."
-            } > issue.md
-            gh issue create --title "Nightly visual regression tests are failing" \
-              --label "$LABEL" --body-file issue.md
-          fi
-
-      - name: Close the failure issue
-        if: needs.visual-regression.result == 'success'
-        run: |
-          issue=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq '.[0].number // empty')
-          if [ -n "$issue" ]; then
-            gh issue close "$issue" \
-              --comment "The nightly visual regression tests pass again on $(date -u +%Y-%m-%d): $RUN_URL"
-          fi

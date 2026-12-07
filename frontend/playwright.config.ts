@@ -26,6 +26,9 @@ const VLT_SKIPPED = [
   'Summary listing should render default preview images',
   'Should render Image gallery listing view',
   'Listing block - Test Criteria: Location',
+  // On the production build, clicking the month select only focuses it; the
+  // test needs to open the menu with the keyboard (kitconcept/volto-light-theme#986).
+  'Recurrence widget Test Yearly recurrence',
 ];
 
 const escapeRegExp = (text: string) =>

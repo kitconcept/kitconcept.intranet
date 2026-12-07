@@ -145,7 +145,9 @@ test.describe('Notification center', () => {
     await expect(
       items.nth(1).getByRole('link', { name: 'View changes' }),
     ).toHaveAttribute('href', '/onboarding/historyview');
-    await expect(items.nth(2)).toContainText('Ben Colleague liked Travel policy');
+    await expect(items.nth(2)).toContainText(
+      'Ben Colleague liked Travel policy',
+    );
     await expect(view.getByRole('heading', { name: 'Today' })).toBeVisible();
 
     await items.nth(2).getByRole('button', { name: 'Mark as read' }).click();
@@ -209,7 +211,9 @@ test.describe('Notification center', () => {
     await expect(bell(page)).toHaveAccessibleName('Notifications');
   });
 
-  test('anonymous users see no bell and are sent to login', async ({ page }) => {
+  test('anonymous users see no bell and are sent to login', async ({
+    page,
+  }) => {
     await page.goto('/');
     await expect(page.locator('.notification-bell')).toHaveCount(0);
 

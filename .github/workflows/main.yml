@@ -142,6 +142,13 @@ jobs:
             project: chromium
             shard: "1/1"
             report-name: playwright-report
+          # Intranet's own example content, on the `a11y` backend.
+          - name: "A11y"
+            project: a11y
+            shard: "1/1"
+            test-profile: a11y
+            api-url: localhost:8080/plone
+            report-name: playwright-report-a11y
           # VLT's own Playwright suite, run against intranet.
           - name: "VLT (1/2)"
             project: vlt
@@ -160,34 +167,8 @@ jobs:
         project: ${{ matrix.project }}
         shard: ${{ matrix.shard }}
         report-name: ${{ matrix.report-name }}
-
-  a11y:
-    name: "A11y: ${{ matrix.name }}"
-    uses: ./.github/workflows/acceptance.yml
-    if: ${{ needs.config.outputs.acceptance == 'true' }}
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          # Split by spec file name into two balanced jobs.
-          # gridListingBlock alone takes 1-2 minutes, so it goes in the smaller group.
-          - name: "Tests (a-g)"
-            api-url: 'localhost:8080/plone'
-            spec-pattern: 'a11y/**/[a-gA-G0-9]*.cy.{js,jsx,ts,tsx}'
-          - name: "Tests (h-z)"
-            api-url: 'localhost:8080/plone'
-            spec-pattern: 'a11y/**/[h-zH-Z]*.cy.{js,jsx,ts,tsx}'
-
-    needs:
-        - config
-        - image-build
-    with:
-        base-tag: ${{ needs.config.outputs.base-tag }}
-        node-version: ${{ needs.config.outputs.node-version }}
-        name: ${{ matrix.name }}
-        api-url: ${{ matrix.api-url }}
-        spec-pattern: ${{ matrix.spec-pattern }}
-        test-profile: a11y
+        test-profile: ${{ matrix.test-profile || 'acceptance' }}
+        api-url: ${{ matrix.api-url || 'localhost:55001/plone' }}
 
   backend-release:
     uses: ./.github/workflows/backend-release.yml
@@ -195,7 +176,6 @@ jobs:
         - config
         - acceptance
         - playwright
-        - a11y
         - backend
     with:
       base-tag: ${{ needs.config.outputs.base-tag }}
@@ -214,7 +194,6 @@ jobs:
         - config
         - acceptance
         - playwright
-        - a11y
         - frontend
     with:
       base-tag: ${{ needs.config.outputs.base-tag }}
@@ -277,7 +256,6 @@ jobs:
       - image-build
       - acceptance
       - playwright
-      - a11y
       - backend
       - frontend
       - deploy
@@ -291,7 +269,6 @@ jobs:
           echo '| image-build | ${{ needs.image-build.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| acceptance | ${{ needs.acceptance.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| playwright | ${{ needs.playwright.result }} |' >> $GITHUB_STEP_SUMMARY
-          echo '| a11y | ${{ needs.a11y.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| frontend | ${{ needs.frontend.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| deploy | ${{ needs.deploy.result }} |' >> $GITHUB_STEP_SUMMARY

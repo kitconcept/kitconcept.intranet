@@ -165,12 +165,13 @@ acceptance-a11y-frontend-prod-start: ## Start a11y acceptance frontend in prod m
 	pnpm build && pnpm start:prod
 
 .PHONY: acceptance-a11y-test
-acceptance-a11y-test: ## Start a11y Cypress in interactive mode
-	CYPRESS_a11y=1 CYPRESS_API_PATH=http://localhost:8080/plone pnpm exec cypress open specPattern=$(CURRENT_DIR)'/cypress/tests/a11y/**/*.{js,jsx,ts,tsx}'
+acceptance-a11y-test: ## Open the a11y Playwright tests of the example content (UI mode)
+	pnpm exec playwright test --project a11y --ui
 
 .PHONY: ci-acceptance-a11y-test
-ci-acceptance-a11y-test: ## Run a11y cypress tests in headless mode for CI
-	CYPRESS_a11y=1 CYPRESS_API_PATH=http://localhost:8080/plone pnpm exec cypress run --config specPattern=$(CURRENT_DIR)'/cypress/tests/a11y/**/*.{js,jsx,ts,tsx}'
+ci-acceptance-a11y-test: ## Run the a11y Playwright tests of the example content
+	pnpm exec playwright test --project a11y
+
 
 ## Image Build
 .PHONY: build-image

@@ -71,6 +71,18 @@ export default defineConfig({
       },
     },
     {
+      // Accessibility of the intranet's own example content. Needs a backend
+      // with that content (A11Y_TESTING locally, the `a11y` profile in CI).
+      name: 'a11y',
+      testDir: 'acceptance/a11y',
+      outputDir: 'playwright/results/a11y',
+      timeout: 30_000,
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 1000 },
+      },
+    },
+    {
       name: 'vlt',
       testDir: VLT_TESTS,
       outputDir: 'playwright/results/vlt',

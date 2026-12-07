@@ -27,6 +27,11 @@ on:
         required: false
         type: string
         default: "1/1"
+      api-url:
+        description: Backend URL to wait for before running the tests
+        required: false
+        type: string
+        default: localhost:55001/plone
       report-name:
         description: Name of the uploaded results artifact (unique per job)
         required: false
@@ -84,7 +89,7 @@ jobs:
             BASE_TAG=${{ inputs.base-tag }} COMPOSE_PROFILES=${{ inputs.test-profile }} make ci-containers-start &
 
           wait-on: |
-            http-get://localhost:55001/plone
+            http-get://${{ inputs.api-url }}
             http://localhost:3000
 
           tail: true # true = stderr,stdout

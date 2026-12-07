@@ -290,9 +290,7 @@ class TestCreateTableDemoPages:
             assert page.portal_type == "WikiPage"
             assert page.title == page_title
             assert page.blocks_layout["items"] == [wiki_content.TITLE_BLOCK_ID]
-            assert (
-                len(tables(page.blocks["main"]["value"])) == TABLES[page_id]
-            )
+            assert len(tables(page.blocks["main"]["value"])) == TABLES[page_id]
 
     def test_is_idempotent(self, workspace):
         assert table_demo.create_table_demo_pages(self.portal) == 0

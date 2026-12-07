@@ -31,6 +31,10 @@ const VLT_SKIPPED = [
   // On the production build, clicking the month select only focuses it; the
   // test needs to open the menu with the keyboard (kitconcept/volto-light-theme#986).
   'Recurrence widget Test Yearly recurrence',
+  // Flaky on slow CI runs: Volto renders the new Text block read-only while it
+  // is out of view, and the test does not scroll to it
+  // (kitconcept/volto-light-theme#986).
+  'Pressing Enter on a focused Text block opens Slate editor or block chooser',
 ];
 
 const escapeRegExp = (text: string) =>

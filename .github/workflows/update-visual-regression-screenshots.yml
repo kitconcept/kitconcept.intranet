@@ -1,0 +1,180 @@
+name: Update VRT Screenshots
+
+# Regenerates the baseline screenshots of the visual regression tests (the
+# `pages` project of frontend/playwright-visual.config.ts) and pushes them to
+# the kitconcept/kitconcept-intranet-visual-regression repository.
+#
+# Run it on the default branch to accept intended changes reported by the
+# nightly check, or on a feature branch to prepare baselines before merging.
+# Like the "Visual Regression Tests" workflow, it uses the container images
+# that the "Main" workflow built for the commit.
+#
+# Security model:
+# - Manual trigger only (`workflow_dispatch` requires write access to this
+#   repository).
+# - The job runs in the `visual-regression` environment. Configure it with
+#   required reviewers, so every run is approved before it gets the key.
+# - `VRT_DEPLOY_KEY` is an environment secret: the private half of a deploy key
+#   with write access to kitconcept/kitconcept-intranet-visual-regression only.
+# - This repository's own token stays read-only.
+on:
+  workflow_dispatch:
+    inputs:
+      grep:
+        description: "Only update tests whose title matches this pattern (empty for all)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  # Keep in sync with the default of config.yml.
+  NODE_VERSION: 24.x
+  COMPOSE_PROFILES: a11y
+  AUTHOR_NAME: "github-actions[bot]"
+  AUTHOR_EMAIL: "41898282+github-actions[bot]@users.noreply.github.com"
+
+jobs:
+  update-screenshots:
+    name: Update visual regression screenshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: visual-regression
+
+    # One update at a time, repository-wide: baselines are shared by branches.
+    concurrency:
+      group: visual-regression-screenshots
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Checkout visual regression baselines
+        uses: actions/checkout@v7
+        with:
+          repository: kitconcept/kitconcept-intranet-visual-regression
+          ref: main
+          path: frontend/playwright/__screenshots__
+          ssh-key: ${{ secrets.VRT_DEPLOY_KEY }}
+
+      # Same tag as config.yml computes for the "Main" workflow.
+      - name: Compute the image tag
+        run: echo "BASE_TAG=sha-$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Load images needed for the visual tests
+        run: make ci-images-load
+
+      - name: Use Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Enable corepack
+        run: npm i -g corepack@latest && corepack enable
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - uses: actions/cache@v6
+        name: Setup pnpm cache
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: make frontend-install
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+        working-directory: ./frontend
+
+      - uses: JarvusInnovations/background-action@v2
+        name: Start Servers
+        with:
+          run: |
+            make ci-containers-start &
+          wait-on: |
+            http-get://localhost:8080/plone
+            http://localhost:3000
+          tail: true
+          log-output-resume: stderr
+          wait-for: 10m
+          log-output: stderr,stdout
+          log-output-if: failure
+
+      - name: Update visual regression screenshots
+        working-directory: ./frontend
+        env:
+          GREP: ${{ inputs.grep }}
+        run: |
+          if [ -n "$GREP" ]; then
+            pnpm exec playwright test --config playwright-visual.config.ts --project pages --update-snapshots=all --pass-with-no-tests --grep "$GREP"
+          else
+            pnpm exec playwright test --config playwright-visual.config.ts --project pages --update-snapshots=all
+          fi
+
+      - name: Check for changes
+        id: changes
+        working-directory: frontend/playwright/__screenshots__
+        run: |
+          CHANGED_FILES=$(git status --porcelain | awk '{print $2}')
+          if [ -n "$CHANGED_FILES" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "files<<EOF"
+              echo "$CHANGED_FILES"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push the new baselines
+        if: steps.changes.outputs.changed == 'true'
+        working-directory: frontend/playwright/__screenshots__
+        env:
+          SOURCE_REPO: ${{ github.repository }}
+          SOURCE_REF: ${{ github.ref_name }}
+          SOURCE_SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+          ACTOR_ID: ${{ github.actor_id }}
+        run: |
+          git config user.name "$AUTHOR_NAME"
+          git config user.email "$AUTHOR_EMAIL"
+          git add -A
+          git commit -m "Update screenshots from $SOURCE_REPO@${SOURCE_SHA::9} ($SOURCE_REF)" \
+            -m "Co-authored-by: $ACTOR <$ACTOR_ID+$ACTOR@users.noreply.github.com>"
+          git push origin HEAD:main
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-regression-update-results
+          path: frontend/playwright/visual-results/
+          retention-days: 15
+
+      - name: Summary
+        env:
+          CHANGED: ${{ steps.changes.outputs.changed }}
+          FILES: ${{ steps.changes.outputs.files }}
+          SOURCE_REF: ${{ github.ref_name }}
+        run: |
+          if [ "$CHANGED" = "true" ]; then
+            {
+              echo "### Visual regression screenshots updated from \`$SOURCE_REF\`"
+              echo
+              echo '```'
+              echo "$FILES"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### Screenshots already up to date" >> "$GITHUB_STEP_SUMMARY"
+          fi

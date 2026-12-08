@@ -190,6 +190,12 @@ services:
     profiles: ["acceptance"]
     environment:
       RAZZLE_INTERNAL_API_PATH: http://backend-acceptance:55001/plone
+      # The URL the tests open. Without RAZZLE_API_PATH, Volto takes the public
+      # URL from the Host header of each request and keeps the last one, so a
+      # request to 127.0.0.1:3000 (e.g. a health check) makes it render content
+      # links as absolute, external links. The server still uses
+      # RAZZLE_INTERNAL_API_PATH to reach the backend.
+      RAZZLE_API_PATH: http://localhost:3000
       SITE_DEFAULT_LANGUAGE: en
     depends_on:
       - backend-acceptance
@@ -199,6 +205,12 @@ services:
     profiles: ["a11y"]
     environment:
       RAZZLE_INTERNAL_API_PATH: http://backend-a11y:8080/plone
+      # The URL the tests open. Without RAZZLE_API_PATH, Volto takes the public
+      # URL from the Host header of each request and keeps the last one, so a
+      # request to 127.0.0.1:3000 (e.g. a health check) makes it render content
+      # links as absolute, external links. The server still uses
+      # RAZZLE_INTERNAL_API_PATH to reach the backend.
+      RAZZLE_API_PATH: http://localhost:3000
     depends_on:
       - backend-a11y
 

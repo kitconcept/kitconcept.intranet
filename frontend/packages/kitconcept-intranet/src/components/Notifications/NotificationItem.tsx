@@ -2,18 +2,33 @@ import type React from 'react';
 import { useIntl } from 'react-intl';
 import { Link } from 'react-router-dom';
 import { Button } from 'react-aria-components';
-import { Check, Heart, Pencil, Workflow } from 'lucide-react';
+import {
+  CalendarClock,
+  Check,
+  Heart,
+  MessageSquare,
+  Pencil,
+  UserCheck,
+  Workflow,
+} from 'lucide-react';
 import cx from 'classnames';
 import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 import VoltoRelativeDate from '@plone/volto/components/theme/FormattedDate/FormattedRelativeDate';
-import { messages, type Notification } from './helpers';
+import { messages, reasonMessages, type Notification } from './helpers';
 
 // The JS component's inferred props mark every prop as required.
 const FormattedRelativeDate = VoltoRelativeDate as React.ComponentType<{
   date: string;
 }>;
 
-const icons = { like: Heart, modified: Pencil, transition: Workflow };
+const icons = {
+  like: Heart,
+  modified: Pencil,
+  transition: Workflow,
+  review_due: CalendarClock,
+  review_delegated: UserCheck,
+  feedback: MessageSquare,
+};
 
 type Props = {
   item: Notification;
@@ -52,19 +67,24 @@ export default function NotificationItem({
       </span>
       <div className="notification-body">
         <p className="notification-text">
-          {intl.formatMessage(messages[item.type], {
-            actor: <strong key="actor">{item.actor.fullname}</strong>,
-            title: (
-              <Link key="title" to={url} onClick={follow}>
-                {item.title}
-              </Link>
-            ),
-            state: (
-              <strong key="state">
-                {item.review_state_title ?? item.review_state}
-              </strong>
-            ),
-          })}
+          {intl.formatMessage(
+            item.type === 'feedback' && !item.actor
+              ? messages.feedbackAnonymous
+              : messages[item.type],
+            {
+              actor: <strong key="actor">{item.actor?.fullname}</strong>,
+              title: (
+                <Link key="title" to={url} onClick={follow}>
+                  {item.title}
+                </Link>
+              ),
+              state: (
+                <strong key="state">
+                  {item.review_state_title ?? item.review_state}
+                </strong>
+              ),
+            },
+          )}
         </p>
         <p className="notification-meta">
           <FormattedRelativeDate date={item.created} />
@@ -79,7 +99,9 @@ export default function NotificationItem({
           {!compact && (
             <>
               {' · '}
-              {intl.formatMessage(messages.reasonAuthor)}
+              {intl.formatMessage(
+                reasonMessages[item.type] ?? messages.reasonAuthor,
+              )}
             </>
           )}
         </p>

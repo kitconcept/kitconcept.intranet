@@ -6,7 +6,7 @@ myst:
 doc_type: feature
 audience: user
 status: draft
-last_updated: 2026-09-07
+last_updated: 2026-12-08
 ---
 
 # Content Review & Reminders
@@ -38,8 +38,10 @@ is recalculated automatically.
 - Per-item **review scheduling**—interval, next-review date, assignee, status.
 - A **review action menu** in the toolbar: Mark as Reviewed, Delegate, Postpone.
 - **Automatic recalculation** of the next review date on approval.
-- **Daily email reminders** to the assignee (or the content's creator as
-  fallback), bilingual (German / English).
+- **Daily email reminders** to the assignee (or the Content Owner, the CLM
+  Authors, or the creator as fallback), bilingual (German / English).
+- **Notification center entries** for due and delegated reviews, next to the
+  emails. See {doc}`notification-center`.
 - A **"timeless"** flag to exclude content that never needs review.
 - Site-wide **on/off toggle** and **default interval** in the control panel.
 
@@ -85,7 +87,9 @@ require the `Modify portal content` permission.
   the item's interval (or the site default).
 - **Delegate**—reassigns `review_assignee` to a chosen user (validated against
   the Users vocabulary) and optionally records a comment. Invalid assignee is
-  rejected.
+  rejected. The new reviewer gets a **Review delegated** notification in the
+  {doc}`notification center <notification-center>`, unless they delegated to
+  themselves.
 - **Postpone**—sets status back to `Up-to-date`, optionally records a comment,
   and optionally sets a new due date; if no date is given, the existing due date
   is unchanged. Does **not** set the completed date.
@@ -95,15 +99,26 @@ require the `Modify portal content` permission.
 
 - A scheduled job runs **daily** and selects content whose `review_due_date` is
   **exactly today** (not overdue / not `<=` today).
-- The reminder is emailed to the **`review_assignee`** if set, otherwise the
-  item's **creator**.
+- The job does nothing when the feature is disabled site-wide.
+- The reminder goes to the first of these that resolves to a user, as the
+  Reviewer field's help text says:
+  1. the **`review_assignee`**;
+  2. the **Content Owner**, inherited from the nearest parent that sets one;
+  3. the **CLM Authors**, all of them;
+  4. the item's **creator**.
+
+  CLM people (Content Owner, Authors) count only if their Person item is linked
+  to a user account.
+- Each recipient gets the email and a **Review due** notification in the
+  {doc}`notification center <notification-center>`, when that is on.
 - If no user can be resolved for an item, it is **skipped and logged**—no email
   is sent.
 - Emails are sent in the **content's language**, falling back to the site default
   language; only German and English templates exist (other languages fall back to
   English).
-- The job only sends email—it does **not** change `review_status` or any field
-  after sending.
+- The job does **not** change `review_status` or any field after sending.
+- The email no longer offers "Mark as changes required": that action doesn't
+  exist yet.
 
 ### Visibility
 
@@ -117,8 +132,9 @@ require the `Modify portal content` permission.
 
 Observed in the current implementation and worth flagging to product/QA:
 
-- **"Mark Changes Required"** exists as a toolbar button but is **not wired**—it has no handler and no API action. The `Changes requested` status value is
-  defined but nothing sets it.
+- **"Mark Changes Required"** has no handler and no API action, so its toolbar
+  button is hidden. The `Changes requested` status value is defined but nothing
+  sets it.
 - A **`Reviewers` group vocabulary** exists but is unused; assignee selection uses
   the full Users vocabulary instead.
 - The reminder matches the due date **exactly on the day**—content that becomes
@@ -128,8 +144,9 @@ Observed in the current implementation and worth flagging to product/QA:
 
 :::{note}
 This feature is part of the broader content lifecycle but is driven by the
-separate `content_review` behavior, **not** the {term}`CLM` ownership fields. Ownership
-and feedback routing are covered in {doc}`content-lifecycle-management`.
+separate `content_review` behavior. The {term}`CLM` ownership fields only decide
+who is reminded when no reviewer is set. Ownership and feedback routing are
+covered in {doc}`content-lifecycle-management`.
 :::
 
 ## Configuration / enablement

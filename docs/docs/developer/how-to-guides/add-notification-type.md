@@ -30,7 +30,15 @@ For how the parts fit together, see {doc}`/developer/concepts/notifications`.
 In `backend/src/kitconcept/intranet/notifications/storage.py`, add the type to `NOTIFICATION_TYPES`:
 
 ```python
-NOTIFICATION_TYPES = ("like", "modified", "transition", "comment")
+NOTIFICATION_TYPES = (
+    "like",
+    "modified",
+    "transition",
+    "review_due",
+    "review_delegated",
+    "feedback",
+    "comment",
+)
 ```
 
 `DEFAULT_SETTINGS` is derived from this tuple, so the new type is on for everyone by default, and `@notifications-settings` accepts it.
@@ -68,8 +76,9 @@ Replies fire `IReplyAddedEvent`; subscribe to it too if you want them.
 
 If there's no event for your activity, call `notify_authors` directly where it happens, as the `@vote` service does for likes.
 
-To notify someone other than the creators, call `storage.add_notification(userid, type_, actor, obj, extra)` for each recipient.
-It skips the actor and recipients who switched the type off.
+To notify someone other than the creators, call `notify_users(obj, userids, type_)` from the same module, as the review and feedback types do.
+It skips the actor and recipients who switched the type off, and never raises.
+Pass `system=True` for notifications without an actor, such as those from a scheduled job.
 
 ## Test the backend
 

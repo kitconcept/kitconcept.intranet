@@ -26,7 +26,14 @@ MAX_PER_USER = 200
 # Repeated edits by the same actor on the same item merge into one entry.
 COLLAPSE_WINDOW = timedelta(minutes=15)
 
-NOTIFICATION_TYPES = ("like", "modified", "transition")
+NOTIFICATION_TYPES = (
+    "like",
+    "modified",
+    "transition",
+    "review_due",
+    "review_delegated",
+    "feedback",
+)
 DEFAULT_SETTINGS = dict.fromkeys(NOTIFICATION_TYPES, True)
 
 
@@ -94,11 +101,15 @@ def get_notifications(userid: str) -> list[dict]:
 def add_notification(
     userid: str,
     type_: str,
-    actor: str,
+    actor: str | None,
     obj,
     extra: dict | None = None,
 ) -> dict | None:
-    """Store a notification for ``userid`` unless they opted out of the type."""
+    """Store a notification for ``userid`` unless they opted out of the type.
+
+    ``actor`` is None for notifications nobody triggered in person, such as
+    review reminders, or that an anonymous visitor triggered.
+    """
     if userid == actor or not get_settings(userid).get(type_, True):
         return None
     root = _root(create=True)

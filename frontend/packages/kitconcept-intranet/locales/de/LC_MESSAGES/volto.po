@@ -1334,6 +1334,16 @@ msgstr ""
 msgid "nextReview"
 msgstr "Nächste Kontrolle am: "
 
+#. Default: "{actor} sent feedback on {title}"
+#: components/Notifications/helpers
+msgid "notificationFeedback"
+msgstr "{actor} hat Feedback zu {title} gesendet"
+
+#. Default: "New feedback on {title}"
+#: components/Notifications/helpers
+msgid "notificationFeedbackAnonymous"
+msgstr "Neues Feedback zu {title}"
+
 #. Default: "{actor} liked {title}"
 #: components/Notifications/helpers
 msgid "notificationLike"
@@ -1354,6 +1364,31 @@ msgstr "Wählen Sie, worüber Sie benachrichtigt werden möchten."
 msgid "notificationReasonAuthor"
 msgstr "Sie sind Autor:in dieses Inhalts"
 
+#. Default: "You receive the feedback on this item"
+#: components/Notifications/helpers
+msgid "notificationReasonFeedback"
+msgstr "Sie erhalten das Feedback zu diesem Inhalt"
+
+#. Default: "You are responsible for reviewing this item"
+#: components/Notifications/helpers
+msgid "notificationReasonReviewer"
+msgstr "Sie sind für die Prüfung dieses Inhalts verantwortlich"
+
+#. Default: "{actor} delegated the review of {title} to you"
+#: components/Notifications/helpers
+msgid "notificationReviewDelegated"
+msgstr "{actor} hat die Prüfung von {title} an Sie delegiert"
+
+#. Default: "The review of {title} is due"
+#: components/Notifications/helpers
+msgid "notificationReviewDue"
+msgstr "Die Prüfung von {title} ist fällig"
+
+#. Default: "Someone sends feedback on content I am responsible for"
+#: components/Notifications/helpers
+msgid "notificationSettingFeedback"
+msgstr "Jemand sendet Feedback zu einem Inhalt, für den ich verantwortlich bin"
+
 #. Default: "Someone likes content I author"
 #: components/Notifications/helpers
 msgid "notificationSettingLike"
@@ -1363,6 +1398,16 @@ msgstr "Jemandem gefällt ein Inhalt, den ich verfasst habe"
 #: components/Notifications/helpers
 msgid "notificationSettingModified"
 msgstr "Jemand bearbeitet einen Inhalt, den ich verfasst habe"
+
+#. Default: "Someone delegates a review to me"
+#: components/Notifications/helpers
+msgid "notificationSettingReviewDelegated"
+msgstr "Jemand delegiert eine Prüfung an mich"
+
+#. Default: "A review of content I am responsible for is due"
+#: components/Notifications/helpers
+msgid "notificationSettingReviewDue"
+msgstr "Die Prüfung eines Inhalts, für den ich verantwortlich bin, ist fällig"
 
 #. Default: "Someone changes the state of content I author (publish, retract, …)"
 #: components/Notifications/helpers

@@ -6,7 +6,7 @@ myst:
 doc_type: feature
 audience: user
 status: draft
-last_updated: 2026-11-16
+last_updated: 2026-12-08
 ---
 
 # Notification Center
@@ -26,9 +26,12 @@ dropdown shows the latest ones, and the **`/notifications` page** lists all of
 them. Each notification says **who** did **what** to **which item**, and **why**
 you see it.
 
-In this first version, you're notified about activity on content you **author**:
+You're notified about activity on content you **author**:
 {doc}`likes <likes-and-content-rating>`, edits, and workflow changes such as
-publish or retract. To follow content you didn't create, use
+publish or retract. You're also notified when a
+{doc}`content review <content-review-reminders>` you're responsible for is due,
+when someone delegates a review to you, and when someone sends feedback on
+content you're responsible for. To follow content you didn't create, use
 {doc}`watch-content`: it sends an email when a watched item changes. Watched
 content doesn't show up in the bell yet.
 
@@ -36,6 +39,8 @@ content doesn't show up in the bell yet.
 
 - **Authors**, to notice when colleagues like, edit, publish, or retract their
   content—without checking each page.
+- **Reviewers and Content Owners**, to see due reviews, delegated reviews,
+  and feedback without depending on email.
 - **All logged-in users**, as one place for updates that concern them.
 
 ## Capabilities
@@ -74,6 +79,21 @@ This section is the behavioural spec. Treat each rule as a testable assertion.
 | Like | Someone likes the item through `@vote`. Taking a like back creates nothing. | The item's creators |
 | Edit | Someone edits the item. | The item's creators |
 | State change | Someone runs a workflow transition, such as publish or retract. | The item's creators |
+| Review due | The daily reminder job finds the item's next review date is today. | The reviewer; without one the Content Owner, then the CLM Authors, then the creator |
+| Review delegated | Someone delegates the item's review through `@review/delegate`. | The new reviewer |
+| Feedback | Someone sends the item's feedback form. | "Feedback to"; without it the Content Owner |
+
+- {doc}`CLM <content-lifecycle-management>` fields point to Person items. A person is notified only if their Person
+  item is linked to a user account.
+- The Content Owner can be inherited from a parent folder. It gets review and
+  feedback notifications only, not likes, edits, or state changes.
+- Review reminders have no actor, and neither has feedback from an anonymous
+  visitor. The feedback notification doesn't contain the message: it stays in
+  the feedback email.
+- Review and feedback notifications come **in addition to** the emails, which
+  are unchanged. They're only created when
+  {doc}`content review <content-review-reminders>` is enabled (review types) and
+  the notification center is on.
 
 - **Your own actions never notify you.**
 - **Repeated edits merge.** Edits by the same person on the same item within
@@ -87,7 +107,8 @@ This section is the behavioural spec. Treat each rule as a testable assertion.
   as a link, and the relative time. Edits add a **View changes** link to the
   item's version history.
 - On the overview page, entries also say why you see them ("You are an author
-  of this item").
+  of this item", "You are responsible for reviewing this item", or "You receive
+  the feedback on this item").
 - Unread entries have a tinted background and a dot.
 - Entries about content you can no longer view—for example deleted or now
   private—are **hidden** and don't count as unread.

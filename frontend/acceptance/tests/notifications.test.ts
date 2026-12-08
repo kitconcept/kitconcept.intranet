@@ -211,6 +211,34 @@ test.describe('Notification center', () => {
     await expect(bell(page)).toHaveAccessibleName('Notifications');
   });
 
+  test('delegating a review notifies the new reviewer', async ({
+    page,
+    request,
+  }) => {
+    const settings = await request.patch(`${apiURL}/@registry`, {
+      headers: headers('admin', 'secret'),
+      data: { 'kitconcept.intranet.enable_content_review': true },
+    });
+    expect(settings.ok()).toBeTruthy();
+    const response = await request.post(
+      `${apiURL}/travel-policy/@review/delegate`,
+      { headers: headers(AUTHOR), data: { assignee: ACTOR } },
+    );
+    expect(response.ok()).toBeTruthy();
+
+    await login(page, { username: ACTOR, password: PASSWORD });
+    await page.goto('/notifications');
+
+    const item = page.locator('.notifications-view .notification-item');
+    await expect(item).toHaveCount(1);
+    await expect(item).toContainText(
+      'Anna Author delegated the review of Travel policy to you',
+    );
+    await expect(item).toContainText(
+      'You are responsible for reviewing this item',
+    );
+  });
+
   test('anonymous users see no bell and are sent to login', async ({
     page,
   }) => {

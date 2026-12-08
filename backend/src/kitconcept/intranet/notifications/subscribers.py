@@ -59,6 +59,26 @@ def notify_authors(obj, type_: str, extra: dict | None = None) -> None:
             logger.exception("Could not store notification for %s", userid)
 
 
+def notify_users(
+    obj, userids, type_: str, extra: dict | None = None, system: bool = False
+) -> None:
+    """Add a notification of ``type_`` about ``obj`` for each of ``userids``.
+
+    The current user is the actor, None when anonymous. With ``system``, the
+    notification has no actor, as for the reminders of a scheduled job.
+    Does nothing while the notification center is off or paused.
+    """
+    if not notifications_active():
+        return
+    actor = None if system else _actor()
+    for userid in dict.fromkeys(userids):
+        try:
+            add_notification(userid, type_, actor, obj, extra)
+        except Exception:
+            # A notification must never break the action that triggered it.
+            logger.exception("Could not store notification for %s", userid)
+
+
 def modified(obj, event) -> None:
     if IContainerModifiedEvent.providedBy(event):
         # A child was added or removed: not an edit of this item.

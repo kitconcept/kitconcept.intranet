@@ -127,10 +127,14 @@ class NotificationsGet(Service):
                 "@id": brain.getURL(),
                 "title": brain.Title or item["title"],
                 "portal_type": brain.portal_type,
-                "actor": {
-                    "id": item["actor"],
-                    "fullname": _fullname(item["actor"], names),
-                },
+                "actor": (
+                    {
+                        "id": item["actor"],
+                        "fullname": _fullname(item["actor"], names),
+                    }
+                    if item["actor"]
+                    else None
+                ),
             })
         return {
             "@id": f"{self.context.absolute_url()}/@notifications",

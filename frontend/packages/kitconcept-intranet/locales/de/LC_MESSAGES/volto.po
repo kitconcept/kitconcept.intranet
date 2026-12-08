@@ -393,6 +393,26 @@ msgstr "Zum Kalendar hinzufügen"
 msgid "Image"
 msgstr "Bild"
 
+#. Default: "Image not uploaded"
+#: components/WikiEditor/messages
+msgid "Image not uploaded"
+msgstr "Bild nicht hochgeladen"
+
+#. Default: "Image too large"
+#: components/WikiEditor/messages
+msgid "Image too large"
+msgstr "Bild zu groß"
+
+#. Default: "Images are still uploading"
+#: components/WikiEditor/messages
+msgid "Images are still uploading"
+msgstr "Bilder werden noch hochgeladen"
+
+#. Default: "Images that are not uploaded"
+#: components/WikiEditor/messages
+msgid "Images that are not uploaded"
+msgstr "Nicht hochgeladene Bilder"
+
 #. Default: "In review"
 #: components/Header/HeaderSearch
 msgid "In review"
@@ -774,6 +794,11 @@ msgstr "Inhaltsprüfung"
 msgid "Room"
 msgstr "Raum"
 
+#. Default: "Save again once the pasted images are uploaded."
+#: components/WikiEditor/messages
+msgid "Save again once the pasted images are uploaded."
+msgstr "Speichern Sie erneut, sobald die eingefügten Bilder hochgeladen sind."
+
 #. Default: "Search"
 #: components/Header/HeaderSearch
 msgid "Search"
@@ -874,6 +899,11 @@ msgstr "Website"
 #: components/Header/useHeaderBreadcrumbs
 msgid "Site Setup"
 msgstr ""
+
+#. Default: "Some pasted images were left out"
+#: components/WikiEditor/messages
+msgid "Some pasted images were left out"
+msgstr "Einige eingefügte Bilder wurden weggelassen"
 
 #. Default: "Something went wrong while changing the watch status."
 #: components/WatchButton/WatchButton
@@ -1011,6 +1041,16 @@ msgstr "Die CSV-Datei enthält keine Zeilen."
 msgid "The displayed content is tailored to your organizational unit and location."
 msgstr "Die angezeigten Inhalte wurden anhand Deiner Organisationseinheit und Deines Standorts zusammengestellt."
 
+#. Default: "The image “{name}” ({size, number} MB) is larger than {limit, number} MB."
+#: components/WikiEditor/messages
+msgid "The image “{name}” ({size, number} MB) is larger than {limit, number} MB."
+msgstr "Das Bild „{name}“ ({size, number} MB) ist größer als {limit, number} MB."
+
+#. Default: "The image “{name}” could not be uploaded."
+#: components/WikiEditor/messages
+msgid "The image “{name}” could not be uploaded."
+msgstr "Das Bild „{name}“ konnte nicht hochgeladen werden."
+
 #. Default: "The table takes the width of the surrounding block"
 #: index
 msgid "The table takes the width of the surrounding block"
@@ -1071,6 +1111,11 @@ msgstr "Aufgaben konnten nicht geladen werden."
 #: components/Header/HeaderSearch
 msgid "Updated"
 msgstr "Aktualisiert"
+
+#. Default: "Uploading pasted images"
+#: components/WikiEditor/messages
+msgid "Uploading pasted images"
+msgstr "Eingefügte Bilder werden hochgeladen"
 
 #. Default: "Use preset review interval"
 #: components/ContentReviewSidebar/PostponeReview
@@ -1757,6 +1802,36 @@ msgstr "Empfehlung aus dem Intranet"
 #: components/Tasks/Tasks
 msgid "taskCount"
 msgstr "{count, plural, one {# Aufgabe} other {# Aufgaben}}"
+
+#. Default: "{count, plural, one {# image could not be uploaded.} other {# images could not be uploaded.}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image could not be uploaded.} other {# images could not be uploaded.}}"
+msgstr "{count, plural, one {# Bild konnte nicht hochgeladen werden.} other {# Bilder konnten nicht hochgeladen werden.}}"
+
+#. Default: "{count, plural, one {# image in the page was not uploaded. Delete it or paste it again, then save.} other {# images in the page were not uploaded. Delete them or paste them again, then save.}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image in the page was not uploaded. Delete it or paste it again, then save.} other {# images in the page were not uploaded. Delete them or paste them again, then save.}}"
+msgstr "{count, plural, one {# Bild auf der Seite wurde nicht hochgeladen. Löschen Sie es oder fügen Sie es erneut ein, und speichern Sie dann.} other {# Bilder auf der Seite wurden nicht hochgeladen. Löschen Sie sie oder fügen Sie sie erneut ein, und speichern Sie dann.}}"
+
+#. Default: "{count, plural, one {# image is larger than {limit, number} MB.} other {# images are larger than {limit, number} MB.}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image is larger than {limit, number} MB.} other {# images are larger than {limit, number} MB.}}"
+msgstr "{count, plural, one {# Bild ist größer als {limit, number} MB.} other {# Bilder sind größer als {limit, number} MB.}}"
+
+#. Default: "{count, plural, one {# image uploaded} other {# images uploaded}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image uploaded} other {# images uploaded}}"
+msgstr "{count, plural, one {# Bild hochgeladen} other {# Bilder hochgeladen}}"
+
+#. Default: "{done} of {total} done."
+#: components/WikiEditor/messages
+msgid "{done} of {total} done."
+msgstr "{done} von {total} fertig."
+
+#. Default: "{done} of {total} done. Please wait before saving."
+#: components/WikiEditor/messages
+msgid "{done} of {total} done. Please wait before saving."
+msgstr "{done} von {total} fertig. Bitte warten Sie mit dem Speichern."
 
 #. Default: "{shown} of {total} rows"
 #: components/WikiTable/TableViewControls

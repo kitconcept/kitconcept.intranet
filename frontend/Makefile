@@ -175,13 +175,16 @@ visual-report: ## Open the report of the last visual test run, with the diffs
 acceptance-a11y-backend-dev-start: ## Start a11y acceptance frontend in prod mode
 	$(MAKE) -C "../backend/" start
 
+# The a11y acceptance backend (make -C backend acceptance-a11y-backend-start).
+A11Y_INTERNAL_API_PATH ?= http://127.0.0.1:55001/plone
+
 .PHONY: acceptance-a11y-frontend-dev-start
-acceptance-a11y-frontend-dev-start: ## Start a11y acceptance frontend in prod mode
-	RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:8080/Plone NODE_OPTIONS=--dns-result-order=ipv4first pnpm start
+acceptance-a11y-frontend-dev-start: ## Start a11y acceptance frontend in dev mode
+	RAZZLE_INTERNAL_API_PATH=$(A11Y_INTERNAL_API_PATH) NODE_OPTIONS=--dns-result-order=ipv4first pnpm start
 
 .PHONY: acceptance-a11y-frontend-prod-start
 acceptance-a11y-frontend-prod-start: ## Start a11y acceptance frontend in prod mode
-	pnpm build && pnpm start:prod
+	RAZZLE_INTERNAL_API_PATH=$(A11Y_INTERNAL_API_PATH) pnpm build && RAZZLE_INTERNAL_API_PATH=$(A11Y_INTERNAL_API_PATH) pnpm start:prod
 
 .PHONY: acceptance-a11y-test
 acceptance-a11y-test: ## Open the a11y Playwright tests of the example content (UI mode)

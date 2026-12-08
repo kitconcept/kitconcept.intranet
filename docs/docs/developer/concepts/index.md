@@ -22,4 +22,5 @@ vertical-spacing
 inline-tasks
 notifications
 watch-content
+visual-regression-testing
 ```

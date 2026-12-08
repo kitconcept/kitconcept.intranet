@@ -29,12 +29,11 @@ That's why up to 5% of the pixels may differ locally.
 2. In a second terminal, build and start a production frontend against that backend.
 
    ```shell
-   cd frontend
-   RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm build
-   RAZZLE_INTERNAL_API_PATH=http://127.0.0.1:55001/plone pnpm start:prod
+   make acceptance-a11y-frontend-prod-start
    ```
 
    A production build is closer to CI than the development server, and renders the same page faster.
+   While you change styles, `make acceptance-a11y-frontend-dev-start` starts the development server against the same backend instead.
 
 3. In a third terminal, check out the baselines, or update them if you already have them.
 

@@ -313,12 +313,21 @@ acceptance-a11y-frontend-prod-start: ## Start a11y acceptance frontend in prod m
 	$(MAKE) -C "./frontend/" acceptance-a11y-frontend-prod-start
 
 .PHONY: acceptance-a11y-test
-acceptance-a11y-test: ## Start a11y Cypress in interactive mode
+acceptance-a11y-test: ## Open the a11y Playwright tests of the example content (UI mode)
 	$(MAKE) -C "./frontend/" acceptance-a11y-test
 
 .PHONY: ci-acceptance-a11y-test
-ci-acceptance-a11y-test: ## Run a11y cypress tests in headless mode for CI
+ci-acceptance-a11y-test: ## Run the a11y Playwright tests of the example content
 	$(MAKE) -C "./frontend/" ci-acceptance-a11y-test
+
+## Visual regression tests
+.PHONY: visual-screenshots
+visual-screenshots: ## Check out (or update) the baseline screenshots of the example content
+	$(MAKE) -C "./frontend/" visual-screenshots
+
+.PHONY: visual-test
+visual-test: ## Compare the example content against the baseline screenshots
+	$(MAKE) -C "./frontend/" visual-test
 
 ## A11y tests with Containers
 .PHONY: acceptance-a11y-images-build

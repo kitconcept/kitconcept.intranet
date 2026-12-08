@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-11-16T15:21:11.619Z\n"
+"POT-Creation-Date: 2026-12-04T13:17:08.433Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -395,6 +395,26 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
+#. Default: "Image not uploaded"
+#: components/WikiEditor/messages
+msgid "Image not uploaded"
+msgstr ""
+
+#. Default: "Image too large"
+#: components/WikiEditor/messages
+msgid "Image too large"
+msgstr ""
+
+#. Default: "Images are still uploading"
+#: components/WikiEditor/messages
+msgid "Images are still uploading"
+msgstr ""
+
+#. Default: "Images that are not uploaded"
+#: components/WikiEditor/messages
+msgid "Images that are not uploaded"
+msgstr ""
+
 #. Default: "In review"
 #: components/Header/HeaderSearch
 msgid "In review"
@@ -438,6 +458,11 @@ msgstr ""
 #. Default: "Last Modified On"
 #: components/ContentInteractions/ContentInteractions
 msgid "Last Modified On"
+msgstr ""
+
+#. Default: "Last change note"
+#: components/Blocks/Listing/Table/columns
+msgid "Last change note"
 msgstr ""
 
 #. Default: "Last modified on"
@@ -771,6 +796,11 @@ msgstr ""
 msgid "Room"
 msgstr ""
 
+#. Default: "Save again once the pasted images are uploaded."
+#: components/WikiEditor/messages
+msgid "Save again once the pasted images are uploaded."
+msgstr ""
+
 #. Default: "Search"
 #: components/Header/HeaderSearch
 msgid "Search"
@@ -870,6 +900,11 @@ msgstr ""
 #. Default: "Site Setup"
 #: components/Header/useHeaderBreadcrumbs
 msgid "Site Setup"
+msgstr ""
+
+#. Default: "Some pasted images were left out"
+#: components/WikiEditor/messages
+msgid "Some pasted images were left out"
 msgstr ""
 
 #. Default: "Something went wrong while changing the watch status."
@@ -1008,6 +1043,16 @@ msgstr ""
 msgid "The displayed content is tailored to your organizational unit and location."
 msgstr ""
 
+#. Default: "The image “{name}” ({size, number} MB) is larger than {limit, number} MB."
+#: components/WikiEditor/messages
+msgid "The image “{name}” ({size, number} MB) is larger than {limit, number} MB."
+msgstr ""
+
+#. Default: "The image “{name}” could not be uploaded."
+#: components/WikiEditor/messages
+msgid "The image “{name}” could not be uploaded."
+msgstr ""
+
 #. Default: "The table takes the width of the surrounding block"
 #: index
 msgid "The table takes the width of the surrounding block"
@@ -1067,6 +1112,11 @@ msgstr ""
 #. Default: "Updated"
 #: components/Header/HeaderSearch
 msgid "Updated"
+msgstr ""
+
+#. Default: "Uploading pasted images"
+#: components/WikiEditor/messages
+msgid "Uploading pasted images"
 msgstr ""
 
 #. Default: "Use preset review interval"
@@ -1753,6 +1803,36 @@ msgstr ""
 #. Default: "{count, plural, one {# task} other {# tasks}}"
 #: components/Tasks/Tasks
 msgid "taskCount"
+msgstr ""
+
+#. Default: "{count, plural, one {# image could not be uploaded.} other {# images could not be uploaded.}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image could not be uploaded.} other {# images could not be uploaded.}}"
+msgstr ""
+
+#. Default: "{count, plural, one {# image in the page was not uploaded. Delete it or paste it again, then save.} other {# images in the page were not uploaded. Delete them or paste them again, then save.}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image in the page was not uploaded. Delete it or paste it again, then save.} other {# images in the page were not uploaded. Delete them or paste them again, then save.}}"
+msgstr ""
+
+#. Default: "{count, plural, one {# image is larger than {limit, number} MB.} other {# images are larger than {limit, number} MB.}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image is larger than {limit, number} MB.} other {# images are larger than {limit, number} MB.}}"
+msgstr ""
+
+#. Default: "{count, plural, one {# image uploaded} other {# images uploaded}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image uploaded} other {# images uploaded}}"
+msgstr ""
+
+#. Default: "{done} of {total} done."
+#: components/WikiEditor/messages
+msgid "{done} of {total} done."
+msgstr ""
+
+#. Default: "{done} of {total} done. Please wait before saving."
+#: components/WikiEditor/messages
+msgid "{done} of {total} done. Please wait before saving."
 msgstr ""
 
 #. Default: "{shown} of {total} rows"

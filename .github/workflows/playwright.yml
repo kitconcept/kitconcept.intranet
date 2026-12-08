@@ -17,6 +17,26 @@ on:
         required: false
         type: string
         default: ./frontend
+      project:
+        description: Playwright project to run (see frontend/playwright.config.ts)
+        required: false
+        type: string
+        default: chromium
+      shard:
+        description: Playwright shard, as "current/total"
+        required: false
+        type: string
+        default: "1/1"
+      api-url:
+        description: Backend URL to wait for before running the tests
+        required: false
+        type: string
+        default: localhost:55001/plone
+      report-name:
+        description: Name of the uploaded results artifact (unique per job)
+        required: false
+        type: string
+        default: playwright-report
 
 jobs:
   playwright:
@@ -69,7 +89,7 @@ jobs:
             BASE_TAG=${{ inputs.base-tag }} COMPOSE_PROFILES=${{ inputs.test-profile }} make ci-containers-start &
 
           wait-on: |
-            http-get://localhost:55001/plone
+            http-get://${{ inputs.api-url }}
             http://localhost:3000
 
           tail: true # true = stderr,stdout
@@ -85,12 +105,12 @@ jobs:
           log-output-if: failure
 
       - name: Run acceptance tests
-        run: pnpm exec playwright test --reporter=list,html
+        run: pnpm exec playwright test --project=${{ inputs.project }} --shard=${{ inputs.shard }} --reporter=list,html
         working-directory: ${{ inputs.working-directory }}
 
       - name: Upload Playwright artifacts
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: ${{ inputs.report-name }}
           path: ./frontend/playwright/results

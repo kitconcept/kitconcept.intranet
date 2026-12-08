@@ -1637,7 +1637,7 @@ requires-dist = [
     { name = "kitconcept-core", specifier = "==2.2.1" },
     { name = "kitconcept-keywordmanager", specifier = "==1.0.0a4" },
     { name = "kitconcept-maintenancebanner", specifier = "==1.0.0a3" },
-    { name = "kitconcept-plate", specifier = "==1.0.0a40" },
+    { name = "kitconcept-plate", specifier = "==1.0.0a44" },
     { name = "kitconcept-solr", specifier = "==3.0.0a3" },
     { name = "pas-plugins-authomatic", specifier = "==3.1.0" },
     { name = "pas-plugins-keycloakgroups", specifier = "==1.0.0b1" },
@@ -1709,7 +1709,7 @@ wheels = [
 
 [[package]]
 name = "kitconcept-plate"
-version = "1.0.0a40"
+version = "1.0.0a44"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "plone-api" },
@@ -1717,9 +1717,9 @@ dependencies = [
     { name = "plone-volto" },
     { name = "products-cmfplone" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c4/f6/d5cf440a1a10f4fa6a0f7cf581719e82372770d1bc63b737b6041220e288/kitconcept_plate-1.0.0a40.tar.gz", hash = "sha256:c37dda6c854cf82cc11732008b44747072f9b165545f9fdf4b0ba1e27380451c", size = 4561538, upload-time = "2026-11-04T22:24:47.818Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6f/7d/fbd11cc12f29e9a19c5f7d64ebdd2f3848fb857f803e3f142f4b36c7d5f6/kitconcept_plate-1.0.0a44.tar.gz", hash = "sha256:0073ddfac8f3784248d8203bc5a1480f5f6f9f4e8445091aa9c108c944374c41", size = 4573936, upload-time = "2026-12-07T09:17:04.928Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/80/b6/1a846550261e1df885e2dfb7a30173cee2d11ed8ca9d04819ebbd502bb0f/kitconcept_plate-1.0.0a40-py3-none-any.whl", hash = "sha256:9d3a5c6b429c8ac41215cd3fa1832456b683dda599d165a15768c8800fafad54", size = 4590930, upload-time = "2026-11-04T22:24:40.491Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/c6/6cff3c1271ee9488eb9fa177368729b8e9e2c307caeca504bfb206ddacc1/kitconcept_plate-1.0.0a44-py3-none-any.whl", hash = "sha256:c8d2d17eb120bbebf0f31f5a5aa710233810f60dc414fb6db36f4e2f26a9dcef", size = 4602061, upload-time = "2026-12-07T09:17:02.468Z" },
 ]
 
 [[package]]

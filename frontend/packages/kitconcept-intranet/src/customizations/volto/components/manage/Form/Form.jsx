@@ -12,6 +12,10 @@
  *  - 2026-06-29 @jnptk: Auto-calculate review due date from review interval.
  *  - 2026-06-29 @jnptk: Lock review-managed fields when their value is derived.
  *  - 2026-07-03 @sneridagh: Use Plate editor rendering for configured Plate content types.
+ *  - 2026-12-03 @reekitconcept: Don't save while images pasted into a Wiki
+ *    Page are uploading (their blocks show blob URLs until then), nor while
+ *    an image block still shows a blob URL.
+ *    https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/893
  */
 
 /**
@@ -65,6 +69,12 @@ import {
 } from 'semantic-ui-react';
 import { v4 as uuid } from 'uuid';
 import { toast } from 'react-toastify';
+// OVERRIDE (893)
+import {
+  countUnuploadedImages,
+  hasPendingImageUploads,
+} from '@kitconcept/intranet/components/WikiEditor/pendingImageUploads';
+import { messages as wikiEditorMessages } from '@kitconcept/intranet/components/WikiEditor/messages';
 import {
   setMetadataFieldsets,
   resetMetadataFocus,
@@ -634,6 +644,40 @@ class Form extends Component {
 
     if (event) {
       event.preventDefault();
+    }
+
+    // OVERRIDE (893): pasted images show blob URLs until they are uploaded
+    if (hasPendingImageUploads()) {
+      toast.info(
+        <Toast
+          info
+          title={this.props.intl.formatMessage(
+            wikiEditorMessages.imagesUploadingTitle,
+          )}
+          content={this.props.intl.formatMessage(
+            wikiEditorMessages.imagesUploadingSave,
+          )}
+        />,
+      );
+      return;
+    }
+    // OVERRIDE (893): nor an image block that kept its blob URL (a failed
+    // upload brought back by undo, an image copied while uploading)
+    const unuploaded = countUnuploadedImages(formData.blocks);
+    if (unuploaded > 0) {
+      toast.error(
+        <Toast
+          error
+          title={this.props.intl.formatMessage(
+            wikiEditorMessages.imagesNotUploadedTitle,
+          )}
+          content={this.props.intl.formatMessage(
+            wikiEditorMessages.imagesNotUploadedSave,
+            { count: unuploaded },
+          )}
+        />,
+      );
+      return;
     }
 
     const errors = this.props.schema

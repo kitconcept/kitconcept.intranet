@@ -72,23 +72,24 @@ make -C frontend lint
 
 ## Acceptance Tests
 
-There are two acceptance-test paths in this repo:
-
-- Playwright: current and preferred
-- Cypress: legacy coverage kept for older tests and workflows
-
-Prefer Playwright for new acceptance coverage and when updating existing tests around active features.
-Cypress tests are considered legacy/obsolete and should only be extended when there is a concrete reason you cannot cover the scenario in Playwright yet.
+Acceptance and visual regression tests are Playwright tests. The repository has no Cypress tests anymore; do not add any.
 
 Primary Playwright commands:
 
 ```sh
 pnpm --dir frontend --filter @kitconcept/intranet test:acceptance
 pnpm --dir frontend --filter @kitconcept/intranet test:acceptance:a11y
+pnpm --dir frontend --filter @kitconcept/intranet test:acceptance:vlt
+pnpm --dir frontend --filter @kitconcept/intranet test:acceptance:a11y-pages
 ```
 
-Playwright tests live under `frontend/acceptance/tests`.
-They run through `frontend/playwright.config.ts` and are configured serially (`workers: 1`) because tests can conflict while creating and deleting content.
+`frontend/playwright.config.ts` has three projects. They run serially (`workers: 1`) because tests can conflict while creating and deleting content.
+
+- `chromium`: the intranet's own tests, under `frontend/acceptance/tests`. Backend: `kitconcept.intranet.testing.ROBOT_TESTING` (`make acceptance-backend-dev-start`).
+- `vlt`: volto-light-theme's Playwright suite, from the VLT checkout that mrs-developer makes in `frontend/packages/volto-light-theme`. Same backend as `chromium`. Every VLT test runs except the few that check VLT's own design choices (`VLT_ONLY` in `frontend/playwright.config.ts`). VLT's `common/` tests are the contract every VLT distribution passes: fix a failure there in VLT, don't skip it here, and do not copy VLT tests into this repository.
+- `a11y`: accessibility of the intranet's example content (`frontend/acceptance/a11y`), for the blocks and content types that VLT's own accessibility tests do not cover. Backend: `kitconcept.intranet.testing.A11Y_TESTING` (`make -C backend acceptance-a11y-backend-start`).
+
+`FRONTEND_URL` sets the frontend URL (default `http://localhost:3000`), and `API_PATH` the backend URL that VLT's helpers use (default `http://127.0.0.1:55001/plone`).
 
 Fixtures for tests of the Plate editor live under `frontend/acceptance/fixtures`:
 
@@ -97,19 +98,29 @@ Fixtures for tests of the Plate editor live under `frontend/acceptance/fixtures`
 - `wiki-tables.json`, `wiki-diff.json`: the wiki demo content, exported with `backend/scripts/export_acceptance_fixtures.py`. Re-run the script after changing the demo content.
 
 The backend is reset around every test, so each test creates the page it needs through the REST API.
+Shared helpers of the `chromium` tests: `content.ts` (`createContent`), `login.ts`, `backend.ts` (setup through the REST API: registry, users, images, persons, Solr, mail settings) and `editor.ts` (steps in the edit form: block chooser, object browser, select widgets, `save`).
+The Solr search tests need the acceptance Solr on `localhost:8983` (`make acceptance-solr-start`; in CI the `acceptance` compose profile starts it).
 Use `createWikiPageWithValue` or `createTablePage` for pages that a test saves in the editor: a page made by volto-plate's `createNativeBlocksPage` cannot be saved.
 Wait for the expected state (`expect.poll`, locator assertions) instead of fixed waits; tests must not be flaky.
 
-Legacy Cypress commands:
+### Visual regression tests
+
+`frontend/playwright-visual.config.ts` has two projects:
+
+- `pages`: full-page screenshots of the intranet's example content (`frontend/acceptance/visual/pages`: blocks, listings and search, content types, homepage, typography, vertical spacing), in a desktop and a mobile viewport, as an anonymous user. Backend: `kitconcept.intranet.testing.A11Y_TESTING`, as for the `a11y` project. The baselines live in the [kitconcept/kitconcept-intranet-visual-regression](https://github.com/kitconcept/kitconcept-intranet-visual-regression) repository, checked out into `frontend/playwright/__screenshots__` (gitignored).
+- `wiki`: the wiki's native blocks and tables (`frontend/acceptance/visual/*.visual.ts`), a local before/after check around upgrades of volto-plate or Plone Aurora. Its baseline is local and machine-specific: `make -C frontend visual-baseline` before the upgrade, `make -C frontend visual-compare` after it.
 
 ```sh
-make -C frontend acceptance-test
-make -C frontend ci-acceptance-test
-make -C frontend acceptance-a11y-test
-make -C frontend ci-acceptance-a11y-test
+make -C frontend visual-screenshots   # clone or update the baselines
+make -C frontend visual-test          # compare the example content
+make -C frontend visual-test-ui       # same, in Playwright's UI mode
+make -C frontend visual-report        # open the report, with the diffs
 ```
 
-Use the Cypress path mainly to maintain or debug existing legacy specs under `frontend/cypress/tests`.
+Baselines of the `pages` project are only made in CI, never locally: screenshots depend on the OS, fonts and browser build. Local runs allow 5% of the pixels to differ, CI 10 pixels.
+In CI, the "Visual Regression Tests" workflow (`.github/workflows/visual-regression.yml`) compares them nightly on `main`, or on any branch when started by hand, with the container images that the "Main" workflow built for that commit. A failing run lists the failing tests in its summary and keeps the screenshots and diffs as the `visual-regression-results` artifact.
+To accept an intended change, run the "Update VRT Screenshots" workflow (`.github/workflows/update-visual-regression-screenshots.yml`) on the branch, optionally limited to tests matching a `grep` pattern; it commits the new baselines to the baseline repository.
+Do not add the Storybook visual tests here: volto-light-theme has them for its components.
 
 ## Editing Rules
 

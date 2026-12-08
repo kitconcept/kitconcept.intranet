@@ -21,8 +21,11 @@
   },
   "scripts": {
     "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
-    "test:acceptance": "pnpm --dir ../.. exec playwright test -c playwright.config.ts",
-    "test:acceptance:a11y": "pnpm --dir ../.. exec playwright test -c playwright.config.ts -g @a11y",
+    "test:acceptance": "pnpm --dir ../.. exec playwright test -c playwright.config.ts --project chromium",
+    "test:acceptance:a11y": "pnpm --dir ../.. exec playwright test -c playwright.config.ts --project chromium -g @a11y",
+    "test:acceptance:a11y-pages": "pnpm --dir ../.. exec playwright test -c playwright.config.ts --project a11y",
+    "test:acceptance:vlt": "pnpm --dir ../.. exec playwright test -c playwright.config.ts --project vlt",
+    "test:visual": "pnpm --dir ../.. exec playwright test -c playwright-visual.config.ts --project pages",
     "dry-release": "release-it --dry-run",
     "release": "release-it",
     "release-major-alpha": "release-it major --preRelease=alpha",
@@ -81,7 +84,7 @@
     "@eeacms/volto-taxonomy"
   ],
   "dependencies": {
-    "@eeacms/volto-accordion-block": "^12.0.0",
+    "@eeacms/volto-accordion-block": "^14.1.0",
     "@eeacms/volto-pdf-block": "^1.0.12",
     "@eeacms/volto-taxonomy": "^7.1.0",
     "@kitconcept/core": "workspace:*",
@@ -114,7 +117,7 @@
     "lodash": "4.17.21",
     "react-aria-components": "catalog:",
     "volto-rss-block": "^3.0.1",
-    "@kitconcept/volto-plate": "^1.0.0-alpha.40",
+    "@kitconcept/volto-plate": "^1.0.0-alpha.44",
     "@platejs/code-drawing": "^53.0.0",
     "@platejs/diff": "^53.0.0",
     "@platejs/selection": "^53.1.6",

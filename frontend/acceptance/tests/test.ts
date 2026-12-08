@@ -2,25 +2,13 @@ import { expect, test as base } from '@playwright/test';
 
 import { setup, teardown } from './reset-fixture';
 
-const consentCookies = [
-  'confirm_cookies',
-  'confirm_google',
-  'confirm_vimeo',
-  'confirm_youtube',
-];
-
 type TestFixtures = {
   resetBackend: void;
 };
 
 export const test = base.extend<TestFixtures>({
   resetBackend: [
-    async ({ baseURL, context, page, request }, use) => {
-      if (!baseURL) throw new Error('Playwright baseURL is required');
-      await context.addCookies(
-        consentCookies.map((name) => ({ name, value: '1', url: baseURL })),
-      );
-
+    async ({ page, request }, use) => {
       await teardown(request);
       await setup(request);
 

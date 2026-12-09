@@ -32,6 +32,9 @@ declare module '@plone/types' {
 }
 
 export default function install(config: ConfigType) {
+  config.blocks.blocksConfig.html.restricted = ({ user }) =>
+    !user?.roles?.includes('Site Administrator');
+
   const intranetListingVariations = [
     {
       id: 'listDate',

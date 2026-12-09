@@ -1474,8 +1474,8 @@ importers:
         specifier: workspace:*
         version: link:../volto-slider-block/packages/volto-slider-block
       '@kitconcept/volto-solr':
-        specifier: ^3.0.0-alpha.3
-        version: 3.0.0-alpha.3(react-autosuggest@10.1.0(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        specifier: ^3.0.0-alpha.4
+        version: 3.0.0-alpha.4(react-autosuggest@10.1.0(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@platejs/code-drawing':
         specifier: ^53.0.0
         version: 53.0.0(@babel/runtime@7.29.10)(@codemirror/autocomplete@6.20.3)(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/search@6.7.2)(@codemirror/state@6.7.6)(@codemirror/view@6.43.14)(codemirror@6.0.2)(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -4347,8 +4347,8 @@ packages:
       react-dom: 18.2.0
       semantic-ui-react: ^2.1.5
 
-  '@kitconcept/volto-solr@3.0.0-alpha.3':
-    resolution: {integrity: sha512-kDsXaGAYFz3a9beakYcSmYZHJW7JHFpJ675tlInPWCJ0kNWGqlLhJTcYn5M7QGL19f0wPXaF/5bUomecTgmbYg==}
+  '@kitconcept/volto-solr@3.0.0-alpha.4':
+    resolution: {integrity: sha512-xsrzUUkRO0c/szTaP5ShIRFNkoZ/r4xyvnOokobqL1TJwaTGBstnX1HBJAoPPcuV2EPQnP2+LXvHchkVPvltDw==}
     peerDependencies:
       react: 18.2.0
       react-autosuggest: 10.1.0
@@ -17202,7 +17202,7 @@ snapshots:
       - typescript
       - use-sync-external-store
 
-  '@kitconcept/volto-solr@3.0.0-alpha.3(react-autosuggest@10.1.0(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
+  '@kitconcept/volto-solr@3.0.0-alpha.4(react-autosuggest@10.1.0(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
       buffer: 5.7.1
       lodash.debounce: 4.0.8

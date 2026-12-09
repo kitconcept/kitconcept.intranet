@@ -32,6 +32,11 @@
   <include package=".tasks" />
   <include package=".vocabularies" />
 
+  <adapter
+      factory=".contentlisting.CatalogContentListingObjectWithDateFallback"
+      for="Products.ZCatalog.CatalogBrains.AbstractCatalogBrain"
+      />
+
   <includeOverrides file="overrides.zcml" />
 
 </configure>

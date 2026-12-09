@@ -19,6 +19,7 @@
   & > li,
   & > p,
   & > span,
+  & > .block.html,
   & > .block.image.medium,
   & > .block.image.small {
     @include default-container-width();
@@ -27,6 +28,7 @@
 }
 #page-add,
 #page-edit {
+  .block-editor-html:not(.contained),
   .block.slate .slate-editor,
   .block-editor-image .inner .block.image:has(figure.medium),
   .block-editor-image .inner .block.image:has(figure.small) {

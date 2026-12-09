@@ -1,0 +1,1 @@
+Enable the HTML block for Site Administrators @iRohitSingh

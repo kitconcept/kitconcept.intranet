@@ -138,7 +138,7 @@ services:
     platform: linux/amd64
 
   solr:
-    image: ghcr.io/kitconcept/solr:${SOLR_TAG:-3.0.0a2}
+    image: ghcr.io/kitconcept/solr:${SOLR_TAG:-3.0.0a4}
     platform: linux/amd64
     command:
       - solr-precreate

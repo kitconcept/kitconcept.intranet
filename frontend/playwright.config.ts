@@ -14,6 +14,9 @@ const VLT_ONLY = [
   // VLT's active item in the mobile menu.
   'main/mobile-navigation.test.ts',
 ];
+// FRONTEND_URL is also what the shared login helpers read.
+const baseURL = process.env.FRONTEND_URL || 'http://localhost:3000';
+const frontendURL = new URL(baseURL);
 
 export default defineConfig({
   testDir: 'acceptance/tests',
@@ -33,8 +36,26 @@ export default defineConfig({
     timeout: 10_000,
   },
   use: {
-    // FRONTEND_URL is also what the shared login helpers read.
-    baseURL: process.env.FRONTEND_URL || 'http://localhost:3000',
+    baseURL,
+    // Page tests start after the visitor has made their consent choices.
+    storageState: {
+      cookies: [
+        'confirm_cookies',
+        'confirm_google',
+        'confirm_vimeo',
+        'confirm_youtube',
+      ].map((name) => ({
+        name,
+        value: '1',
+        domain: frontendURL.hostname,
+        path: '/',
+        expires: -1,
+        httpOnly: false,
+        secure: frontendURL.protocol === 'https:',
+        sameSite: 'Lax',
+      })),
+      origins: [],
+    },
     browserName: 'chromium',
     viewport: { width: 1440, height: 1000 },
     trace: 'retain-on-failure',

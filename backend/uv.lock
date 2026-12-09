@@ -98,7 +98,7 @@ constraints = [
     { name = "jsonschema-specifications", specifier = "==2025.9.1" },
     { name = "keyring", specifier = "==25.7.0" },
     { name = "kitconcept-core", specifier = "==2.2.1" },
-    { name = "kitconcept-voltolighttheme", specifier = ">=8.0.0" },
+    { name = "kitconcept-voltolighttheme", specifier = ">=8.3.0" },
     { name = "legacy-cgi", specifier = "==2.6.4" },
     { name = "lockfile", specifier = "==0.12.2" },
     { name = "lxml", specifier = "==6.1.3" },
@@ -1742,7 +1742,7 @@ wheels = [
 
 [[package]]
 name = "kitconcept-voltolighttheme"
-version = "8.1.5"
+version = "8.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "plone-api" },
@@ -1751,9 +1751,9 @@ dependencies = [
     { name = "plonegovbr-socialmedia" },
     { name = "products-cmfplone" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9b/2a/e4f9c5ec00420fd35d31edfe006e55747272bd23bbe72052261924595d84/kitconcept_voltolighttheme-8.1.5.tar.gz", hash = "sha256:252177de338c6c220003a3ca864b226b69f6f7766575f50a220daf17d170e49d", size = 1366425, upload-time = "2026-11-24T08:55:03.58Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/51/08/93d7f62d246983a3394d785f6ba722f1e81b55ce882cd8b06af713b4c001/kitconcept_voltolighttheme-8.3.0.tar.gz", hash = "sha256:1d3eb85b657ca1323b1fc37eee5536419e232eb340d866372003941e9eb3e4e7", size = 1367442, upload-time = "2026-12-09T17:06:21.785Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/12/98/f6fdf8f9b25454e0fe2029d261884104532b9bbc2bc8f4479df6234f8cfb/kitconcept_voltolighttheme-8.1.5-py3-none-any.whl", hash = "sha256:eb16e6e9ef58f886bd0ac0142ffd13407d6a1e702474b25d40ba4c33f5a3c62f", size = 1435024, upload-time = "2026-11-24T08:55:01.79Z" },
+    { url = "https://files.pythonhosted.org/packages/06/8a/66d022467c6ef0636cda6f86340dd730bf6db68ddbae83835474315b0f6b/kitconcept_voltolighttheme-8.3.0-py3-none-any.whl", hash = "sha256:72ca3bcfbb7e7886f430a9853d67de9a59672b3cb1653c26b577699cd082a764", size = 1437432, upload-time = "2026-12-09T17:06:19.808Z" },
 ]
 
 [[package]]

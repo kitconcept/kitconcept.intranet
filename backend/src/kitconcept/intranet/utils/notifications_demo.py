@@ -19,8 +19,8 @@ creating them anew.
 from datetime import timedelta
 from kitconcept.intranet import logger
 from kitconcept.intranet.notifications import storage
-from kitconcept.intranet.notifications.switch import notifications_enabled
 from kitconcept.intranet.notifications.subscribers import notify_authors
+from kitconcept.intranet.notifications.switch import notifications_enabled
 from plone import api
 from Products.CMFPlone.Portal import PloneSite
 from zope.event import notify

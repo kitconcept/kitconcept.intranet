@@ -112,7 +112,7 @@ The other types go to the people responsible for the item:
 |------|-----------------------------------------------|
 | `review_due` | `review_assignee`; the Content Owner, inherited from the nearest parent; all CLM Authors; the creator |
 | `review_delegated` | The new `review_assignee` |
-| `feedback` | "Feedback to" (`feedback_person`) if set, else the Content Owner. This follows the feedback email. |
+| `feedback` | The Person whose address gets the feedback email: "Feedback to" (`feedback_person`) if it has a `contact_email` the sender can see, else the Content Owner. Nobody when the email goes to the default feedback address. |
 
 The Content Owner doesn't get likes, edits, or state changes: an inherited owner of a large section would get every change in it.
 
@@ -130,8 +130,9 @@ Everything is stored in one annotation on the site root, under the key `kitconce
 ```text
 PersistentMapping
 ├── "items":    OOBTree  userid → PersistentList[PersistentMapping]   (newest first)
-├── "settings": OOBTree  userid → PersistentMapping {type: bool}
-└── "versions": OOBTree  userid → int   (changes whenever the user's list may look different)
+├── "settings":   OOBTree  userid → PersistentMapping {type: bool}
+├── "versions":   OOBTree  userid → int   (changes whenever the user's list may look different)
+└── "recipients": OOBTree  UID → OOTreeSet[userid]   (who got a notification about the item)
 ```
 
 Each stored notification holds `id`, `type`, `actor`, `uid`, `title`, `created`, `read`, and, for transitions, `transition`, `review_state`, and `review_state_title`.
@@ -225,11 +226,13 @@ The ETag is a hash of:
 |--------|-------|
 | A new or merged notification | `add_notification` |
 | Notifications marked as read | `mark_read` |
-| An edit or transition of an item the user authors, even when it creates no notification, for example their own edit | `notify_authors` |
-| An item the user authors is moved, renamed, or deleted, also through a parent | the `IObjectMovedEvent` subscriber |
+| An edit or transition of an item the user authors or has a notification about, even when it creates no notification, for example their own edit | `notify_authors` |
+| An item the user authors or has a notification about is moved, renamed, or deleted, also through a parent | the `IObjectMovedEvent` subscriber |
 
-Likes, edits, and state changes only go to the item's creators, so touching the creators covers those lists.
-Lists with review or feedback notifications about a renamed or moved item catch up through the hourly safety net below.
+Review and feedback notifications go to people who may not author the item, such as reviewers and Content Owners.
+`add_notification` records each recipient under the item's UID in `recipients`, and `storage.touch_item()` touches them after the creators.
+When the item is deleted, its entry in `recipients` is removed.
+Notifications stored before `recipients` existed went only to creators, who are touched anyway, so existing sites need no migration.
 Only users who already have notifications get a version; for everyone else there's nothing to invalidate.
 
 The hour is a safety net for changes no subscriber sees, such as new local roles that hide an item, a renamed actor, or a changed list of creators.

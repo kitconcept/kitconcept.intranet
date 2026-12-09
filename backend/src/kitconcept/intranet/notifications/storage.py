@@ -10,6 +10,7 @@ a poll that finds nothing new is answered with 304 Not Modified.
 """
 
 from BTrees.OOBTree import OOBTree
+from BTrees.OOBTree import OOTreeSet
 from datetime import UTC
 from datetime import datetime
 from datetime import timedelta
@@ -50,6 +51,10 @@ def _root(create: bool = False) -> PersistentMapping | None:
     if root is not None and create and "versions" not in root:
         # Sites created before versions existed get them on the next write.
         root["versions"] = OOBTree()
+    if root is not None and create and "recipients" not in root:
+        # UID -> user IDs with a notification about that item. Notifications
+        # stored before this went only to creators, who are touched anyway.
+        root["recipients"] = OOBTree()
     return root
 
 
@@ -72,6 +77,25 @@ def touch(userid: str) -> None:
         return
     root = _root(create=True)
     root["versions"][userid] = root["versions"].get(userid, 0) + 1
+
+
+def touch_item(uid: str | None, exclude=(), forget: bool = False) -> None:
+    """Touch everyone with a notification about the item ``uid``.
+
+    Users in ``exclude`` (its authors, already touched) are skipped. With
+    ``forget``, the item's recipients are dropped, as for a deleted item.
+    """
+    root = _root()
+    if not uid or root is None or "recipients" not in root:
+        return
+    recipients = root["recipients"].get(uid)
+    if recipients is None:
+        return
+    for userid in recipients:
+        if userid not in exclude:
+            touch(userid)
+    if forget:
+        del root["recipients"][uid]
 
 
 def get_settings(userid: str) -> dict:
@@ -149,6 +173,10 @@ def add_notification(
     })
     items.insert(0, item)
     del items[MAX_PER_USER:]
+    recipients = root["recipients"].get(uid)
+    if recipients is None:
+        recipients = root["recipients"][uid] = OOTreeSet()
+    recipients.insert(userid)
     touch(userid)
     return dict(item)
 

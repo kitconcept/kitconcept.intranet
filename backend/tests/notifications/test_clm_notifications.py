@@ -3,6 +3,7 @@
 from collective.person.behaviors.user import IPloneUser
 from datetime import date
 from kitconcept.intranet.notifications import clm
+from kitconcept.intranet.notifications import storage
 from kitconcept.intranet.utils.review_due_notifier import nofity_reviewer
 from kitconcept.intranet.utils.review_due_notifier import review_recipients
 from plone import api
@@ -73,20 +74,6 @@ class TestCLMRecipients:
             folder.responsible_person = people["editor"]
         transaction.commit()
         assert clm.content_owner_userid(child) == "editor"
-
-    def test_feedback_to_wins_over_content_owner(self, portal, people):
-        doc = portal["doc1"]
-        _set(doc, responsible_person=people["author"])
-        assert clm.feedback_userid(doc) == "author"
-        _set(doc, feedback_person=people["editor"])
-        assert clm.feedback_userid(doc) == "editor"
-
-    def test_feedback_to_without_login_notifies_nobody(self, portal, people):
-        doc = portal["doc1"]
-        _set(
-            doc, responsible_person=people["author"], feedback_person=people["nologin"]
-        )
-        assert clm.feedback_userid(doc) is None
 
 
 class TestReviewDue:
@@ -184,6 +171,11 @@ class TestFeedback:
             # the form looks up the "Feedback to" Person as the visitor.
             api.content.transition(portal["doc1"], "publish")
             api.content.transition(portal["editor-person"], "publish")
+            api.content.transition(portal["author-person"], "publish")
+            api.content.transition(portal["nologin-person"], "publish")
+            portal["editor-person"].contact_email = "editor-person@example.org"
+            portal["author-person"].contact_email = "author-person@example.org"
+            portal["nologin-person"].contact_email = "nologin@example.org"
         transaction.commit()
         _set(portal["doc1"], feedback_person=people["editor"])
 
@@ -207,3 +199,84 @@ class TestFeedback:
         assert self._send(author_session).status_code == 204
         items = _notifications(editor_session)
         assert items[0]["actor"]["id"] == "author"
+
+    @staticmethod
+    def _feedback(session):
+        """Feedback entries only: the author also hears about the publishing."""
+        return [item for item in _notifications(session) if item["type"] == "feedback"]
+
+    def _feedback_mail(self, sent_mails):
+        return next(m for m in sent_mails if m["recipient"] != "visitor@example.org")
+
+    def test_notification_follows_the_email_fallback(
+        self, portal, people, anon_request, author_session, editor_session, sent_mails
+    ):
+        # "Feedback to" has a login but no address: the email goes to the
+        # Content Owner, and so does the notification.
+        _set(portal["editor-person"], contact_email=None)
+        _set(portal["doc1"], responsible_person=people["author"])
+        assert self._send(anon_request).status_code == 204
+        assert self._feedback_mail(sent_mails)["recipient"] == (
+            "author-person@example.org"
+        )
+        assert len(self._feedback(author_session)) == 1
+        assert self._feedback(editor_session) == []
+
+    def test_feedback_to_without_login_notifies_nobody(
+        self, portal, people, anon_request, author_session, sent_mails
+    ):
+        _set(
+            portal["doc1"],
+            feedback_person=people["nologin"],
+            responsible_person=people["author"],
+        )
+        assert self._send(anon_request).status_code == 204
+        assert self._feedback_mail(sent_mails)["recipient"] == "nologin@example.org"
+        assert self._feedback(author_session) == []
+
+    def test_default_address_notifies_nobody(
+        self, portal, anon_request, editor_session, sent_mails
+    ):
+        _set(portal["editor-person"], contact_email=None)
+        assert self._send(anon_request).status_code == 204
+        assert self._feedback_mail(sent_mails)["recipient"] == "feedback@example.org"
+        assert self._feedback(editor_session) == []
+
+
+class TestRecipientsSeeChanges:
+    """Recipients who don't author the item get its new title and URL."""
+
+    @pytest.fixture(autouse=True)
+    def _delegated(self, portal, people, author_session, editor_session):
+        response = author_session.post(
+            "/doc1/@review/delegate", json={"assignee": "editor"}
+        )
+        assert response.status_code == 200, response.text
+        self.etag = editor_session.get("/@notifications").headers["ETag"]
+
+    def _poll(self, session):
+        return session.get("/@notifications", headers={"If-None-Match": self.etag})
+
+    def test_edit(self, author_session, editor_session):
+        author_session.patch("/doc1", json={"title": "Doc One"})
+        response = self._poll(editor_session)
+        assert response.status_code == 200
+        assert response.json()["items"][0]["title"] == "Doc One"
+
+    def test_rename(self, portal, editor_session):
+        transaction.begin()
+        with api.env.adopt_user(SITE_OWNER_NAME):
+            api.content.rename(obj=portal["doc1"], new_id="doc-renamed")
+        transaction.commit()
+        response = self._poll(editor_session)
+        assert response.status_code == 200
+        assert response.json()["items"][0]["@id"].endswith("/doc-renamed")
+
+    def test_delete_forgets_the_item(self, portal, editor_session):
+        uid = portal["doc1"].UID()
+        transaction.begin()
+        with api.env.adopt_user(SITE_OWNER_NAME):
+            api.content.delete(obj=portal["doc1"], check_linkintegrity=False)
+        transaction.commit()
+        assert self._poll(editor_session).status_code == 200
+        assert uid not in storage._root()["recipients"]

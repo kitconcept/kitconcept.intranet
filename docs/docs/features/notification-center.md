@@ -81,7 +81,7 @@ This section is the behavioural spec. Treat each rule as a testable assertion.
 | State change | Someone runs a workflow transition, such as publish or retract. | The item's creators |
 | Review due | The daily reminder job finds the item's next review date is today. | The reviewer; without one the Content Owner, then the CLM Authors, then the creator |
 | Review delegated | Someone delegates the item's review through `@review/delegate`. | The new reviewer |
-| Feedback | Someone sends the item's feedback form. | "Feedback to"; without it the Content Owner |
+| Feedback | Someone sends the item's feedback form. | Whoever gets the feedback email: "Feedback to", or the Content Owner when "Feedback to" has no email address |
 
 - {doc}`CLM <content-lifecycle-management>` fields point to Person items. A person is notified only if their Person
   item is linked to a user account.

@@ -46,16 +46,3 @@ def content_owner_uid(obj) -> str | None:
 def content_owner_userid(obj) -> str | None:
     """User ID of the item's Content Owner, inherited from the nearest parent."""
     return person_userid(content_owner_uid(obj))
-
-
-def feedback_userid(obj) -> str | None:
-    """User ID of who gets feedback: "Feedback to", else the Content Owner.
-
-    Follows the feedback email: when "Feedback to" is set, only that person
-    is considered, even if they have no login.
-    """
-    clm = ICLM(obj, None)
-    feedback_person = clm.feedback_person if clm is not None else None
-    if feedback_person:
-        return person_userid(feedback_person)
-    return content_owner_userid(obj)

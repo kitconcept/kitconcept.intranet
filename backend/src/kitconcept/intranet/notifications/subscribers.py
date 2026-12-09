@@ -2,11 +2,14 @@
 
 from .storage import add_notification
 from .storage import touch
+from .storage import touch_item
 from .switch import notifications_active
 from Acquisition import aq_base
 from plone import api
+from plone.uuid.interfaces import IUUID
 from zope.container.interfaces import IContainerModifiedEvent
 from zope.lifecycleevent.interfaces import IObjectAddedEvent
+from zope.lifecycleevent.interfaces import IObjectRemovedEvent
 
 import logging
 
@@ -25,19 +28,29 @@ def _authors(obj) -> list[str]:
     return list(obj.listCreators()) if list_creators is not None else []
 
 
-def _touch_authors(obj) -> None:
-    """Invalidate the cached notification lists of the item's authors.
+def _touch_authors(obj, forget: bool = False) -> None:
+    """Invalidate the cached notification lists that show the item.
 
-    Notifications about an item only ever go to its authors, so theirs are
-    the only lists that show its title, URL or visibility.
+    That is its authors, and everyone else who got a notification about it,
+    such as reviewers, Content Owners and feedback recipients.
     """
     if not notifications_active():
         return
-    for userid in _authors(obj):
+    authors = _authors(obj)
+    for userid in authors:
         try:
             touch(userid)
         except Exception:
             logger.exception("Could not update notifications of %s", userid)
+    _touch_recipients(obj, authors, forget)
+
+
+def _touch_recipients(obj, authors, forget: bool = False) -> None:
+    """Touch the item's notification recipients who aren't its authors."""
+    try:
+        touch_item(IUUID(obj, None), exclude=authors, forget=forget)
+    except Exception:
+        logger.exception("Could not update notifications about %r", obj)
 
 
 def notify_authors(obj, type_: str, extra: dict | None = None) -> None:
@@ -48,7 +61,8 @@ def notify_authors(obj, type_: str, extra: dict | None = None) -> None:
     if not notifications_active():
         return
     actor = _actor()
-    for userid in _authors(obj):
+    authors = _authors(obj)
+    for userid in authors:
         try:
             if not actor or add_notification(userid, type_, actor, obj, extra) is None:
                 # No notification (own action, opted out, anonymous), but the
@@ -57,6 +71,8 @@ def notify_authors(obj, type_: str, extra: dict | None = None) -> None:
         except Exception:
             # A notification must never break saving content.
             logger.exception("Could not store notification for %s", userid)
+    # Others with notifications about the item see its new title or state.
+    _touch_recipients(obj, authors)
 
 
 def notify_users(
@@ -91,7 +107,8 @@ def moved(obj, event) -> None:
     if IObjectAddedEvent.providedBy(event):
         # Newly created: nobody has notifications about it yet.
         return
-    _touch_authors(obj)
+    # Deleted: nothing can be notified about it anymore.
+    _touch_authors(obj, forget=IObjectRemovedEvent.providedBy(event))
 
 
 def transitioned(obj, event) -> None:

@@ -72,7 +72,7 @@
     }
   }
 
-  th:not([style*='--cellBackground']) {
+  th:not([style*='--block-table-cell-background']) {
     background-color: var(--wiki-table-header-bg);
   }
 
@@ -81,7 +81,7 @@
   }
 
   // Footer row (components/WikiTable/tableCalc.ts): styled like the header.
-  tr.wiki-table-footer > td:not([style*='--cellBackground']) {
+  tr.wiki-table-footer > td:not([style*='--block-table-cell-background']) {
     background-color: var(--wiki-table-header-bg);
   }
 
@@ -89,7 +89,7 @@
     font-weight: 600;
   }
 
-  tbody tr:hover > td:not([style*='--cellBackground']) {
+  tbody tr:hover > td:not([style*='--block-table-cell-background']) {
     background-color: var(--wiki-table-hover-bg);
   }
 }
@@ -661,12 +661,13 @@ svg.wiki-table-delete-icon {
   --wiki-table-calc-bg: #e3eefb;
   --wiki-table-calc-empty-bg: #fbe9e9;
 
-  tr.wiki-table-footer > td.wiki-table-calc:not([style*='--cellBackground']) {
+  tr.wiki-table-footer
+    > td.wiki-table-calc:not([style*='--block-table-cell-background']) {
     background-color: var(--wiki-table-calc-bg);
   }
 
   tr.wiki-table-footer
-    > td.wiki-table-calc-empty:not([style*='--cellBackground']) {
+    > td.wiki-table-calc-empty:not([style*='--block-table-cell-background']) {
     background-color: var(--wiki-table-calc-empty-bg);
   }
 }

@@ -22,12 +22,15 @@
  *         Relative imports are made absolute (shadowed files resolve
  *         relative imports against this package). Everything else is
  *         unchanged.
- * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.26/packages/plate/components/ui/table-node-static.tsx
- * FILE VERSION: @plone/plate 1.0.0-alpha.26
- * DATE: 2026-10-01
+ * FILE: https://github.com/plone/aurora/blob/plone-plate-1.0.0-alpha.36/packages/plate/components/ui/table-node-static.tsx
+ * FILE VERSION: @plone/plate 1.0.0-alpha.36
+ * DATE: 2026-12-09
  * TICKET: https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/655
  * DEVELOPER: @reekitconcept
  * CHANGELOG:
+ *  - Rebase on @plone/plate 1.0.0-alpha.36: a cell's background color is
+ *    set inline as `--block-table-cell-background` (was `--cellBackground`),
+ *    the name `@plone/plate/styles/content.css` now reads. @sneridagh
  *  - Rebase on @plone/plate 1.0.0-alpha.26: the table is styled by
  *    `@plone/plate/styles/content.css` (`block-table__*` classes) instead of
  *    Tailwind utilities, and cell borders are `data-border-*` attributes
@@ -404,7 +407,7 @@ export function TableCellElementStatic({
       className={cn(sortColumn !== null && 'wiki-table-sortable')}
       style={
         {
-          '--cellBackground': element.background,
+          '--block-table-cell-background': element.background,
           // OVERRIDE (836): a table on a step: the cell's share of the
           // table's width (the step), not px that would widen the table.
           // OVERRIDE: px otherwise, the column width for the fixed table

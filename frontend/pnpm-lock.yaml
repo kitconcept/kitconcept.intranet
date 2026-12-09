@@ -106,6 +106,7 @@ overrides:
   '@kitconcept/volto-dsgvo-banner': workspace:*
   '@kitconcept/volto-heading-block': workspace:*
   '@kitconcept/volto-highlight-block': workspace:*
+  '@kitconcept/volto-infobox-block': workspace:*
   '@kitconcept/volto-introduction-block': workspace:*
   '@kitconcept/volto-separator-block': workspace:*
   '@kitconcept/volto-banner-block': workspace:*
@@ -1449,6 +1450,9 @@ importers:
       '@kitconcept/volto-iframe-block':
         specifier: workspace:*
         version: link:../volto-iframe-block/packages/volto-iframe-block
+      '@kitconcept/volto-infobox-block':
+        specifier: workspace:*
+        version: link:../volto-infobox-block/packages/volto-infobox-block
       '@kitconcept/volto-introduction-block':
         specifier: workspace:*
         version: link:../volto-introduction-block/packages/volto-introduction-block
@@ -1465,8 +1469,8 @@ importers:
         specifier: workspace:*
         version: link:../volto-maintenance-banner/frontend/packages/volto-maintenance-banner
       '@kitconcept/volto-plate':
-        specifier: ^1.0.0-alpha.44
-        version: 1.0.0-alpha.44(76556cf8afb8e2c95ba961e1ce3c0cbb)
+        specifier: ^1.0.0-alpha.45
+        version: 1.0.0-alpha.45(4e545c5911058125f396c91fe7cc4246)
       '@kitconcept/volto-separator-block':
         specifier: workspace:*
         version: link:../volto-separator-block/packages/volto-separator-block
@@ -1943,6 +1947,49 @@ importers:
       release-it:
         specifier: ^17.1.1
         version: 17.11.0(typescript@5.9.3)
+
+  packages/volto-infobox-block/packages/volto-infobox-block:
+    dependencies:
+      '@kitconcept/volto-bm3-compat':
+        specifier: workspace:*
+        version: link:../../../volto-bm3-compat/packages/volto-bm3-compat
+      classnames:
+        specifier: ^2.5.1
+        version: 2.5.1
+      react:
+        specifier: ^18.2.0
+        version: 18.2.0
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.2.0(react@18.2.0)
+    devDependencies:
+      '@plone/registry':
+        specifier: workspace:*
+        version: link:../../../../core/packages/registry
+      '@plone/scripts':
+        specifier: workspace:*
+        version: link:../../../../core/packages/scripts
+      '@plone/types':
+        specifier: workspace:*
+        version: link:../../../../core/packages/types
+      '@testing-library/react':
+        specifier: ^16.2.0
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@types/react':
+        specifier: ^18.3.1
+        version: 18.3.31
+      '@types/react-dom':
+        specifier: ^18.3.1
+        version: 18.3.7(@types/react@18.3.31)
+      release-it:
+        specifier: ^19.0.5
+        version: 19.2.4(@types/node@24.19.1)(magicast@0.3.5)
+      typescript:
+        specifier: ^5.7.3
+        version: 5.9.3
+      vitest:
+        specifier: ^3.1.2
+        version: 3.2.7(@types/debug@4.1.13)(@types/node@24.19.1)(@vitest/ui@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1)
 
   packages/volto-introduction-block/packages/volto-introduction-block:
     dependencies:
@@ -4333,8 +4380,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kitconcept/volto-plate@1.0.0-alpha.44':
-    resolution: {integrity: sha512-/1zI3vTtczUL59N9rLCohKxhdOMEdJiA1fMwzNO/7f87vIHqo0x0TPqCx3uHWIX8OMDc0+F+E0VNMKmTpfzVbA==}
+  '@kitconcept/volto-plate@1.0.0-alpha.45':
+    resolution: {integrity: sha512-NBbgrV2WL4MDvk6Y3+okLtpaaKXbQGfFgjOLfwFhfwevpnVYS+4ThMm4VUt61sImAxxMEwRRVuyMm3gf3AiQGQ==}
     peerDependencies:
       '@platejs/ai': ^53.3.12
       '@plone/registry': workspace:*
@@ -4943,17 +4990,30 @@ packages:
       react-dom:
         optional: true
 
-  '@plone/icons@1.0.0-alpha.1':
-    resolution: {integrity: sha512-xITjcHCGoiFWDhf45v7b2sSNEsGex7C5QdUXS0415T1IIIIGTSIHX70thK+WtCdii5N7q+YdoRXLYpWIfonGjQ==}
+  '@plone/helpers@2.0.0-alpha.14':
+    resolution: {integrity: sha512-pdGcbHtdQVeY8qNP2H5Lsda766ffllwaqbupZRNl3lkIqWpAWk422VEVzpFRMIAmeyT0pSHJ379sVaFSpDAVkQ==}
     peerDependencies:
+      '@plone/registry': workspace:*
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
       react-dom:
         optional: true
 
-  '@plone/plate@1.0.0-alpha.27':
-    resolution: {integrity: sha512-RdphrjuKLqPd1Ibn833/CiT/bBHw4vohnO/LZQmoElr+Vu3gUB7u2lguxw/+wlqz9RJ6j2jmtZbUC80mNiXvLA==}
+  '@plone/icons@1.0.0-alpha.7':
+    resolution: {integrity: sha512-CjknTBf0jQmBSb2tlQ3VNbHRTtS8h63i5vgGbruEkud2xlpaq/dUDdN0BRjuatyT0KkqMQ73yVy9jmZAyyCTTw==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      vite: ^6.0.0 || ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+      vite:
+        optional: true
+
+  '@plone/plate@1.0.0-alpha.36':
+    resolution: {integrity: sha512-y9xW7oas1CFdUpGBbym9baaqFFk7gSed+nmbcy36yLX0xsEaltF9W0ocNtgO/Z5zpWJiXR1oBW7KALJZcGY4xQ==}
     peerDependencies:
       '@plone/icons': ^1.0.0-alpha.0
       '@plone/registry': workspace:*
@@ -4963,9 +5023,27 @@ packages:
       react-dom:
         optional: true
 
+  '@plone/quanta@1.0.0-alpha.10':
+    resolution: {integrity: sha512-5tP4NZrBUPyuXr42cPtq1rXKAmkM+aCsQ1H25e4jKlYUdV1VIJU+18G82VGSEbInIJsEv6cpXry+4soQFls8AA==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
+
   '@plone/scripts@3.10.7':
     resolution: {integrity: sha512-LV3xrMoCPS6nI1ap3i8lqs5dIc7dMTFlZmYdvujxSLigd4k2w9pG+4/ttrFAt5Qgt4ywy/rxT38dSPAhx9fP3Q==}
     hasBin: true
+
+  '@plone/types@3.0.0-alpha.15':
+    resolution: {integrity: sha512-FHDapmHfgPqWEDj6KWc2qgPKzKQdgS8SGUGxinykXys2XpglKusV7FAQ6UaGXRwu4MvRlzaYj5wnCMX9g44s5A==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      react-dom:
+        optional: true
 
   '@plone/volto-form-block@1.0.0-alpha.3':
     resolution: {integrity: sha512-/KWBoKWTceg1CFpqa3Rc8C+a9TNlnjdJWgCQm5jcOQkJQCqziuOmdbfv+slQsqp9hkkhDXo3e86LM07cUqstLw==}
@@ -14346,6 +14424,12 @@ packages:
   use-trace-update@1.3.2:
     resolution: {integrity: sha512-iQ5/z1IgFNTM/gYGineNa/i+Tq/efDY5m7cvema//YoWT5C0tP5rY0ttwiJKbLiAgfdIPptMI3mCc18iVfEu6Q==}
 
+  usehooks-ts@3.1.1:
+    resolution: {integrity: sha512-I4diPp9Cq6ieSUH2wu+fDAVQO43xwtulo+fKEidHUwZPnYImbtkTjzIJYcDcJqxgmX31GVqNFURodvcgHcW0pA==}
+    engines: {node: '>=16.15.0'}
+    peerDependencies:
+      react: ^16.8.0  || ^17 || ^18 || ^19 || ^19.0.0-rc
+
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
@@ -17146,7 +17230,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kitconcept/volto-plate@1.0.0-alpha.44(76556cf8afb8e2c95ba961e1ce3c0cbb)':
+  '@kitconcept/volto-plate@1.0.0-alpha.45(4e545c5911058125f396c91fe7cc4246)':
     dependencies:
       '@internationalized/date': 3.12.4
       '@platejs/ai': 53.3.15(@ai-sdk/react@4.0.119(react@18.2.0)(zod@4.6.5))(ai@7.0.116(zod@4.6.5))(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)
@@ -17160,8 +17244,10 @@ snapshots:
       '@platejs/slash-command': 53.0.0(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@platejs/suggestion': 53.2.3(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@plone/components': 4.2.3(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@plone/helpers': 2.0.0-alpha.12(@babel/core@7.29.7)(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@plone/plate': 1.0.0-alpha.27(@babel/core@7.29.7)(@babel/template@7.29.7)(@emoji-mart/data@1.2.1)(@playwright/test@1.64.0)(@plone/icons@1.0.0-alpha.1(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.2)(tailwind-merge@3.7.0)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1)))(@plone/registry@core+packages+registry)(@types/hoist-non-react-statics@3.3.7(@types/react@18.3.31))(@types/lodash@4.17.25)(@types/node@24.19.1)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@18.2.0))
+      '@plone/helpers': 2.0.0-alpha.14(@babel/core@7.29.7)(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@plone/icons': 1.0.0-alpha.7(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))
+      '@plone/plate': 1.0.0-alpha.36(@babel/core@7.29.7)(@babel/template@7.29.7)(@emoji-mart/data@1.2.1)(@playwright/test@1.64.0)(@plone/icons@1.0.0-alpha.7(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1)))(@plone/registry@core+packages+registry)(@svgr/core@8.1.0(typescript@5.9.3))(@types/hoist-non-react-statics@3.3.7(@types/react@18.3.31))(@types/lodash@4.17.25)(@types/node@24.19.1)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@18.2.0))(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))
+      '@plone/quanta': 1.0.0-alpha.10(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))
       '@plone/registry': link:core/packages/registry
       '@plone/types': link:core/packages/types
       '@radix-ui/react-dropdown-menu': 2.1.25(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -17187,7 +17273,7 @@ snapshots:
       - '@codemirror/view'
       - '@emoji-mart/data'
       - '@playwright/test'
-      - '@plone/icons'
+      - '@svgr/core'
       - '@types/hoist-non-react-statics'
       - '@types/lodash'
       - '@types/node'
@@ -17197,10 +17283,12 @@ snapshots:
       - immer
       - platejs
       - react-native
+      - rollup
       - scheduler
       - supports-color
       - typescript
       - use-sync-external-store
+      - vite
 
   '@kitconcept/volto-solr@3.0.0-alpha.4(react-autosuggest@10.1.0(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
@@ -18002,28 +18090,40 @@ snapshots:
       - '@babel/template'
       - '@types/react'
 
-  '@plone/icons@1.0.0-alpha.1(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.2)(tailwind-merge@3.7.0)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))':
+  '@plone/helpers@2.0.0-alpha.14(@babel/core@7.29.7)(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
+      '@plone/registry': link:core/packages/registry
+      jotai: 2.20.3(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@18.3.31)(react@18.2.0)
+      jotai-optics: 0.4.0(jotai@2.20.3(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@18.3.31)(react@18.2.0))(optics-ts@2.4.1)
+      optics-ts: 2.4.1
+      react: 18.2.0
+    optionalDependencies:
+      react-dom: 18.2.0(react@18.2.0)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - '@babel/template'
+      - '@types/react'
+
+  '@plone/icons@1.0.0-alpha.7(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))':
+    dependencies:
+      '@plone/types': 3.0.0-alpha.15(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@react-aria/utils': 3.34.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@react-spectrum/utils': 3.13.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(typescript@5.9.3))
       '@svgr/plugin-svgo': 8.1.0(@svgr/core@8.1.0(typescript@5.9.3))(typescript@5.9.3)
       clsx: 2.1.1
       react: 18.2.0
-      tailwind-variants: 3.3.1(tailwind-merge@3.7.0)(tailwindcss@4.3.3)
       vite-plugin-svgr: 4.5.0(rollup@4.64.2)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))
     optionalDependencies:
       react-dom: 18.2.0(react@18.2.0)
+      vite: 6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1)
     transitivePeerDependencies:
       - '@svgr/core'
       - rollup
       - supports-color
-      - tailwind-merge
-      - tailwindcss
       - typescript
-      - vite
 
-  '@plone/plate@1.0.0-alpha.27(@babel/core@7.29.7)(@babel/template@7.29.7)(@emoji-mart/data@1.2.1)(@playwright/test@1.64.0)(@plone/icons@1.0.0-alpha.1(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.2)(tailwind-merge@3.7.0)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1)))(@plone/registry@core+packages+registry)(@types/hoist-non-react-statics@3.3.7(@types/react@18.3.31))(@types/lodash@4.17.25)(@types/node@24.19.1)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@18.2.0))':
+  '@plone/plate@1.0.0-alpha.36(@babel/core@7.29.7)(@babel/template@7.29.7)(@emoji-mart/data@1.2.1)(@playwright/test@1.64.0)(@plone/icons@1.0.0-alpha.7(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1)))(@plone/registry@core+packages+registry)(@svgr/core@8.1.0(typescript@5.9.3))(@types/hoist-non-react-statics@3.3.7(@types/react@18.3.31))(@types/lodash@4.17.25)(@types/node@24.19.1)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@18.2.0))(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))':
     dependencies:
       '@ai-sdk/react': 4.0.119(react@18.2.0)(zod@4.6.5)
       '@ariakit/react': 0.4.41(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -18055,8 +18155,9 @@ snapshots:
       '@platejs/table': 53.0.9(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@platejs/toc': 53.0.0(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@platejs/toggle': 53.0.0(@babel/core@7.29.7)(@babel/template@7.29.7)(@types/react@18.3.31)(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@plone/helpers': 2.0.0-alpha.12(@babel/core@7.29.7)(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@plone/icons': 1.0.0-alpha.1(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.2)(tailwind-merge@3.7.0)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))
+      '@plone/helpers': 2.0.0-alpha.14(@babel/core@7.29.7)(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@plone/icons': 1.0.0-alpha.7(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))
+      '@plone/quanta': 1.0.0-alpha.10(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))
       '@plone/registry': link:core/packages/registry
       '@radix-ui/react-alert-dialog': 1.1.24(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@radix-ui/react-avatar': 1.2.7(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
@@ -18082,6 +18183,7 @@ snapshots:
       pdf-lib: 1.17.1
       platejs: 53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0))
       react: 18.2.0
+      react-aria: 3.53.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       react-aria-components: 1.22.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       react-dnd: 16.0.1(@types/hoist-non-react-statics@3.3.7(@types/react@18.3.31))(@types/node@24.19.1)(@types/react@18.3.31)(react@18.2.0)
       react-dnd-html5-backend: 16.0.1
@@ -18104,6 +18206,7 @@ snapshots:
       - '@babel/template'
       - '@emoji-mart/data'
       - '@playwright/test'
+      - '@svgr/core'
       - '@types/hoist-non-react-statics'
       - '@types/lodash'
       - '@types/node'
@@ -18111,10 +18214,33 @@ snapshots:
       - '@types/react-dom'
       - immer
       - react-native
+      - rollup
       - scheduler
       - supports-color
       - typescript
       - use-sync-external-store
+      - vite
+
+  '@plone/quanta@1.0.0-alpha.10(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))':
+    dependencies:
+      '@internationalized/date': 3.12.4
+      '@plone/icons': 1.0.0-alpha.7(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))
+      clsx: 2.1.1
+      react: 18.2.0
+      react-aria-components: 1.22.1(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      tailwind-merge: 3.7.0
+      tailwind-variants: 3.3.1(tailwind-merge@3.7.0)(tailwindcss@4.3.3)
+      tailwindcss: 4.3.3
+      tailwindcss-animate: 1.0.7(tailwindcss@4.3.3)
+      usehooks-ts: 3.1.1(react@18.2.0)
+    optionalDependencies:
+      react-dom: 18.2.0(react@18.2.0)
+    transitivePeerDependencies:
+      - '@svgr/core'
+      - rollup
+      - supports-color
+      - typescript
+      - vite
 
   '@plone/scripts@3.10.7':
     dependencies:
@@ -18136,6 +18262,12 @@ snapshots:
     transitivePeerDependencies:
       - debug
       - supports-color
+
+  '@plone/types@3.0.0-alpha.15(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
+    dependencies:
+      react: 18.2.0
+    optionalDependencies:
+      react-dom: 18.2.0(react@18.2.0)
 
   '@plone/volto-form-block@1.0.0-alpha.3(@internationalized/date@3.12.4)(@loadable/component@5.16.7(react@18.2.0))(classnames@2.5.1)(promise-file-reader@1.0.2)(query-string@9.5.1)(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(@types/react@18.3.31)(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react-router-dom@5.2.0(react@18.2.0))(react-toastify@5.5.0(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)(semantic-ui-react@2.1.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))':
     dependencies:
@@ -20714,16 +20846,6 @@ snapshots:
   axe-core@4.4.2: {}
 
   axe-core@4.7.2: {}
-
-  axios@1.20.0:
-    dependencies:
-      follow-redirects: 1.16.1(debug@4.4.3)
-      form-data: 4.0.6
-      https-proxy-agent: 5.0.1
-      proxy-from-env: 2.1.0
-    transitivePeerDependencies:
-      - debug
-      - supports-color
 
   axios@1.20.0(debug@4.3.4):
     dependencies:
@@ -29129,6 +29251,11 @@ snapshots:
 
   use-trace-update@1.3.2: {}
 
+  usehooks-ts@3.1.1(react@18.2.0):
+    dependencies:
+      lodash.debounce: 4.0.8
+      react: 18.2.0
+
   util-deprecate@1.0.2: {}
 
   util@0.12.5:
@@ -29467,7 +29594,7 @@ snapshots:
 
   wait-on@9.5.1:
     dependencies:
-      axios: 1.20.0
+      axios: 1.20.0(debug@4.4.3)
       joi: 18.2.9
       lodash: 4.18.1
       rxjs: 7.8.2

@@ -5,6 +5,11 @@
     i18n_domain="kitconcept.internet"
     >
 
+  <adapter
+      factory=".contentlisting.CatalogContentListingObjectWithDateFallback"
+      for="Products.ZCatalog.interfaces.ICatalogBrain"
+      />
+
   <browser:page
       name="querybuilderresults"
       for="*"

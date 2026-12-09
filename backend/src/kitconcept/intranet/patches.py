@@ -1,5 +1,7 @@
 from zope import schema
 
+import random
+
 
 def apply_type_settings_patch():
     # Add the global_allow field to the TypeOverviewForm.
@@ -94,6 +96,47 @@ def apply_types_info_patch():
     TypesInfo.__call__ = restricted_types_info
 
 
+def apply_uid_generator_patch():
+    """Random history ids instead of a counter.
+
+    CMFEditions gives every piece of versioned content a history id when it
+    saves its first version, from CMFUid's `portal_uidgenerator`, which
+    increments a counter stored on the tool: every content creation writes
+    that one persistent object, and content created at the same time
+    conflicts on it (ZODB ConflictError; "May cause ConflictErrors under
+    high load", says its docstring). Seen as failed image uploads when a
+    Wiki Page paste creates many Images at once.
+    https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/893
+
+    A random id below 2**62 writes nothing. History ids are keys of an
+    OOBTree in the histories storage and values of the `cmf_uid` catalog
+    index; they don't need to be sequential. With a million versioned items
+    the chance that two get the same id is about 1 in 10 million.
+    """
+    from Products.CMFUid.UniqueIdGeneratorTool import UniqueIdGeneratorTool
+
+    global counter_history_id
+    if UniqueIdGeneratorTool.__call__ is random_history_id:
+        return
+    counter_history_id = UniqueIdGeneratorTool.__call__
+    UniqueIdGeneratorTool.__call__ = random_history_id
+
+
+_random = random.SystemRandom()
+
+# CMFUid's own `UniqueIdGeneratorTool.__call__`, kept by the patch.
+counter_history_id = None
+
+# History ids are below this bound.
+HISTORY_ID_BOUND = 2**62
+
+
+def random_history_id(self):
+    """`UniqueIdGeneratorTool.__call__`: a random id, nothing written."""
+    return _random.randrange(1, HISTORY_ID_BOUND)
+
+
 def apply_patches():
     apply_type_settings_patch()
     apply_types_info_patch()
+    apply_uid_generator_patch()

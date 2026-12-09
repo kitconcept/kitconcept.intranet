@@ -35,6 +35,7 @@ This page explains how the pieces fit together, and why they're built the way th
 
 1.  Something happens to a content item: it's edited, it goes through a workflow transition, or it gets a like.
 2.  The backend creates one notification per **creator** of the item, unless the creator is the person who acted.
+    Content review and feedback notify the people responsible for the item instead.
 3.  The notifications are stored per user on the site root.
 4.  The frontend asks for them regularly and shows them in the bell and on the overview page.
 
@@ -47,8 +48,16 @@ Notifications come from two event subscribers and one explicit call, all in `kit
 | `IObjectModifiedEvent` on `IDexterityContent` | `modified` | `subscribers.modified` |
 | `IAfterTransitionEvent` on `IDexterityContent` | `transition` | `subscribers.transitioned` |
 | Adding a like in the `@vote` service | `like` | `services/votes.py` calls `notify_authors(context, "like")` |
+| The daily review reminder job | `review_due` | `utils/review_due_notifier.py` calls `notify_users(obj, [userid], "review_due", system=True)` |
+| Delegating a review in `@review/delegate` | `review_delegated` | `services/review.py` calls `notify_users` for the new reviewer |
+| Sending the feedback form, `@contact-form-feedback` | `feedback` | `services/feedback_contact_form.py` calls `notify_users` for the feedback recipient |
 
 Likes have no event of their own, so the `@vote` service calls `notify_authors` itself, only when a like is **added**.
+
+`notify_users(obj, userids, type_, extra, system)` notifies the given users instead of the authors.
+The actor is the current user, or nobody when anonymous or with `system=True`.
+The reminder job runs as a script with adopted roles, so it passes `system=True` rather than relying on the current user.
+The review types are only created when content review (`kitconcept.intranet.enable_content_review`) is on.
 
 Two kinds of events are ignored:
 
@@ -92,12 +101,27 @@ It works like the watch feature's `enable_content_watching` setting: on for new 
 
 ### Who is notified
 
-The recipients are the item's Dublin Core **creators**, from `listCreators()`.
+Likes, edits, and state changes go to the item's Dublin Core **creators**, from `listCreators()`.
 Creators are always there, are maintained by Plone, and editors can change them in the **Ownership** tab.
-The CLM behavior's `authors` field was not used: only site administrators can edit it, and it's often empty, while every item has at least one creator.
+The CLM behavior's `authors` field isn't used for them: only site administrators can edit it, and it's often empty, while every item has at least one creator.
+The CLM Authors are only a fallback for review reminders, below.
+
+The other types go to the people responsible for the item:
+
+| Type | Recipients, the first that resolves to a user |
+|------|-----------------------------------------------|
+| `review_due` | `review_assignee`; the Content Owner, inherited from the nearest parent; all CLM Authors; the creator |
+| `review_delegated` | The new `review_assignee` |
+| `feedback` | The Person whose address gets the feedback email: "Feedback to" (`feedback_person`) if it has a `contact_email` the sender can see, else the Content Owner. Nobody when the email goes to the default feedback address. |
+
+The Content Owner doesn't get likes, edits, or state changes: an inherited owner of a large section would get every change in it.
+
+CLM fields store the UIDs of Person items.
+`kitconcept.intranet.notifications.clm` resolves them to user IDs through the Person's linked user (`IPloneUser`); a Person without one is skipped.
 
 The actor is never notified about their own action.
-Anonymous actions notify nobody: there's nobody to name.
+Anonymous likes, edits, and state changes notify nobody: there's nobody to name.
+Review reminders and anonymous feedback are stored with `actor` set to `null`; the frontend words them without an actor.
 
 ## Storage
 
@@ -106,8 +130,9 @@ Everything is stored in one annotation on the site root, under the key `kitconce
 ```text
 PersistentMapping
 ├── "items":    OOBTree  userid → PersistentList[PersistentMapping]   (newest first)
-├── "settings": OOBTree  userid → PersistentMapping {type: bool}
-└── "versions": OOBTree  userid → int   (changes whenever the user's list may look different)
+├── "settings":   OOBTree  userid → PersistentMapping {type: bool}
+├── "versions":   OOBTree  userid → int   (changes whenever the user's list may look different)
+└── "recipients": OOBTree  UID → OOTreeSet[userid]   (who got a notification about the item)
 ```
 
 Each stored notification holds `id`, `type`, `actor`, `uid`, `title`, `created`, `read`, and, for transitions, `transition`, `review_state`, and `review_state_title`.
@@ -201,10 +226,13 @@ The ETag is a hash of:
 |--------|-------|
 | A new or merged notification | `add_notification` |
 | Notifications marked as read | `mark_read` |
-| An edit or transition of an item the user authors, even when it creates no notification, for example their own edit | `notify_authors` |
-| An item the user authors is moved, renamed, or deleted, also through a parent | the `IObjectMovedEvent` subscriber |
+| An edit or transition of an item the user authors or has a notification about, even when it creates no notification, for example their own edit | `notify_authors` |
+| An item the user authors or has a notification about is moved, renamed, or deleted, also through a parent | the `IObjectMovedEvent` subscriber |
 
-Notifications about an item only ever go to its creators, so touching the creators covers every list that shows the item.
+Review and feedback notifications go to people who may not author the item, such as reviewers and Content Owners.
+`add_notification` records each recipient under the item's UID in `recipients`, and `storage.touch_item()` touches them after the creators.
+When the item is deleted, its entry in `recipients` is removed.
+Notifications stored before `recipients` existed went only to creators, who are touched anyway, so existing sites need no migration.
 Only users who already have notifications get a version; for everyone else there's nothing to invalidate.
 
 The hour is a safety net for changes no subscriber sees, such as new local roles that hide an item, a renamed actor, or a changed list of creators.
@@ -249,11 +277,14 @@ Watch emails are only built for published content; a bell entry for watched cont
 
 Known limits of the MVP:
 
-- **Only creators are notified.**
+- **Only creators and the people responsible for reviews and feedback are notified.**
   Watchers get emails from the watch feature, but nothing in the bell.
+- **Overdue reviews aren't reminded again.**
+  The reminder job only matches today's due date.
   Watching whole areas isn't supported by either feature.
 - **No email.**
   The notification center itself sends none.
+  Review reminders and feedback still send their own emails, unchanged.
   An email digest would read from the same storage.
 - **No real-time push.**
   The REST API stays the same if push is added; the poller would only become a fallback.

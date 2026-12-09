@@ -1386,6 +1386,16 @@ msgstr ""
 msgid "nextReview"
 msgstr ""
 
+#. Default: "{actor} sent feedback on {title}"
+#: components/Notifications/helpers
+msgid "notificationFeedback"
+msgstr ""
+
+#. Default: "New feedback on {title}"
+#: components/Notifications/helpers
+msgid "notificationFeedbackAnonymous"
+msgstr ""
+
 #. Default: "{actor} liked {title}"
 #: components/Notifications/helpers
 msgid "notificationLike"
@@ -1406,6 +1416,31 @@ msgstr ""
 msgid "notificationReasonAuthor"
 msgstr ""
 
+#. Default: "You receive the feedback on this item"
+#: components/Notifications/helpers
+msgid "notificationReasonFeedback"
+msgstr ""
+
+#. Default: "You are responsible for reviewing this item"
+#: components/Notifications/helpers
+msgid "notificationReasonReviewer"
+msgstr ""
+
+#. Default: "{actor} delegated the review of {title} to you"
+#: components/Notifications/helpers
+msgid "notificationReviewDelegated"
+msgstr ""
+
+#. Default: "The review of {title} is due"
+#: components/Notifications/helpers
+msgid "notificationReviewDue"
+msgstr ""
+
+#. Default: "Someone sends feedback on content I am responsible for"
+#: components/Notifications/helpers
+msgid "notificationSettingFeedback"
+msgstr ""
+
 #. Default: "Someone likes content I author"
 #: components/Notifications/helpers
 msgid "notificationSettingLike"
@@ -1414,6 +1449,16 @@ msgstr ""
 #. Default: "Someone edits content I author"
 #: components/Notifications/helpers
 msgid "notificationSettingModified"
+msgstr ""
+
+#. Default: "Someone delegates a review to me"
+#: components/Notifications/helpers
+msgid "notificationSettingReviewDelegated"
+msgstr ""
+
+#. Default: "A review of content I am responsible for is due"
+#: components/Notifications/helpers
+msgid "notificationSettingReviewDue"
 msgstr ""
 
 #. Default: "Someone changes the state of content I author (publish, retract, …)"

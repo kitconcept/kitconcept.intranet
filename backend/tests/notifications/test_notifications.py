@@ -1,7 +1,7 @@
 from kitconcept.intranet.notifications import notifications_enabled
 from kitconcept.intranet.notifications import notifications_paused
-from kitconcept.intranet.notifications.switch import notifications_are_paused
 from kitconcept.intranet.notifications.switch import SETTING
+from kitconcept.intranet.notifications.switch import notifications_are_paused
 from kitconcept.intranet.upgrades.v20261116002 import (
     disable_notification_center_for_upgraded_sites,
 )
@@ -107,7 +107,14 @@ class TestNotifications:
 class TestNotificationSettings:
     def test_defaults(self, author_session):
         response = author_session.get("/@notifications-settings")
-        assert response.json() == {"like": True, "modified": True, "transition": True}
+        assert response.json() == {
+            "like": True,
+            "modified": True,
+            "transition": True,
+            "review_due": True,
+            "review_delegated": True,
+            "feedback": True,
+        }
 
     def test_opt_out(self, author_session, editor_session):
         response = author_session.patch(

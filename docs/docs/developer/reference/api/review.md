@@ -41,6 +41,9 @@ POST /my-page/@review/approve HTTP/1.1
 
 Assigns the content review to another user. Optionally attaches a comment.
 
+When the assignee changes, the new assignee gets a `review_delegated` notification in the notification center, unless they are the current user.
+See {doc}`notifications`.
+
 **Request body (JSON):**
 
 | Field      | Type   | Required | Description                                                                                |

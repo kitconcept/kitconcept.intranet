@@ -22,7 +22,9 @@ When you create a page, you're its first creator.
 Editors can add more creators in the **Ownership** tab of the page's edit form, and every one of them gets notified.
 
 :::{note}
-The **Authors** field of {doc}`content ownership <content-ownership>` is a different field, and doesn't decide who gets notified.
+The **Authors** field of {doc}`content ownership <content-ownership>` is a different field, and doesn't decide who gets notified about likes, edits, and state changes.
+The Authors, Content Owner, and Feedback to fields point to people's profiles.
+They're used for reviews and feedback, below, and notify you only if your profile is linked to your user account.
 :::
 
 Authorship is the simplest signal that a page matters to you.
@@ -47,6 +49,26 @@ Three things a colleague can do to your content create a notification:
   The notification names the new state, for example *Published*.
 
 Each notification says why you got it: "You are an author of this item."
+
+## Reviews and feedback
+
+Some notifications go to the people **responsible** for an item rather than to its authors:
+
+**A review is due**
+: The item's next {doc}`content review </features/content-review-reminders>` date is today.
+  It goes to the reviewer; without one to the Content Owner, then to the people in the **Authors** field, then to the creator.
+
+**A review is delegated to you**
+: A colleague hands the review of an item over to you.
+
+**Feedback arrives**
+: Someone sends the feedback form of an item.
+  It goes to the **Feedback to** person; without one to the Content Owner.
+  The notification doesn't contain the message, which you get by email as before.
+  Feedback from someone who isn't logged in shows no name.
+
+These come in addition to the emails you already get.
+The Content Owner isn't notified about likes, edits, and state changes: an owner of a whole section would hear about every change in it.
 
 ## What doesn't notify you
 

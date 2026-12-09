@@ -1,5 +1,6 @@
 from datetime import date
 from kitconcept.intranet.behaviors.content_review import IContentReview
+from kitconcept.intranet.notifications.subscribers import notify_users
 from kitconcept.intranet.utils.calc_due_date import calc_due_date
 from plone import api
 from plone.protect.interfaces import IDisableCSRFProtection
@@ -49,7 +50,12 @@ class ReviewPost(Service):
                 assignee = data.get("assignee", None)
                 if assignee not in vocabulary:
                     raise BadRequest(f"Assignee not found in vocabulary: {vocabulary}")
+                previous = self.context.review_assignee
                 self.context.review_assignee = assignee
+                if assignee != previous and api.portal.get_registry_record(
+                    "kitconcept.intranet.enable_content_review", default=False
+                ):
+                    notify_users(self.context, [assignee], "review_delegated")
             case ["postpone"]:
                 self.context.review_status = "Up-to-date"
                 data = json_body(self.request)

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { groupByDay, type Notification } from './helpers';
+import {
+  groupByDay,
+  messages,
+  NOTIFICATION_TYPES,
+  settingMessages,
+  type Notification,
+} from './helpers';
 
 const at = (created: string) => ({ id: created, created }) as Notification;
 
@@ -21,5 +27,14 @@ describe('groupByDay', () => {
       expect.stringMatching(/^2026-11-1\d$/),
     ]);
     expect(groups[0].items).toHaveLength(2);
+  });
+});
+
+describe('notification types', () => {
+  it('have a message and a preference each', () => {
+    for (const type of NOTIFICATION_TYPES) {
+      expect(messages[type]).toBeDefined();
+      expect(settingMessages[type]).toBeDefined();
+    }
   });
 });

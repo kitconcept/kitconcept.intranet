@@ -1638,7 +1638,7 @@ requires-dist = [
     { name = "kitconcept-keywordmanager", specifier = "==1.0.0a4" },
     { name = "kitconcept-maintenancebanner", specifier = "==1.0.0a3" },
     { name = "kitconcept-plate", specifier = "==1.0.0a44" },
-    { name = "kitconcept-solr", specifier = "==3.0.0a3" },
+    { name = "kitconcept-solr", specifier = "==3.0.0a4" },
     { name = "pas-plugins-authomatic", specifier = "==3.1.0" },
     { name = "pas-plugins-keycloakgroups", specifier = "==1.0.0b1" },
     { name = "pas-plugins-oidc", specifier = "==2.1.0" },
@@ -1724,7 +1724,7 @@ wheels = [
 
 [[package]]
 name = "kitconcept-solr"
-version = "3.0.0a3"
+version = "3.0.0a4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "collective-solr" },
@@ -1735,9 +1735,9 @@ dependencies = [
     { name = "products-cmfplone" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/95/2e/ef88c08607dde9ba521476ff61ae24491cffeb0159675192907eebd14063/kitconcept_solr-3.0.0a3.tar.gz", hash = "sha256:816eb082880fe6759101455500e8c7e30eeac8f1aa84b1d3276cc4fc8d637d69", size = 18747137, upload-time = "2026-09-30T11:36:12.062Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e9/e3/b9a9f18fb61c569c3170db36eee6a23fad4539f3066c7fdaa8d1f9806e25/kitconcept_solr-3.0.0a4.tar.gz", hash = "sha256:7b83dc35ddf79a17ae88a0d8ce726843a9a34beee8fc37932f1347ee153ceec7", size = 18749701, upload-time = "2026-12-09T09:10:29.49Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dd/12/a6b0bc6ce4d8930da3a283186281c10e42685fea1989d94ddf32515eb1b8/kitconcept_solr-3.0.0a3-py3-none-any.whl", hash = "sha256:6acaf722293418786cbb8e99bf00046118f76dccae4c207226e5c04960a6ca2f", size = 18988152, upload-time = "2026-09-30T11:36:07.464Z" },
+    { url = "https://files.pythonhosted.org/packages/70/ba/a8746d1043dfa3dcabc51072740d1c51654b34d87ecfc669ae2eade0f5c2/kitconcept_solr-3.0.0a4-py3-none-any.whl", hash = "sha256:de507eeee5868c486e19e2f9f860cd9b8727ab73a93de175d93c9fc8c48f86de", size = 18987477, upload-time = "2026-12-09T09:10:24.053Z" },
 ]
 
 [[package]]

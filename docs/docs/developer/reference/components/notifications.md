@@ -122,6 +122,8 @@ Following the title link, or the **View changes** link of a `modified` notificat
 **View changes** links to `<item URL>/historyview`.
 
 The text comes from the `messages` entry named after `item.type`, with the `actor`, `title`, and `state` values.
+Feedback without an actor uses `feedbackAnonymous` instead.
+The reason line on the overview page comes from `reasonMessages`, and is `reasonAuthor` for types not listed there.
 The icon comes from the `icons` map in the same file: `Heart`, `Pencil`, and `Workflow`.
 
 ### `NotificationSettings`
@@ -191,7 +193,7 @@ Exported from `components/Notifications/helpers.ts`.
 | Name | Description |
 |------|-------------|
 | `Notification`, `NotificationType`, `NotificationList`, `NotificationsState` | Types matching the {doc}`REST API </developer/reference/api/notifications>`. |
-| `NOTIFICATION_TYPES` | `['like', 'modified', 'transition']`. The order of the preferences checkboxes. |
+| `NOTIFICATION_TYPES` | `['like', 'modified', 'transition', 'review_due', 'review_delegated', 'feedback']`. The order of the preferences checkboxes. |
 | `POLL_INTERVAL` | `60_000`. |
 | `messages` | `react-intl` messages, including one per notification type. |
 | `settingMessages` | The preference label of each notification type. |

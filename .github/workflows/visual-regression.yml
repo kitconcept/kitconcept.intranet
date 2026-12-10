@@ -1,0 +1,142 @@
+name: Visual Regression Tests
+
+# Compares the intranet's example content (the `pages` project of
+# frontend/playwright-visual.config.ts) against the baseline screenshots in the
+# kitconcept/kitconcept-intranet-visual-regression repository.
+#
+# It runs nightly on the default branch instead of on every pull request, so
+# pull requests aren't blocked by screenshot diffs. It can also be started by
+# hand on any branch (e.g. before merging styling work). Read-only: baselines
+# are only updated through the "Update VRT Screenshots" workflow.
+#
+# It uses the container images that the "Main" workflow built and pushed for
+# the commit (tag `sha-<short sha>`), with the `a11y` compose profile: a
+# backend with the example content and the production frontend. Start it on a
+# commit whose "Main" run built the images.
+#
+# A failing run is the report: its summary lists the failing tests, and the
+# `visual-regression-results` artifact has the screenshots, diffs and the HTML
+# report. (Issues are disabled in this repository.) GitHub emails a failed
+# scheduled run only to whoever last changed the cron line.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Keep in sync with the default of config.yml.
+  NODE_VERSION: 24.x
+  COMPOSE_PROFILES: a11y
+
+jobs:
+  visual-regression:
+    runs-on: ubuntu-latest
+    name: Visual regression
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Checkout visual regression baselines
+        uses: actions/checkout@v7
+        with:
+          repository: kitconcept/kitconcept-intranet-visual-regression
+          ref: main
+          path: frontend/playwright/__screenshots__
+          persist-credentials: false
+
+      # Same tag as config.yml computes for the "Main" workflow.
+      - name: Compute the image tag
+        run: echo "BASE_TAG=sha-$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Load images needed for the visual tests
+        run: make ci-images-load
+
+      - name: Use Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Enable corepack
+        run: npm i -g corepack@latest && corepack enable
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: |
+          echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - uses: actions/cache@v6
+        name: Setup pnpm cache
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml', 'package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
+      - name: Install dependencies
+        run: make frontend-install
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+        working-directory: ./frontend
+
+      - uses: JarvusInnovations/background-action@v2
+        name: Start Servers
+        with:
+          run: |
+            make ci-containers-start &
+          wait-on: |
+            http-get://localhost:8080/plone
+            http://localhost:3000
+          tail: true
+          log-output-resume: stderr
+          wait-for: 10m
+          log-output: stderr,stdout
+          log-output-if: failure
+
+      - name: Run the visual regression tests
+        env:
+          # The reporters given on the command line replace those of the
+          # config, with their default output folders.
+          PLAYWRIGHT_HTML_OUTPUT_DIR: playwright/visual-report
+          PLAYWRIGHT_JSON_OUTPUT_FILE: playwright/visual-json/results.json
+        run: pnpm exec playwright test --config playwright-visual.config.ts --project pages --reporter=list,html,json
+        working-directory: ./frontend
+
+      - name: Summary
+        if: failure()
+        working-directory: ./frontend
+        run: |
+          report=playwright/visual-json/results.json
+          {
+            echo "## Visual regression tests failed"
+            echo
+            if [ -f "$report" ]; then
+              # A spec is "ok": false when it still failed after its retries.
+              failing=$(jq -r '.. | objects | select(has("specs")) | .specs[]
+                | select(.ok == false) | "- `\(.file)` › \(.title)"' "$report")
+              if [ -n "$failing" ]; then
+                echo "Failing tests:"
+                echo
+                echo "$failing"
+              else
+                echo "No failing tests in the results: the run failed before or outside the tests. See the log."
+              fi
+            else
+              echo "The tests didn't run. See the log."
+            fi
+            echo
+            echo "Screenshots, diffs and the HTML report are in the \`visual-regression-results\` artifact. If the changes are intended, run the \"Update VRT Screenshots\" workflow."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-regression-results
+          path: |
+            frontend/playwright/visual-results/
+            frontend/playwright/visual-report/
+            frontend/playwright/visual-json/
+          retention-days: 15

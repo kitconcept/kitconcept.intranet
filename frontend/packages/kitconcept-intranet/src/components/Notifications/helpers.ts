@@ -1,6 +1,12 @@
 import { defineMessages } from 'react-intl';
 
-export type NotificationType = 'like' | 'modified' | 'transition';
+export type NotificationType =
+  | 'like'
+  | 'modified'
+  | 'transition'
+  | 'review_due'
+  | 'review_delegated'
+  | 'feedback';
 
 export type Notification = {
   '@id': string;
@@ -10,7 +16,9 @@ export type Notification = {
   portal_type: string;
   created: string;
   read: boolean;
-  actor: { id: string; fullname: string };
+  /** Null when nobody triggered it in person: a review reminder, or
+   * feedback from an anonymous visitor. */
+  actor: { id: string; fullname: string } | null;
   transition?: string;
   review_state?: string;
   review_state_title?: string;
@@ -34,6 +42,9 @@ export const NOTIFICATION_TYPES: NotificationType[] = [
   'like',
   'modified',
   'transition',
+  'review_due',
+  'review_delegated',
+  'feedback',
 ];
 
 /** How often the unread count is refreshed while the page stays open. */
@@ -57,6 +68,30 @@ export const messages = defineMessages({
   transition: {
     id: 'notificationTransition',
     defaultMessage: '{actor} changed the state of {title} to {state}',
+  },
+  review_due: {
+    id: 'notificationReviewDue',
+    defaultMessage: 'The review of {title} is due',
+  },
+  review_delegated: {
+    id: 'notificationReviewDelegated',
+    defaultMessage: '{actor} delegated the review of {title} to you',
+  },
+  feedback: {
+    id: 'notificationFeedback',
+    defaultMessage: '{actor} sent feedback on {title}',
+  },
+  feedbackAnonymous: {
+    id: 'notificationFeedbackAnonymous',
+    defaultMessage: 'New feedback on {title}',
+  },
+  reasonReviewer: {
+    id: 'notificationReasonReviewer',
+    defaultMessage: 'You are responsible for reviewing this item',
+  },
+  reasonFeedback: {
+    id: 'notificationReasonFeedback',
+    defaultMessage: 'You receive the feedback on this item',
   },
   reasonAuthor: {
     id: 'notificationReasonAuthor',
@@ -116,12 +151,36 @@ export const messages = defineMessages({
     defaultMessage:
       'Someone changes the state of content I author (publish, retract, …)',
   },
+  settingReviewDue: {
+    id: 'notificationSettingReviewDue',
+    defaultMessage: 'A review of content I am responsible for is due',
+  },
+  settingReviewDelegated: {
+    id: 'notificationSettingReviewDelegated',
+    defaultMessage: 'Someone delegates a review to me',
+  },
+  settingFeedback: {
+    id: 'notificationSettingFeedback',
+    defaultMessage: 'Someone sends feedback on content I am responsible for',
+  },
 });
 
 export const settingMessages = {
   like: messages.settingLike,
   modified: messages.settingModified,
   transition: messages.settingTransition,
+  review_due: messages.settingReviewDue,
+  review_delegated: messages.settingReviewDelegated,
+  feedback: messages.settingFeedback,
+};
+
+/** Why the user sees a notification of this type; authors by default. */
+export const reasonMessages: Partial<
+  Record<NotificationType, (typeof messages)[keyof typeof messages]>
+> = {
+  review_due: messages.reasonReviewer,
+  review_delegated: messages.reasonReviewer,
+  feedback: messages.reasonFeedback,
 };
 
 function startOfDay(date: Date): number {

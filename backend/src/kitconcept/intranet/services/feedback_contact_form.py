@@ -2,6 +2,8 @@ from datetime import datetime
 from email.message import EmailMessage
 from email.utils import formataddr
 from kitconcept.intranet import _
+from kitconcept.intranet.notifications.clm import person_userid
+from kitconcept.intranet.notifications.subscribers import notify_users
 from plone import api
 from plone.protect.interfaces import IDisableCSRFProtection
 from plone.restapi.deserializer import json_body
@@ -172,18 +174,34 @@ class FeedbackPostContactForm(Service):
             if responsible_person_uuid
             else None
         )
-        feedback_recipient_email = (
-            getattr(feedback_member, "contact_email", None)
-            or getattr(responsible_member, "contact_email", None)
-            or ""
+        # The Person whose address gets the email also gets the notification.
+        recipient_person = next(
+            (
+                member
+                for member in (feedback_member, responsible_member)
+                if getattr(member, "contact_email", None)
+            ),
+            None,
         )
-        if not feedback_recipient_email:
-            feedback_recipient_email = default_email
+        feedback_recipient_email = (
+            recipient_person.contact_email if recipient_person else default_email
+        )
         data["feedback_recipient_email"] = feedback_recipient_email
         data["cc_email"] = cc_email
         validated = self._validate(data, parent_object)
         self._send_feedback_email(validated)
         self._send_confirmation_email(validated)
+        # Only "New feedback on …": the message itself stays in the email.
+        try:
+            recipient = (
+                person_userid(recipient_person.UID()) if recipient_person else None
+            )
+        except Exception:
+            # The emails are sent: a notification must not fail the request.
+            logger.exception("Could not find who gets the feedback notification")
+            recipient = None
+        if recipient:
+            notify_users(parent_object, [recipient], "feedback")
         return self.reply_no_content()
 
     def _translate(self, msg):

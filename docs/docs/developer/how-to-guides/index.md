@@ -30,5 +30,6 @@ override-components
 configure-reminders-for-content
 add-notification-type
 refresh-notification-demo
+visual-regression-tests
 pause-notifications
 ```

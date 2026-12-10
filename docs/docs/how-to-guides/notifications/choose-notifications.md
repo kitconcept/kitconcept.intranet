@@ -1,7 +1,7 @@
 ---
 myst:
   html_meta:
-    description: "Choose which notifications you get: likes, edits, and state changes of content you author."
+    description: "Choose which notifications you get: likes, edits, and state changes of content you author, due and delegated reviews, and feedback."
     keywords: "how-to, notifications, preferences, settings"
 doc_type: how-to
 audience: editor
@@ -29,6 +29,9 @@ This guide shows you how to switch a type of notification on or off.
     | Someone likes content I author | a colleague likes one of your pages |
     | Someone edits content I author | a colleague edits one of your pages |
     | Someone changes the state of content I author (publish, retract, …) | a colleague publishes, retracts, or otherwise changes the workflow state of one of your pages |
+    | A review of content I am responsible for is due | the review of content you're responsible for is due |
+    | Someone delegates a review to me | a colleague delegates the review of an item to you |
+    | Someone sends feedback on content I am responsible for | someone sends feedback on content you receive feedback for |
 
 4.  Click outside the popover, or press {kbd}`Esc`, to close it.
 

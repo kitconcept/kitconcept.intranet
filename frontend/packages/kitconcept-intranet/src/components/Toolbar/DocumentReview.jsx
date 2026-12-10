@@ -76,11 +76,13 @@ const DocumentReview = (props) => {
             {intl.formatMessage(messages.markAsReviewed)}
           </button>
         </li>
+        {/* "Changes requested" has no action yet: hidden until it does.
         <li>
           <button type="button" role="menuitem" onClick={() => {}}>
             {intl.formatMessage(messages.markChangesRequired)}
           </button>
         </li>
+        */}
         <li>
           <button
             type="button"

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-12-03T10:51:39.003Z\n"
+"POT-Creation-Date: 2026-12-08T09:14:53.308Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -402,6 +402,26 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
+#. Default: "Image not uploaded"
+#: components/WikiEditor/messages
+msgid "Image not uploaded"
+msgstr ""
+
+#. Default: "Image too large"
+#: components/WikiEditor/messages
+msgid "Image too large"
+msgstr ""
+
+#. Default: "Images are still uploading"
+#: components/WikiEditor/messages
+msgid "Images are still uploading"
+msgstr ""
+
+#. Default: "Images that are not uploaded"
+#: components/WikiEditor/messages
+msgid "Images that are not uploaded"
+msgstr ""
+
 #. Default: "In review"
 #: components/Header/HeaderSearch
 msgid "In review"
@@ -783,6 +803,11 @@ msgstr ""
 msgid "Room"
 msgstr ""
 
+#. Default: "Save again once the pasted images are uploaded."
+#: components/WikiEditor/messages
+msgid "Save again once the pasted images are uploaded."
+msgstr ""
+
 #. Default: "Search"
 #: components/Header/HeaderSearch
 msgid "Search"
@@ -882,6 +907,11 @@ msgstr ""
 #. Default: "Site Setup"
 #: components/Header/useHeaderBreadcrumbs
 msgid "Site Setup"
+msgstr ""
+
+#. Default: "Some pasted images were left out"
+#: components/WikiEditor/messages
+msgid "Some pasted images were left out"
 msgstr ""
 
 #. Default: "Something went wrong while changing the watch status."
@@ -1025,6 +1055,16 @@ msgstr ""
 msgid "The displayed content is tailored to your organizational unit and location."
 msgstr ""
 
+#. Default: "The image “{name}” ({size, number} MB) is larger than {limit, number} MB."
+#: components/WikiEditor/messages
+msgid "The image “{name}” ({size, number} MB) is larger than {limit, number} MB."
+msgstr ""
+
+#. Default: "The image “{name}” could not be uploaded."
+#: components/WikiEditor/messages
+msgid "The image “{name}” could not be uploaded."
+msgstr ""
+
 #. Default: "The table takes the width of the surrounding block"
 #: index
 msgid "The table takes the width of the surrounding block"
@@ -1084,6 +1124,11 @@ msgstr ""
 #. Default: "Updated"
 #: components/Header/HeaderSearch
 msgid "Updated"
+msgstr ""
+
+#. Default: "Uploading pasted images"
+#: components/WikiEditor/messages
+msgid "Uploading pasted images"
 msgstr ""
 
 #. Default: "Use preset review interval"
@@ -1348,6 +1393,16 @@ msgstr ""
 msgid "nextReview"
 msgstr ""
 
+#. Default: "{actor} sent feedback on {title}"
+#: components/Notifications/helpers
+msgid "notificationFeedback"
+msgstr ""
+
+#. Default: "New feedback on {title}"
+#: components/Notifications/helpers
+msgid "notificationFeedbackAnonymous"
+msgstr ""
+
 #. Default: "{actor} liked {title}"
 #: components/Notifications/helpers
 msgid "notificationLike"
@@ -1368,6 +1423,31 @@ msgstr ""
 msgid "notificationReasonAuthor"
 msgstr ""
 
+#. Default: "You receive the feedback on this item"
+#: components/Notifications/helpers
+msgid "notificationReasonFeedback"
+msgstr ""
+
+#. Default: "You are responsible for reviewing this item"
+#: components/Notifications/helpers
+msgid "notificationReasonReviewer"
+msgstr ""
+
+#. Default: "{actor} delegated the review of {title} to you"
+#: components/Notifications/helpers
+msgid "notificationReviewDelegated"
+msgstr ""
+
+#. Default: "The review of {title} is due"
+#: components/Notifications/helpers
+msgid "notificationReviewDue"
+msgstr ""
+
+#. Default: "Someone sends feedback on content I am responsible for"
+#: components/Notifications/helpers
+msgid "notificationSettingFeedback"
+msgstr ""
+
 #. Default: "Someone likes content I author"
 #: components/Notifications/helpers
 msgid "notificationSettingLike"
@@ -1376,6 +1456,16 @@ msgstr ""
 #. Default: "Someone edits content I author"
 #: components/Notifications/helpers
 msgid "notificationSettingModified"
+msgstr ""
+
+#. Default: "Someone delegates a review to me"
+#: components/Notifications/helpers
+msgid "notificationSettingReviewDelegated"
+msgstr ""
+
+#. Default: "A review of content I am responsible for is due"
+#: components/Notifications/helpers
+msgid "notificationSettingReviewDue"
 msgstr ""
 
 #. Default: "Someone changes the state of content I author (publish, retract, …)"
@@ -1770,6 +1860,36 @@ msgstr ""
 #. Default: "{count, plural, one {# task} other {# tasks}}"
 #: components/Tasks/Tasks
 msgid "taskCount"
+msgstr ""
+
+#. Default: "{count, plural, one {# image could not be uploaded.} other {# images could not be uploaded.}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image could not be uploaded.} other {# images could not be uploaded.}}"
+msgstr ""
+
+#. Default: "{count, plural, one {# image in the page was not uploaded. Delete it or paste it again, then save.} other {# images in the page were not uploaded. Delete them or paste them again, then save.}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image in the page was not uploaded. Delete it or paste it again, then save.} other {# images in the page were not uploaded. Delete them or paste them again, then save.}}"
+msgstr ""
+
+#. Default: "{count, plural, one {# image is larger than {limit, number} MB.} other {# images are larger than {limit, number} MB.}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image is larger than {limit, number} MB.} other {# images are larger than {limit, number} MB.}}"
+msgstr ""
+
+#. Default: "{count, plural, one {# image uploaded} other {# images uploaded}}"
+#: components/WikiEditor/messages
+msgid "{count, plural, one {# image uploaded} other {# images uploaded}}"
+msgstr ""
+
+#. Default: "{done} of {total} done."
+#: components/WikiEditor/messages
+msgid "{done} of {total} done."
+msgstr ""
+
+#. Default: "{done} of {total} done. Please wait before saving."
+#: components/WikiEditor/messages
+msgid "{done} of {total} done. Please wait before saving."
 msgstr ""
 
 #. Default: "{shown} of {total} rows"

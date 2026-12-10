@@ -19,6 +19,7 @@
   & > li,
   & > p,
   & > span,
+  & > .block.html,
   & > .block.image.medium,
   & > .block.image.small {
     @include default-container-width();
@@ -27,6 +28,7 @@
 }
 #page-add,
 #page-edit {
+  .block-editor-html:not(.contained),
   .block.slate .slate-editor,
   .block-editor-image .inner .block.image:has(figure.medium),
   .block-editor-image .inner .block.image:has(figure.small) {
@@ -76,4 +78,17 @@ body:not(.contenttype-wikipage) {
 }
 .contents-table-wrapper .table svg {
   display: inline-block;
+}
+
+// Object Browser icon view in two columns.
+.object-browser ul.object-listing:has(> .image-wrapper) {
+  display: grid;
+  align-content: start;
+  grid-template-columns: repeat(auto-fill, minmax(159px, 1fr));
+  justify-items: center;
+
+  > .image-wrapper {
+    display: block;
+    float: none;
+  }
 }

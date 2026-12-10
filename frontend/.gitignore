@@ -2,13 +2,10 @@
 .settings/
 .vscode
 *~
-cypress/screenshots/
-cypress/videos/
 acceptance/node_modules
 .storybook-build
 build
 /core/
-!/cypress/core/
 node_modules
 results
 yarn.lock
@@ -16,3 +13,10 @@ yarn.lock
 
 packages/*
 !packages/kitconcept-intranet
+
+# Visual regression: results, and the baselines checked out from
+# kitconcept/kitconcept-intranet-visual-regression
+/playwright/visual-*
+/playwright/__screenshots__/
+# Wiki baselines: machine specific, taken locally around upgrades
+/acceptance/visual/__screenshots__/

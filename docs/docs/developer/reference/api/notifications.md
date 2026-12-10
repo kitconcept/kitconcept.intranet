@@ -54,12 +54,12 @@ Notifications about content the current user can't view, because it was deleted 
 | Key | Type | Description |
 |-----|------|-------------|
 | `id` | string | Notification ID, a 32-character hex string. Use it to mark the notification as read. |
-| `type` | string | `like`, `modified`, or `transition`. |
+| `type` | string | `like`, `modified`, `transition`, `review_due`, `review_delegated`, or `feedback`. |
 | `@id` | string | Current URL of the content item. |
 | `uid` | string | UID of the content item. |
 | `title` | string | Current title of the content item. |
 | `portal_type` | string | Content type of the item. |
-| `actor` | object | Who did it: `{"id": "<userid>", "fullname": "<full name>"}`. `fullname` falls back to the user ID. |
+| `actor` | object or null | Who did it: `{"id": "<userid>", "fullname": "<full name>"}`. `fullname` falls back to the user ID. `null` for review reminders and for feedback from anonymous visitors. |
 | `created` | string | ISO 8601 timestamp in UTC. For merged edits, the time of the latest edit. |
 | `read` | boolean | Whether the notification has been read. |
 | `transition` | string | `transition` only. ID of the workflow transition, for example `publish`. |
@@ -203,7 +203,7 @@ Authorization: Bearer <token>
 ```
 
 ```json
-{"like": true, "modified": true, "transition": true}
+{"like": true, "modified": true, "transition": true, "review_due": true, "review_delegated": true, "feedback": true}
 ```
 
 ## `PATCH /@notifications-settings`
@@ -227,7 +227,7 @@ Authorization: Bearer <token>
 ```
 
 ```json
-{"like": false, "modified": true, "transition": true}
+{"like": false, "modified": true, "transition": true, "review_due": true, "review_delegated": true, "feedback": true}
 ```
 
 ### Errors

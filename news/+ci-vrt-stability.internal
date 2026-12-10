@@ -1,0 +1,1 @@
+Fix flaky links in the CI test frontends by setting `RAZZLE_API_PATH`, wait for pages to settle before visual screenshots, report visual failures in the run summary instead of an issue, and split the intranet and VLT acceptance jobs into three shards. @sneridagh

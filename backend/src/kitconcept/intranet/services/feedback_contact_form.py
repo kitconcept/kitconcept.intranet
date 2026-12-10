@@ -240,6 +240,17 @@ class FeedbackPostContactForm(Service):
                 self._translate(_("Please enter your organisational email address."))
             )
 
+        system_email = api.portal.get_registry_record("plone.email_from_address")
+        if not system_email:
+            raise BadRequest(
+                self._translate(
+                    _(
+                        "No website sender email address has been configured. "
+                        "Please contact your website administrator."
+                    )
+                )
+            )
+
         return {
             "name": name or reporter_email,
             "reporter_email": reporter_email,
@@ -249,7 +260,7 @@ class FeedbackPostContactForm(Service):
             "title": parent_object.title,
             "url": parent_object.absolute_url(),
             "feedback_recipient_email": data.get("feedback_recipient_email"),
-            "system_email": api.portal.get_registry_record("plone.email_from_address"),
+            "system_email": system_email,
             "user_agent": data.get("user_agent"),
             "window_width": data.get("window_width"),
             "window_height": data.get("window_height"),
@@ -309,19 +320,6 @@ class FeedbackPostContactForm(Service):
                 immediate=True,
             )
         except Exception as e:
-            if (
-                isinstance(e, ValueError)
-                and str(e) == "MailHost is not configured."
-                and not api.portal.get_registry_record("plone.smtp_host")
-            ):
-                raise BadRequest(
-                    self._translate(
-                        _(
-                            "No mail server has been configured. "
-                            "Please contact your website administrator."
-                        )
-                    )
-                ) from e
             logger.exception(f"Unable to send email: {e!s}")
             raise Exception(
                 self._translate(

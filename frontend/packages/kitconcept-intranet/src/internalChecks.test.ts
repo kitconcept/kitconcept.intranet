@@ -27,6 +27,7 @@ const normalizeVersion = (version: unknown) =>
 const excludedPackages = new Set([
   '@eeacms/volto-accordion-block',
   '@plonegovbr/volto-social-media',
+  '@kitconcept/volto-dsgvo-banner',
 ]);
 
 describe('internal checks', () => {

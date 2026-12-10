@@ -31,12 +31,6 @@ export default function install(config: ConfigType) {
     { match: '/', component: DashboardMenu, props: {} },
   ];
 
-  config.settings.DSGVOBanner = Object.assign({}, config.settings.DSGVOBanner, {
-    showBanner: true,
-    tracker: {},
-  });
-  config.blocks.blocksConfig.dsgvoBanner.restricted = true;
-
   config.settings.isMultilingual = false;
   config.settings.nonContentRoutes = nonContentRoutes;
   config.settings.defaultLanguage = process.env.SITE_DEFAULT_LANGUAGE || 'de';

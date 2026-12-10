@@ -1469,8 +1469,8 @@ importers:
         specifier: workspace:*
         version: link:../volto-maintenance-banner/frontend/packages/volto-maintenance-banner
       '@kitconcept/volto-plate':
-        specifier: ^1.0.0-alpha.45
-        version: 1.0.0-alpha.45(4e545c5911058125f396c91fe7cc4246)
+        specifier: ^1.0.0-alpha.47
+        version: 1.0.0-alpha.47(4e545c5911058125f396c91fe7cc4246)
       '@kitconcept/volto-separator-block':
         specifier: workspace:*
         version: link:../volto-separator-block/packages/volto-separator-block
@@ -4380,8 +4380,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kitconcept/volto-plate@1.0.0-alpha.45':
-    resolution: {integrity: sha512-NBbgrV2WL4MDvk6Y3+okLtpaaKXbQGfFgjOLfwFhfwevpnVYS+4ThMm4VUt61sImAxxMEwRRVuyMm3gf3AiQGQ==}
+  '@kitconcept/volto-plate@1.0.0-alpha.47':
+    resolution: {integrity: sha512-Z9e4N3C6QAU8ZgQDHOpjGLuIrdZ6VEEXxR8tLs2nMOFcRlrQ0lkjBBZhjlm/NWNiup+CWWjO5liOvE5/A4KwfA==}
     peerDependencies:
       '@platejs/ai': ^53.3.12
       '@plone/registry': workspace:*
@@ -17230,7 +17230,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kitconcept/volto-plate@1.0.0-alpha.45(4e545c5911058125f396c91fe7cc4246)':
+  '@kitconcept/volto-plate@1.0.0-alpha.47(4e545c5911058125f396c91fe7cc4246)':
     dependencies:
       '@internationalized/date': 3.12.4
       '@platejs/ai': 53.3.15(@ai-sdk/react@4.0.119(react@18.2.0)(zod@4.6.5))(ai@7.0.116(zod@4.6.5))(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)
@@ -17243,6 +17243,7 @@ snapshots:
       '@platejs/mention': 53.0.0(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@platejs/slash-command': 53.0.0(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@platejs/suggestion': 53.2.3(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@platejs/toc': 53.0.0(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@plone/components': 4.2.3(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@plone/helpers': 2.0.0-alpha.14(@babel/core@7.29.7)(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@plone/icons': 1.0.0-alpha.7(@svgr/core@8.1.0(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.2)(yaml@2.9.1))

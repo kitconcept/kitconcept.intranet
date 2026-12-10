@@ -309,6 +309,19 @@ class FeedbackPostContactForm(Service):
                 immediate=True,
             )
         except Exception as e:
+            if (
+                isinstance(e, ValueError)
+                and str(e) == "MailHost is not configured."
+                and not api.portal.get_registry_record("plone.smtp_host")
+            ):
+                raise BadRequest(
+                    self._translate(
+                        _(
+                            "No mail server has been configured. "
+                            "Please contact your website administrator."
+                        )
+                    )
+                ) from e
             logger.exception(f"Unable to send email: {e!s}")
             raise Exception(
                 self._translate(

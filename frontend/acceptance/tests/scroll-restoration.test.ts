@@ -13,6 +13,20 @@ const ITEMS = 20;
 
 const scrollY = (page: Page) => page.evaluate(() => Math.round(window.scrollY));
 
+// After the server render, the listing fetches its results again while the
+// page hydrates, and empties meanwhile. Scrolling before that ends would lose
+// the position: wait for the fetch and for the network to go quiet.
+async function visitListing(page: Page) {
+  let fetched = 0;
+  page.on('response', (response) => {
+    if (response.url().includes(`/${PAGE_ID}/@querystring-search`)) fetched++;
+  });
+  await page.goto(`/${PAGE_ID}`);
+  await expect.poll(() => fetched).toBeGreaterThanOrEqual(1);
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.block.listing .listing-item')).toHaveCount(ITEMS);
+}
+
 test.describe('Scroll restoration', () => {
   test.beforeEach(async ({ page }) => {
     // Creating the page and its items takes most of the default timeout.
@@ -62,9 +76,8 @@ test.describe('Scroll restoration', () => {
   test('Back and Forward restore the position, links open at the top', async ({
     page,
   }) => {
-    await page.goto(`/${PAGE_ID}`);
+    await visitListing(page);
     const listing = page.locator('.block.listing');
-    await expect(listing.locator('.listing-item')).toHaveCount(ITEMS);
 
     const link = listing.getByRole('link', { name: 'Item 18' }).first();
     await link.scrollIntoViewIfNeeded();
@@ -89,9 +102,8 @@ test.describe('Scroll restoration', () => {
   });
 
   test('a reload keeps the position', async ({ page }) => {
-    await page.goto(`/${PAGE_ID}`);
+    await visitListing(page);
     const listing = page.locator('.block.listing');
-    await expect(listing.locator('.listing-item')).toHaveCount(ITEMS);
     await listing
       .getByRole('link', { name: 'Item 15' })
       .first()

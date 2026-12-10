@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+## 3.13.1 (2026-12-10)
+
+
+### Bugfix
+
+- Show a clear error when the website sender address is missing. @iRohitSingh 
+
 ## 3.13.0 (2026-12-10)
 
 

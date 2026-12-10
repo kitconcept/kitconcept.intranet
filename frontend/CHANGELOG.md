@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 3.13.1 (2026-12-10)
+
+
+### Internal
+
+- Updated `@kitconcept/volto-light-theme` to 8.3.1 and `@kitconcept/volto-heading-block` to 2.6.1. @sneridagh 
+
 ## 3.13.0 (2026-12-10)
 
 

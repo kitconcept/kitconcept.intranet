@@ -1,6 +1,33 @@
 # Changelog
 
 <!-- towncrier release notes start -->
+## 3.13.1 (2026-12-10)
+
+### Backend
+
+
+#### Bugfix
+
+- Show a clear error when the website sender address is missing. @iRohitSingh 
+
+
+
+### Frontend
+
+
+#### Internal
+
+- Updated `@kitconcept/volto-light-theme` to 8.3.1 and `@kitconcept/volto-heading-block` to 2.6.1. @sneridagh 
+
+
+
+### Project
+
+No significant changes.
+
+
+
+
 ## 3.13.0 (2026-12-10)
 
 ### Backend

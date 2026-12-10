@@ -85,7 +85,7 @@ test.describe('Organisational Unit content type', () => {
       email: 'test@test.com',
       roles: ['Contributor', 'Editor', 'Reader', 'Reviewer'],
     });
-    await page.context().clearCookies({ name: 'auth_token' });
+    await page.context().clearCookies();
     await login(page, { username: 'test', password: 'password' });
 
     await page.goto('/');

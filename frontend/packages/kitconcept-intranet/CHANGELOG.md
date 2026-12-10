@@ -8,6 +8,43 @@
 
 <!-- towncrier release notes start -->
 
+## 3.13.0 (2026-12-10)
+
+
+### Feature
+
+- Added a "Last change note" column to the table listing variation. @iFlameing 
+- Added a personal dashboard page at `<person>/dashboard` that shows the default Dashboard layout until the user edits it. @iFlameing 
+- Added the review due, review delegated and feedback notifications, and hid the unused "Mark Changes Required" review action. @iFlameing 
+- Enable the HTML block for Site Administrators @iRohitSingh 
+
+
+### Bugfix
+
+- Clicking a keyword at the bottom of a page lists only the pages with that keyword, also after changing the sort order or the tab: update @kitconcept/volto-solr to 3.0.0-alpha.4. https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/885 @reekitconcept [#885](https://github.com/kitconcept/kitconcept.intranet/issue/885)
+- CSV table blocks in Wiki Pages load their file again for visitors who cannot edit the file, and when the block holds a download link of the file (both showed "The CSV file could not be loaded. (404)"). https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/887 @reekitconcept [#887](https://github.com/kitconcept/kitconcept.intranet/issue/887)
+- Wiki Pages: pasting a large document with images no longer freezes the browser or loses images; the images upload one at a time with a progress message, and the page can't be saved until they are uploaded. https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/893 @reekitconcept [#893](https://github.com/kitconcept/kitconcept.intranet/issue/893)
+- Back and Forward navigation return to the scroll position the page had, instead of the top of the page. A reload keeps the position too. @sneridagh 
+- Fix Object Browser icon view in two columns @iRohitSingh 
+- Rebased the wiki table shadows on @plone/plate 1.0.0-alpha.27, so the cell borders set in the table toolbar show again with its new content styles. Added an acceptance test for the cell borders and made the visual regression snapshots sensitive to light lines such as the cell borders. @sneridagh 
+- The button of the Button block no longer stays dark after a mouse click, as if it were still pressed. It keeps the dark colours on hover, while pressed and on keyboard focus. @sneridagh 
+- The wiki page view, its history diff and the open discussions count read the `main` region of wiki pages, and the legacy `__somersault__` block of pages not migrated yet. Pages saved by the new editor or migrated by the kitconcept.plate upgrade step showed nothing. @sneridagh 
+- Wiki Pages: an image that can't be uploaded shows a short message naming the image instead of the server's error with its traceback. @reekitconcept 
+
+
+### Internal
+
+- Added the `test:visual` script for the Playwright visual regression tests of the example content, which replace the unused Cypress visual specs. @sneridagh 
+- Port the intranet-only Cypress acceptance specs to Playwright and remove them. @sneridagh 
+- Remove the DSGVO banner add-on again until consent for embedded content is properly implemented. @sneridagh 
+- Run volto-light-theme's Playwright acceptance tests against the intranet in CI, move the accessibility checks of the intranet's own example content to Playwright, and remove the Cypress specs they replace. @sneridagh 
+- Update `@kitconcept/volto-light-theme` to 8.2.1 and `@eeacms/volto-accordion-block` to 14.1.0. All of VLT's shared acceptance tests now pass on the intranet. @sneridagh 
+- Updated @kitconcept/volto-plate to 1.0.0-alpha.44, on Plone Aurora 1.0.0-alpha.24 (`@plone/plate` 1.0.0-alpha.27): wiki pages store their Plate document in the `main` region with `@type: plate`, and are documented for agents in `@blocks-schema`. Added on-demand visual regression snapshots of the wiki blocks and tables (`make visual-baseline` / `make visual-compare`). @sneridagh 
+- Updated `@kitconcept/volto-light-theme` to 8.3.0 and `@kitconcept/volto-highlight-block` to 5.4.0, and added `@kitconcept/volto-infobox-block` 1.0.0-alpha.1, now one of VLT's recommended add-ons. @sneridagh 
+- Updated `@kitconcept/volto-plate` to 1.0.0-alpha.45, on Plone Aurora 1.0.0-alpha.36 (`@plone/plate` 1.0.0-alpha.36). The wiki table shadows set a cell's background color as `--block-table-cell-background`, the name `@plone/plate` now reads, so colored cells keep their color. @sneridagh 
+- Updated volto-plate to 1.0.0-alpha.47, with drag and drop of blocks in the wiki editor and table of contents entries that link to their headings with a URL fragment. @sneridagh 
+- Wait for pages to settle before taking visual regression screenshots, and balance the acceptance test shards by test instead of by file. @sneridagh 
+
 ## 3.12.1 (2026-11-25)
 
 

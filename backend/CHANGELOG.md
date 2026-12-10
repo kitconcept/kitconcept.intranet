@@ -2,6 +2,33 @@
 
 <!-- towncrier release notes start -->
 
+## 3.13.0 (2026-12-10)
+
+
+### Feature
+
+- Added a private Dashboard content type with its own one-state workflow and a `@dashboard` service that creates it inside the user's Person. @iFlameing 
+- Added notifications for due reviews, delegated reviews and feedback. @iFlameing 
+- Added the `last_change_note` catalog metadata column with the newest change note. @iFlameing 
+
+
+### Bugfix
+
+- Allow Site Administrators to create, update and delete taxonomies through the `@taxonomy` endpoints, which required the Manager role. @sneridagh [#881](https://github.com/kitconcept/kitconcept.intranet/issue/881)
+- Clicking a keyword lists only the pages with that keyword again, also after changing the sort order: update kitconcept.solr and the Solr image to 3.0.0a4. https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/885 @reekitconcept [#885](https://github.com/kitconcept/kitconcept.intranet/issue/885)
+- Fixed saving a content type layout in the types control panel. @iFlameing 
+- Inline tasks, the example content and the demo content helpers use the `main` region of wiki pages (`@type: plate`), and still read the legacy `__somersault__` block of pages not migrated yet. Without it, the tasks of pages saved by the new editor or migrated by the kitconcept.plate upgrade step were no longer indexed. @sneridagh 
+- Show a specific feedback error when no mail server is configured. @iRohitSingh 
+- Use cataloged timestamps when creation, effective, or modification date metadata is missing from content listings. 
+
+
+### Internal
+
+- Updated kitconcept.plate to 1.0.0a44. Its 1.0.0a43 upgrade step moves the Plate document of wiki pages to the `main` region with `@type: plate`. @sneridagh 
+- Updated kitconcept.plate to 1.0.0a45. @sneridagh 
+- Updated kitconcept.plate to 1.0.0a47. @sneridagh 
+- Updated kitconcept.voltolighttheme to 8.3.0, whose demo content has the Infobox block page that VLT's shared acceptance tests check. @sneridagh 
+
 ## 3.12.1 (2026-11-25)
 
 

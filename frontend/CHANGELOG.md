@@ -8,6 +8,13 @@
 
 <!-- towncrier release notes start -->
 
+## 3.13.3 (2026-12-15)
+
+
+### Bugfix
+
+- Fix dependency manifest used for downstream projects to match the actual installed versions. @davisagli 
+
 ## 3.13.2 (2026-12-15)
 
 No significant changes.

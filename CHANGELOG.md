@@ -1,6 +1,31 @@
 # Changelog
 
 <!-- towncrier release notes start -->
+## 3.13.3 (2026-12-15)
+
+### Backend
+
+No significant changes.
+
+
+
+
+### Frontend
+
+
+#### Bugfix
+
+- Fix dependency manifest used for downstream projects to match the actual installed versions. @davisagli 
+
+
+
+### Project
+
+No significant changes.
+
+
+
+
 ## 3.13.2 (2026-12-15)
 
 ### Backend

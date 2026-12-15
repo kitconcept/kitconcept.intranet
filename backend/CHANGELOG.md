@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+## 3.13.2 (2026-12-15)
+
+
+### Bugfix
+
+- Update to kitconcept.core 2.2.2 and Plone 6.2.4. Includes security fixes. @davisagli 
+
 ## 3.13.1 (2026-12-10)
 
 

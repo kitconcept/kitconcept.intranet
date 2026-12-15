@@ -136,4 +136,27 @@
     >Metadata</value>
   </records>
 
+  <!-- Last modified by -->
+  <records interface="plone.app.querystring.interfaces.IQueryField"
+           prefix="plone.app.querystring.field.last_modified_by"
+  >
+    <value key="title"
+           i18n:translate="label_last_modified_by"
+    >Last modified by</value>
+    <value key="description"
+           i18n:translate="help_last_modified_by_filter"
+    >The person that last modified an item</value>
+    <value key="enabled">True</value>
+    <value key="sortable">False</value>
+    <value key="operations">
+      <element>plone.app.querystring.operation.string.currentUser</element>
+      <element>plone.app.querystring.operation.selection.any</element>
+      <element>plone.app.querystring.operation.selection.none</element>
+    </value>
+    <value key="vocabulary">plone.app.vocabularies.Users</value>
+    <value key="group"
+           i18n:translate=""
+    >Metadata</value>
+  </records>
+
 </registry>

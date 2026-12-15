@@ -12,6 +12,10 @@
       name="last_change_note"
       />
   <adapter
+      factory=".last_modified_by.last_modified_by"
+      name="last_modified_by"
+      />
+  <adapter
       factory=".tasks.review_state"
       name="review_state"
       />

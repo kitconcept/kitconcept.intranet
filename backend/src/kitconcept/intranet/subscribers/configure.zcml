@@ -56,4 +56,11 @@
       handler=".watchers.content_copied"
       />
 
+  <!-- Last modified by -->
+  <subscriber
+      for="plone.dexterity.interfaces.IDexterityContent
+           zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+      handler=".last_modified_by.content_modified"
+      />
+
 </configure>

@@ -47,8 +47,8 @@ class TestSystemGet:
         (
             ("cmf_version", "3.8"),
             ("debug_mode", "No"),
-            ("plone_restapi_version", "10.3.0"),
-            ("plone_version", "6.2.3"),
+            ("plone_restapi_version", "10.3.1"),
+            ("plone_version", "6.2.4"),
             ("upgrade", False),
         ),
     )

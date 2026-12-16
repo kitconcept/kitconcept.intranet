@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.1.2 (2026-12-15)
+
+
+### Bugfix
+
+- Update to kitconcept.core 1.0.8 and Plone 6.1.7. @davisagli 
+
 ## 1.1.1 (2026-11-12)
 
 No significant changes.

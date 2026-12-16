@@ -1,6 +1,29 @@
 # Changelog
 
 <!-- towncrier release notes start -->
+## 1.1.2 (2026-12-15)
+
+### Backend
+
+
+#### Bugfix
+
+- Update to kitconcept.core 1.0.8 and Plone 6.1.7. @davisagli 
+
+
+
+### Frontend
+
+No significant changes.
+
+
+### Project
+
+No significant changes.
+
+
+
+
 ## 1.1.1 (2026-11-12)
 
 ### Backend

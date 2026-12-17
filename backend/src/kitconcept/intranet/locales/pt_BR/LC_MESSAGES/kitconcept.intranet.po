@@ -460,6 +460,11 @@ msgstr ""
 msgid "help_global_allow"
 msgstr ""
 
+#. Default: "Content inside the workspaces created by the current user"
+#: kitconcept/intranet/profiles/default/registry/querystring.xml
+msgid "help_in_my_workspaces_filter"
+msgstr "Conteúdo dentro dos workspaces criados pelo usuário atual"
+
 #. Default: "Filter by Organisational Unit"
 #: kitconcept/intranet/profiles/default/registry/querystring.xml
 msgid "help_organisational_unit"
@@ -545,6 +550,11 @@ msgstr "Feedback para"
 #: kitconcept/intranet/patches.py:13
 msgid "label_global_allow"
 msgstr ""
+
+#. Default: "In my workspaces"
+#: kitconcept/intranet/profiles/default/registry/querystring.xml
+msgid "label_in_my_workspaces"
+msgstr "Nos meus workspaces"
 
 #. Default: "Organisational Unit"
 #: kitconcept/intranet/profiles/default/registry/querystring.xml

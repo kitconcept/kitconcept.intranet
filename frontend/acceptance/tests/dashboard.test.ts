@@ -22,6 +22,7 @@ const HEADLINES = [
   'Recently created',
   'Recently created by me',
   'My workspaces',
+  'Recent changes in my workspaces',
   'News from my organisational units',
   'Events from my organisational units',
   'Submitted for publication',

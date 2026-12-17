@@ -136,4 +136,24 @@
     >Metadata</value>
   </records>
 
+  <!-- In my workspaces: a path operation, so the navigation root path is not added -->
+  <records interface="plone.app.querystring.interfaces.IQueryOperation"
+           prefix="plone.app.querystring.operation.string.inMyWorkspaces"
+  >
+    <value key="title"
+           i18n:translate="label_in_my_workspaces"
+    >In my workspaces</value>
+    <value key="description"
+           i18n:translate="help_in_my_workspaces_filter"
+    >Content inside the workspaces created by the current user</value>
+    <value key="operation">kitconcept.intranet.queryparser._inMyWorkspaces</value>
+    <value key="widget" />
+  </records>
+
+  <record name="plone.app.querystring.field.path.operations">
+    <value purge="false">
+      <element>plone.app.querystring.operation.string.inMyWorkspaces</element>
+    </value>
+  </record>
+
 </registry>

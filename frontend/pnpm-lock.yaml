@@ -1466,8 +1466,8 @@ importers:
         specifier: workspace:*
         version: link:../volto-maintenance-banner/frontend/packages/volto-maintenance-banner
       '@kitconcept/volto-plate':
-        specifier: ^1.0.0-alpha.47
-        version: 1.0.0-alpha.47(7cd087ed62d7135ea780a16363e6fe9e)
+        specifier: ^1.0.0-alpha.48
+        version: 1.0.0-alpha.48(7cd087ed62d7135ea780a16363e6fe9e)
       '@kitconcept/volto-separator-block':
         specifier: workspace:*
         version: link:../volto-separator-block/packages/volto-separator-block
@@ -4380,8 +4380,8 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@kitconcept/volto-plate@1.0.0-alpha.47':
-    resolution: {integrity: sha512-Z9e4N3C6QAU8ZgQDHOpjGLuIrdZ6VEEXxR8tLs2nMOFcRlrQ0lkjBBZhjlm/NWNiup+CWWjO5liOvE5/A4KwfA==}
+  '@kitconcept/volto-plate@1.0.0-alpha.48':
+    resolution: {integrity: sha512-UYAOXog+PTbPpMCqAmFXXY51cq4aCjdXR9Yks3gKiPyQcHPLLAlq4mnAVfOOoWh3DcDEhtGFnNgnzUAwO/nsCg==}
     peerDependencies:
       '@platejs/ai': ^53.3.12
       '@plone/registry': workspace:*
@@ -10965,6 +10965,7 @@ packages:
   marked-terminal@7.3.0:
     resolution: {integrity: sha512-t4rBvPsHc57uE/2nJOLmMbZCQ4tgAccAED3ngXQqW6g+TxA488JzJ+FK3lQkzBQOI1mRV/r/Kq+1ZlJ4D0owQw==}
     engines: {node: '>=16.0.0'}
+    deprecated: Contains a bug, please upgrade to 7.3.1
     peerDependencies:
       marked: '>=1 <16'
 
@@ -17220,7 +17221,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@kitconcept/volto-plate@1.0.0-alpha.47(7cd087ed62d7135ea780a16363e6fe9e)':
+  '@kitconcept/volto-plate@1.0.0-alpha.48(7cd087ed62d7135ea780a16363e6fe9e)':
     dependencies:
       '@internationalized/date': 3.12.4
       '@platejs/ai': 53.3.15(@ai-sdk/react@4.0.119(react@18.2.0)(zod@4.6.5))(ai@7.0.116(zod@4.6.5))(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(typescript@5.9.3)

@@ -54,12 +54,14 @@ headlines are plain text and are not translated.
 | Recently created | All content except Dashboards and Images | Creation date, newest first |
 | Recently created by me | Content created by the current user, except Dashboards and Images | Creation date, newest first |
 | My workspaces | Workspaces created by the current user | Last modified, newest first |
+| Recent changes in my workspaces | Content inside workspaces created by the current user | Last modified, newest first |
 | News from my organisational units | News Items for the user's organisational units | Publishing date, newest first |
 | Events from my organisational units | Upcoming Events for the user's organisational units | Start date, soonest first |
 | Submitted for publication | Content in the `pending` review state | Last modified, newest first |
+| Submitted for publication in my workspaces | Content in the `pending` review state inside workspaces created by the current user | Last modified, newest first |
 
 Above the listings are a title block and an empty text block. The listings are
-arranged in four grid rows.
+arranged in five grid rows.
 
 ```{image} /_static/images/dashboard-default-layout.png
 :alt: A personal dashboard showing the default layout with the Recently modified and Recently created listings
@@ -129,8 +131,7 @@ This section is the behavioural spec. Treat each rule as a testable assertion.
 - **My workspaces** lists workspaces the user **created**, not workspaces they
   are a member of.
 - Not yet possible with the available listing criteria: "Recently modified by
-  me", "Recent changes in my workspaces" and "Submitted for publication in my
-  workspaces".
+  me".
 :::
 
 ## Configuration

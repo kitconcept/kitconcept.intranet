@@ -26,6 +26,7 @@ const HEADLINES = [
   'News from my organisational units',
   'Events from my organisational units',
   'Submitted for publication',
+  'Submitted for publication in my workspaces',
 ];
 
 /** Create a site user and a published Person that belongs to them. */

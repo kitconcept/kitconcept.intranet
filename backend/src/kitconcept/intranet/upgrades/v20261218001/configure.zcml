@@ -1,0 +1,15 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+  <genericsetup:upgradeSteps
+      profile="kitconcept.intranet:default"
+      source="20261217001"
+      destination="20261218001"
+      >
+    <genericsetup:upgradeStep
+        title="Add the Submitted for publication in my workspaces listing to the Dashboard layout"
+        handler=".add_dashboard_listing"
+        />
+  </genericsetup:upgradeSteps>
+</configure>

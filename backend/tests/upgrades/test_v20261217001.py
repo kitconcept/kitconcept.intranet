@@ -4,6 +4,9 @@ from copy import deepcopy
 from kitconcept.intranet.upgrades.v20261217001 import add_dashboard_listing
 from kitconcept.intranet.upgrades.v20261217001 import GRID_ID
 from kitconcept.intranet.upgrades.v20261217001 import LISTING_ID
+from kitconcept.intranet.upgrades.v20261218001 import (
+    LISTING_ID as SUBMITTED_IN_MY_WORKSPACES_ID,
+)
 from plone import api
 from plone.dexterity.interfaces import IDexterityFTI
 from plone.registry.interfaces import IRegistry
@@ -85,6 +88,12 @@ class TestAddDashboardListing:
         blocks_layout = deepcopy(model.schema["blocks_layout"].default)
         del blocks[GRID_ID]
         blocks_layout["items"].remove(GRID_ID)
+        # Added by the later upgrade 20261218001, so not in a layout saved here
+        for block in blocks.values():
+            grid = block.get("blocks") or {}
+            if SUBMITTED_IN_MY_WORKSPACES_ID in grid:
+                del grid[SUBMITTED_IN_MY_WORKSPACES_ID]
+                block["blocks_layout"]["items"].remove(SUBMITTED_IN_MY_WORKSPACES_ID)
         change(blocks, blocks_layout)
         model.schema["blocks"].default = blocks
         model.schema["blocks_layout"].default = blocks_layout

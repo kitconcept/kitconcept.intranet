@@ -77,6 +77,14 @@
   <column value="task_completed" />
   <column value="task_status" />
 
+  <!-- User ID of the last modifier, for the "Last modified by" criterion -->
+  <index meta_type="FieldIndex"
+         name="last_modified_by"
+  >
+    <indexed_attr value="last_modified_by" />
+  </index>
+  <column value="last_modified_by" />
+
   <!-- Change note of the newest version, for the table listing -->
   <column value="last_change_note" />
 </object>

@@ -1,0 +1,28 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+  <genericsetup:upgradeSteps
+      profile="kitconcept.intranet:default"
+      source="20261207001"
+      destination="20261215001"
+      >
+    <genericsetup:upgradeDepends
+        title="Add the last_modified_by index"
+        import_profile="kitconcept.intranet:default"
+        import_steps="catalog"
+        />
+    <genericsetup:upgradeStep
+        title="Add the Last modified by criterion"
+        handler=".add_querystring_criterion"
+        />
+    <genericsetup:upgradeStep
+        title="Index the last modifier of existing content"
+        handler=".index_last_modified_by"
+        />
+    <genericsetup:upgradeStep
+        title="Add the Recently modified by me listing to the Dashboard layout"
+        handler=".add_dashboard_listing"
+        />
+  </genericsetup:upgradeSteps>
+</configure>

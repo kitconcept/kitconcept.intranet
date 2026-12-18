@@ -460,6 +460,11 @@ msgstr "Angemeldete Benutzer sehen eine Glocke mit Benachrichtigungen über Like
 msgid "help_global_allow"
 msgstr "Wenn diese Option aktiviert ist, kann dieser Typ jedem Container hinzugefügt werden."
 
+#. Default: "The person that last modified an item"
+#: kitconcept/intranet/profiles/default/registry/querystring.xml
+msgid "help_last_modified_by_filter"
+msgstr "Die Person, die einen Inhalt zuletzt bearbeitet hat"
+
 #. Default: "Filter by Organisational Unit"
 #: kitconcept/intranet/profiles/default/registry/querystring.xml
 msgid "help_organisational_unit"
@@ -545,6 +550,11 @@ msgstr "Feedback an"
 #: kitconcept/intranet/patches.py:13
 msgid "label_global_allow"
 msgstr "Global hinzufügbar"
+
+#. Default: "Last modified by"
+#: kitconcept/intranet/profiles/default/registry/querystring.xml
+msgid "label_last_modified_by"
+msgstr "Zuletzt bearbeitet von"
 
 #. Default: "Organisational Unit"
 #: kitconcept/intranet/profiles/default/registry/querystring.xml

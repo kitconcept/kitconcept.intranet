@@ -57,7 +57,7 @@ class TestDashboard:
             if block["@type"] == "gridBlock"
             for column in block["blocks"].values()
         ]
-        assert len(listings) == 7
+        assert len(listings) == 8
         assert {column["@type"] for column in listings} == {"listing"}
 
     def test_get_resolves_uids_in_default_blocks(self, monkeypatch):

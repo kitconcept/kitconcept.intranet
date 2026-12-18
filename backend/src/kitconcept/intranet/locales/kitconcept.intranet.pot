@@ -463,6 +463,11 @@ msgstr ""
 msgid "help_global_allow"
 msgstr ""
 
+#. Default: "The person that last modified an item"
+#: kitconcept/intranet/profiles/default/registry/querystring.xml
+msgid "help_last_modified_by_filter"
+msgstr ""
+
 #. Default: "Filter by Organisational Unit"
 #: kitconcept/intranet/profiles/default/registry/querystring.xml
 msgid "help_organisational_unit"
@@ -547,6 +552,11 @@ msgstr ""
 #. Default: "Implicitly addable"
 #: kitconcept/intranet/patches.py:13
 msgid "label_global_allow"
+msgstr ""
+
+#. Default: "Last modified by"
+#: kitconcept/intranet/profiles/default/registry/querystring.xml
+msgid "label_last_modified_by"
 msgstr ""
 
 #. Default: "Organisational Unit"

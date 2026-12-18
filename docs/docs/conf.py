@@ -255,7 +255,7 @@ REPLACEMENTS = {
     "INTRANET_VERSION": __version__,
     "TRAEFIK_VERSION": "v3.7",
     "POSTGRES_VERSION": "18",
-    "SOLR_VERSION": "3.0.0a4",
+    "SOLR_VERSION": "3.0.0a5",
     "TIKA_VERSION": "3.2.3.0-full",
 }
 

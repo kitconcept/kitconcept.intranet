@@ -22,6 +22,7 @@ const HEADLINES = [
   'Recently created',
   'Recently created by me',
   'My workspaces',
+  'Recent changes in my workspaces',
   'News from my organisational units',
   'Events from my organisational units',
   'Submitted for publication',
@@ -104,7 +105,7 @@ test.describe('Personal dashboard', () => {
     const dashboard = await response.json();
     expect(dashboard['@type']).toBe('Dashboard');
     expect(dashboard.review_state).toBe('private');
-    expect(dashboard.blocks_layout.items).toHaveLength(6);
+    expect(dashboard.blocks_layout.items).toHaveLength(7);
 
     const title = page.getByRole('textbox', { name: 'Content title' });
     await title.click();

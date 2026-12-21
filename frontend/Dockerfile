@@ -11,13 +11,13 @@ COPY --chown=node pnpm-lock.yaml /app/pnpm-lock.yaml
 
 RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     set -e
-    # Keep pnpm from asking to recreate the image's node_modules, when the
-    # project uses another pnpm version: there's no TTY here.
-    export CI=true
-    make install
+    # CI=true keeps pnpm from asking to recreate the image's node_modules, when
+    # the project uses another pnpm version: there's no TTY here.
+    # Not for the build: with CI set, Razzle treats warnings as errors.
+    CI=true make install
     pnpm build
     # Remove devDependencies from node_modules/.pnpm before copying to runtime
-    pnpm prune --prod
+    CI=true pnpm prune --prod
 EOT
 
 FROM plone/frontend-prod-config:${VOLTO_VERSION}

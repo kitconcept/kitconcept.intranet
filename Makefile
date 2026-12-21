@@ -151,8 +151,8 @@ install:  ## Install
 .PHONY: upgrade
 upgrade:  ## Upgrade dependencies
 	@echo "Upgrade dependencies"
-	@uvx repoplone deps upgrade backend
-	@uvx repoplone deps upgrade frontend
+	@uvx repoplone==2.0.0a5 deps upgrade backend
+	@uvx repoplone==2.0.0a5 deps upgrade frontend
 	$(MAKE) -C "./backend/" upgrade
 	$(MAKE) -C "./frontend/" upgrade
 

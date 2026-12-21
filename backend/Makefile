@@ -28,7 +28,7 @@ ifeq (, $(shell which $(JQ) ))
   $(error "JQ=$(JQ) not found in $(PATH)")
 endif
 
-REPOSITORY_SETTINGS := $(shell uvx repoplone settings dump)
+REPOSITORY_SETTINGS := $(shell uvx repoplone==2.0.0a5 settings dump)
 
 # Every setting below is derived from this payload, so an empty result
 # would silently expand to empty image names and paths.

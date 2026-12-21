@@ -11,11 +11,13 @@ COPY --chown=node pnpm-lock.yaml /app/pnpm-lock.yaml
 
 RUN --mount=type=cache,id=pnpm,target=/app/.pnpm-store,uid=1000 <<EOT
     set -e
+    # Keep pnpm from asking to recreate the image's node_modules, when the
+    # project uses another pnpm version: there's no TTY here.
+    export CI=true
     make install
     pnpm build
-    # This is necessary because the build is trying to recreate the node_modules folder
-    # by telling it to CI=1 it will just recreate them
-    CI=1 pnpm install --prod
+    # Remove devDependencies from node_modules/.pnpm before copying to runtime
+    pnpm prune --prod
 EOT
 
 FROM plone/frontend-prod-config:${VOLTO_VERSION}

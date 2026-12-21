@@ -3,3 +3,39 @@ packages:
   - 'core/packages/*'
   - 'packages/kitconcept-intranet'
   - 'packages/**/packages/*'
+
+configDependencies:
+  '@plone/pnpm-plugin-volto': ^19.9.0
+
+minimumReleaseAgeExclude:
+  - '@plone/pnpm-plugin-volto'
+
+# Volto's shared settings come from @plone/pnpm-plugin-volto.
+# These are the project's own, and take precedence.
+overrides:
+  '@kitconcept/core': 'workspace:*'
+  '@kitconcept/volto-light-theme': 'workspace:*'
+  '@kitconcept/volto-button-block': 'workspace:*'
+  '@kitconcept/volto-dsgvo-banner': 'workspace:*'
+  '@kitconcept/volto-heading-block': 'workspace:*'
+  '@kitconcept/volto-highlight-block': 'workspace:*'
+  '@kitconcept/volto-infobox-block': 'workspace:*'
+  '@kitconcept/volto-introduction-block': 'workspace:*'
+  '@kitconcept/volto-separator-block': 'workspace:*'
+  '@kitconcept/volto-banner-block': 'workspace:*'
+  '@kitconcept/volto-logos-block': 'workspace:*'
+  '@kitconcept/volto-carousel-block': 'workspace:*'
+  '@kitconcept/volto-iframe-block': 'workspace:*'
+  '@kitconcept/volto-bm3-compat': 'workspace:*'
+  '@kitconcept/volto-maintenance-banner': 'workspace:*'
+  '@kitconcept/volto-keywordmanager': 'workspace:*'
+  '@plone/registry': 'workspace:*'
+  react-aria-components: 'catalog:'
+
+allowBuilds:
+  cypress: false
+  fsevents: false
+  full-icu: true
+
+publicHoistPattern:
+  - '*playwright*'

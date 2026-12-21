@@ -29,3 +29,23 @@ def _watchedByCurrentUser(context, row):
     if api.user.is_anonymous():
         return {row.index: {"query": "__no_watcher__"}}
     return {row.index: {"query": api.user.get_current().getId()}}
+
+
+def _inMyWorkspaces(context, row):
+    """Content inside the workspaces created by the current user.
+
+    A path operation: the querybuilder only adds the navigation root path when
+    no path criterion is given. Anonymous users and users without workspaces
+    match nothing instead of everything.
+    """
+    from plone import api
+
+    no_match = {row.index: {"query": ["/__no_workspace__"]}}
+    if api.user.is_anonymous():
+        return no_match
+    brains = api.content.find(
+        portal_type="Workspace", Creator=api.user.get_current().getId()
+    )
+    if not brains:
+        return no_match
+    return {row.index: {"query": [brain.getPath() for brain in brains]}}

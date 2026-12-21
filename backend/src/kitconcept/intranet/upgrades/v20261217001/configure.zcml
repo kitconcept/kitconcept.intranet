@@ -1,0 +1,19 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
+    >
+  <genericsetup:upgradeSteps
+      profile="kitconcept.intranet:default"
+      source="20261207001"
+      destination="20261217001"
+      >
+    <genericsetup:upgradeStep
+        title="Add the In my workspaces path operation"
+        handler=".add_querystring_criterion"
+        />
+    <genericsetup:upgradeStep
+        title="Add the Recent changes in my workspaces listing to the Dashboard layout"
+        handler=".add_dashboard_listing"
+        />
+  </genericsetup:upgradeSteps>
+</configure>

@@ -50,14 +50,14 @@ class TestDashboard:
         data = resp.json()
         blocks = data["blocks"]
         types = [blocks[i]["@type"] for i in data["blocks_layout"]["items"]]
-        assert types == ["title", "slate"] + ["gridBlock"] * 4
+        assert types == ["title", "slate"] + ["gridBlock"] * 5
         listings = [
             column
             for block in blocks.values()
             if block["@type"] == "gridBlock"
             for column in block["blocks"].values()
         ]
-        assert len(listings) == 7
+        assert len(listings) == 8
         assert {column["@type"] for column in listings} == {"listing"}
 
     def test_get_resolves_uids_in_default_blocks(self, monkeypatch):

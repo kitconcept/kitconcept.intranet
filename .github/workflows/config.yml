@@ -138,7 +138,9 @@ jobs:
       - name: Compute several vars needed for the CI
         id: vars
         run: |
-          REPOSITORY_SETTINGS="$(uvx repoplone settings dump)"
+          # repoplone 2.0.0a2 and later read the two-document `pnpm-lock.yaml`
+          # that pnpm 12 writes for `configDependencies`.
+          REPOSITORY_SETTINGS="$(uvx repoplone==2.0.0a5 settings dump)"
           # `repoplone` reports absolute paths, but the checks need them
           # relative to the repository root.
           ROOT="$(jq -r '.root_path' <<< "$REPOSITORY_SETTINGS")"

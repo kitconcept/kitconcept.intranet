@@ -176,7 +176,11 @@ test.describe('Wiki tables: drag rows (H)', () => {
     });
     await expectSelectionIn(page, [1, 1, 0]);
     const dataTransfer = await page.evaluateHandle(() => new DataTransfer());
-    await cellOf(table, 1, 0).dispatchEvent('dragstart', { dataTransfer });
+    // Start from the text, as the browser does: a dragstart on the cell
+    // (a block with `data-block-id`) is a block drag for DndPlugin.
+    await cellOf(table, 1, 0)
+      .locator('[data-slate-string]')
+      .dispatchEvent('dragstart', { dataTransfer });
     const target = cellOf(table, 2, 1);
     const box = (await target.boundingBox())!;
     await target.dispatchEvent('drop', {

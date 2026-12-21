@@ -53,6 +53,8 @@
  *    longer serialises the whole document: large pastes froze the editor).
  *    https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/893
  *    @reekitconcept
+ *  - Merge volto-plate 1.0.0-alpha.46: register `DndKit` (block drag and
+ *    drop) without Aurora's `onDropFiles`. @Tishasoumya-02
  */
 
 import { KEYS, type Value, TrailingBlockPlugin } from 'platejs';
@@ -72,7 +74,7 @@ import { ColumnKit } from '@plone/plate/components/editor/plugins/column-kit';
 import { CursorOverlayKit } from '@plone/plate/components/editor/plugins/cursor-overlay-kit';
 import { discussionPlugin } from '@plone/plate/components/editor/plugins/discussion-kit';
 import { BlockDiscussion } from '@plone/plate/components/ui/block-discussion';
-// import { DndKit } from '@plone/plate/components/editor/plugins/dnd-kit';
+import { DndKit } from '@plone/plate/components/editor/plugins/dnd-kit';
 import { DocxKit } from '@plone/plate/components/editor/plugins/docx-kit';
 import { ExitBreakKit } from '@plone/plate/components/editor/plugins/exit-break-kit';
 import { FontKit } from '@plone/plate/components/editor/plugins/font-kit';
@@ -120,6 +122,12 @@ const WikiSlashKit = overrideKitPlugin(
   createSlashKit({ menu: slashMenu }),
   KEYS.slashInput,
   { node: { component: WikiSlashInputElement } },
+);
+// Suppress Aurora's onDropFiles: it inserts files through PlaceholderPlugin,
+// which this kit doesn't load, so dropping a non-image file threw. Image drops
+// are handled by VoltoImageDropPlugin.
+const WikiDndKit = DndKit.map((plugin) =>
+  plugin.extend(() => ({ options: { onDropFiles: undefined } })),
 );
 
 export const WikiEditorKit = [
@@ -183,7 +191,7 @@ export const WikiEditorKit = [
   ...WikiSlashKit,
   ...AutoformatKit,
   ...CursorOverlayKit,
-  // ...DndKit,
+  ...WikiDndKit,
   ...ExitBreakKit,
   VoltoClipboardImagePastePlugin,
   VoltoHtmlImagePastePlugin,

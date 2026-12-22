@@ -8,8 +8,8 @@ Exported content carries no version history, so the page is not part of
 the example content dump; both users create it from ``version_0`` and
 apply the three edits below, giving four versions with change notes.
 Every edit shows one kind of change in the diff view: word-level text
-changes and a new paragraph, an added list item and a changed callout,
-changed block settings only. Tables are deliberately not part of the demo
+changes and a new paragraph, an added list item, and changes to
+block settings only. Tables are deliberately not part of the demo
 page; they are covered by the wiki table work (GitLab #655).
 
 Ticket: https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/642
@@ -59,17 +59,6 @@ def bullet_item(node_id: str, value: str) -> dict:
     )
 
 
-def callout(node_id: str, value: str, variant: str = "info") -> dict:
-    return node(
-        "callout",
-        node_id,
-        [text(value)],
-        blockWidth="default",
-        variant=variant,
-        icon="💡",
-    )
-
-
 def version_0() -> list[dict]:
     return [
         title(PAGE_TITLE),
@@ -93,9 +82,6 @@ def version_0() -> list[dict]:
             "p-xps",
             "Die XPS-Messreihe zeigt ein unerwartetes Signal bei 285 eV, "
             "vermutlich eine Kohlenstoff-Kontamination.",
-        ),
-        callout(
-            "co-hinweis", "Referenzproben bitte bis Freitag im Labor 1.14 abgeben."
         ),
         heading("h-aufgaben", "Aufgaben"),
         bullet_item(
@@ -129,7 +115,7 @@ def version_1(previous: list[dict]) -> list[dict]:
 
 
 def version_2(previous: list[dict]) -> list[dict]:
-    """A new list item and a changed callout."""
+    """A new list item."""
     value = copy.deepcopy(previous)
     by_id = {n.get("id"): n for n in value}
     index = value.index(by_id["t-sophie"]) + 1
@@ -139,10 +125,6 @@ def version_2(previous: list[dict]) -> list[dict]:
             "t-clara", "Clara: Entwurf Zwischenbericht Kapitel 1 und 2 (bis 10.10.)"
         ),
     )
-    by_id["co-hinweis"]["children"][0]["text"] = (
-        "Referenzproben bitte bis Donnerstag im Labor 1.14 abgeben."
-    )
-    by_id["co-hinweis"]["variant"] = "warning"
     return value
 
 
@@ -166,7 +148,7 @@ VERSIONS: list[tuple] = [
         version_1,
         "Ausbeute aktualisiert, Beschluss zur Wiederholung der Messung ergänzt",
     ),
-    (version_2, "Aufgabe für Clara ergänzt, Abgabefrist der Proben vorgezogen"),
+    (version_2, "Aufgabe für Clara ergänzt"),
     (version_3, "Layout angepasst: Überschrift zentriert, Termin als Zitat"),
 ]
 

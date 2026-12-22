@@ -70,7 +70,7 @@ def main() -> None:
         print(f"  {entry['version']}  {entry.get('comments') or ''}")
     print("history view:", f"{page_url}/historyview")
     print("text changes: ", f"{page_url}/diff?one=0&two=1&view=split")
-    print("list + callout:  ", f"{page_url}/diff?one=1&two=2&view=unified")
+    print("new list item:", f"{page_url}/diff?one=1&two=2&view=unified")
     print("settings:     ", f"{page_url}/diff?one=2&two=3&view=unified")
 
 

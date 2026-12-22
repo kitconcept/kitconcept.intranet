@@ -3,8 +3,7 @@
  * REASON: Register `FindPathCachePlugin` so read-only rendering (view,
  *         history diff) of large pages is linear instead of quadratic.
  *         Relative imports are made absolute (shadowed files resolve
- *         relative imports against this package). Everything else is
- *         unchanged.
+ *         relative imports against this package). Render old callouts as ordinary text (#916).
  * FILE: https://github.com/kitconcept/volto-plate/blob/1.0.0a38/frontend/packages/volto-plate/src/plate/presets/wiki-renderer.ts
  * FILE VERSION: @kitconcept/volto-plate 1.0.0-alpha.38
  * DATE: 2026-10-01
@@ -42,11 +41,13 @@ const wikiEditorRenderer: PlateConfig = {
     FindPathCachePlugin,
     // OVERRIDE (824): a stored table indent (`marginLeft`) is ignored, as
     // in the editor (wiki-editor-kit.tsx).
-    ...wikiBaseEditorKit.map((plugin) =>
-      plugin.key === KEYS.table
-        ? plugin.configure({ options: { disableMarginLeft: true } } as never)
-        : plugin,
-    ),
+    ...wikiBaseEditorKit
+      .filter((plugin) => plugin.key !== KEYS.callout)
+      .map((plugin) =>
+        plugin.key === KEYS.table
+          ? plugin.configure({ options: { disableMarginLeft: true } } as never)
+          : plugin,
+      ),
     // OVERRIDE (824): custom table width
     WikiTableCustomWidthPlugin,
     // OVERRIDE (836): centred tables

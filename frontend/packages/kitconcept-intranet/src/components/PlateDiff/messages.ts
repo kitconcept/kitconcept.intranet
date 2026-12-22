@@ -125,10 +125,6 @@ const valueMessages = defineMessages({
     id: 'plateDiff.value.type.code_block',
     defaultMessage: 'Code',
   },
-  'type.callout': {
-    id: 'plateDiff.value.type.callout',
-    defaultMessage: 'Callout',
-  },
   'type.toggle': {
     id: 'plateDiff.value.type.toggle',
     defaultMessage: 'Toggle',

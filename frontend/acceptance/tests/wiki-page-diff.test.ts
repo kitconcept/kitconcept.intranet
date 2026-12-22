@@ -126,26 +126,10 @@ test.describe('Wiki Page history diff', () => {
     ).toHaveCount(0);
   });
 
-  test('3. changed callout and new list item, unified view', async ({
-    page,
-  }) => {
+  test('3. new list item, unified view', async ({ page }) => {
     const { contentPath } = await createDiffPage(page);
     await openDiff(page, contentPath, 1, 2, 'unified');
     const diff = page.locator('.plate-diff-unified');
-
-    // Text and variant changed in the same save: the callout shows once
-    // removed ("bis Freitag") and once added ("bis Donnerstag"), each with
-    // its label (a known limitation, see the test plan).
-    const removed = diff.locator('.plate-diff-block-delete', {
-      hasText: 'bis Freitag',
-    });
-    const added = diff.locator('.plate-diff-block-insert', {
-      hasText: 'bis Donnerstag',
-    });
-    await expect(removed).toHaveCount(1);
-    await expect(removed.locator('.plate-diff-label')).toContainText('Removed');
-    await expect(added).toHaveCount(1);
-    await expect(added.locator('.plate-diff-label')).toContainText('Added');
 
     const newItem = diff.locator('.plate-diff-block-insert', {
       hasText: 'Clara: Entwurf Zwischenbericht',

@@ -4,7 +4,7 @@
  *         (Confluence default) instead of Plate's 2 × 2 without header.
  *         A "CSV table" entry (Plone block `csvtable`, a CSV file inside
  *         the intranet shown as a table) follows the "Table" entry.
- *         Everything else is unchanged.
+ *         Hide the callout entry in the wiki (#916).
  * FILE: https://github.com/kitconcept/volto-plate/blob/1.0.0a36/frontend/packages/volto-plate/src/plate/wiki/slash-menu.tsx
  * FILE VERSION: @kitconcept/volto-plate 1.0.0-alpha.36
  * DATE: 2026-10-08
@@ -110,10 +110,12 @@ const createDiagramSlashItem = (t: TranslateFunction) => ({
 const baseSlashMenu: SlashMenuConfig = {
   extendGroups: (groups, _editor, { t = fallbackTranslate }) =>
     groups
-      // The toggle plugin is not part of the wiki editor preset.
+      // Neither plugin is part of the wiki editor preset.
       .map((group) => ({
         ...group,
-        items: group.items.filter((item) => item.value !== KEYS.toggle),
+        items: group.items.filter(
+          (item) => item.value !== KEYS.toggle && item.value !== KEYS.callout,
+        ),
       }))
       .map((group) => {
         if (group.group === 'Actions') {

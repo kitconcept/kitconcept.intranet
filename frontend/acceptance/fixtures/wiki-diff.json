@@ -123,18 +123,6 @@
           "blockWidth": "default"
         },
         {
-          "type": "callout",
-          "id": "co-hinweis",
-          "children": [
-            {
-              "text": "Referenzproben bitte bis Freitag im Labor 1.14 abgeben."
-            }
-          ],
-          "blockWidth": "default",
-          "variant": "info",
-          "icon": "💡"
-        },
-        {
           "type": "h2",
           "id": "h-aufgaben",
           "children": [
@@ -321,18 +309,6 @@
               "blockWidth": "default"
             },
             {
-              "type": "callout",
-              "id": "co-hinweis",
-              "children": [
-                {
-                  "text": "Referenzproben bitte bis Freitag im Labor 1.14 abgeben."
-                }
-              ],
-              "blockWidth": "default",
-              "variant": "info",
-              "icon": "💡"
-            },
-            {
               "type": "h2",
               "id": "h-aufgaben",
               "children": [
@@ -517,18 +493,6 @@
               "blockWidth": "default"
             },
             {
-              "type": "callout",
-              "id": "co-hinweis",
-              "children": [
-                {
-                  "text": "Referenzproben bitte bis Donnerstag im Labor 1.14 abgeben."
-                }
-              ],
-              "blockWidth": "default",
-              "variant": "warning",
-              "icon": "💡"
-            },
-            {
               "type": "h2",
               "id": "h-aufgaben",
               "children": [
@@ -589,7 +553,7 @@
           ]
         }
       },
-      "changeNote": "Aufgabe für Clara ergänzt, Abgabefrist der Proben vorgezogen"
+      "changeNote": "Aufgabe für Clara ergänzt"
     },
     {
       "blocks": {
@@ -723,18 +687,6 @@
               ],
               "align": "start",
               "blockWidth": "default"
-            },
-            {
-              "type": "callout",
-              "id": "co-hinweis",
-              "children": [
-                {
-                  "text": "Referenzproben bitte bis Donnerstag im Labor 1.14 abgeben."
-                }
-              ],
-              "blockWidth": "default",
-              "variant": "warning",
-              "icon": "💡"
             },
             {
               "type": "h2",

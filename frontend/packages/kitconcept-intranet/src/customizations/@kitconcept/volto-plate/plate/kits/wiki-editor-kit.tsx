@@ -4,8 +4,7 @@
  *         no cell merging on Backspace / Delete at the cell edge) and
  *         `WikiTableNormalizePlugin` (rows hold cells only) next to the
  *         table kit. Relative imports are made absolute (shadowed files
- *         resolve relative imports against this package). Everything else
- *         is unchanged.
+ *         resolve relative imports against this package). Omit callouts from the wiki (#916).
  * FILE: https://github.com/kitconcept/volto-plate/blob/1.0.0a39/frontend/packages/volto-plate/src/plate/kits/wiki-editor-kit.tsx
  * FILE VERSION: @kitconcept/volto-plate 1.0.0-alpha.39
  * DATE: 2026-10-08
@@ -68,7 +67,6 @@ import { BasicMarksKit } from '@plone/plate/components/editor/plugins/basic-mark
 import { BlockMenuKit } from '@plone/plate/components/editor/plugins/block-menu-kit';
 import { BlockPlaceholderKit } from '@plone/plate/components/editor/plugins/block-placeholder-kit';
 import { BlockAnatomyKit } from '@plone/plate/components/editor/plugins/block-anatomy-kit';
-import { CalloutKit } from '@plone/plate/components/editor/plugins/callout-kit';
 import { CodeBlockKit } from '@plone/plate/components/editor/plugins/code-block-kit';
 import { ColumnKit } from '@plone/plate/components/editor/plugins/column-kit';
 import { CursorOverlayKit } from '@plone/plate/components/editor/plugins/cursor-overlay-kit';
@@ -162,7 +160,6 @@ export const WikiEditorKit = [
   // OVERRIDE (836): left-aligned or centred tables
   WikiTableAlignPlugin,
   ...TocKit,
-  ...CalloutKit,
   ...ColumnKit,
   ...VoltoLinkKit,
   ...DateKit,

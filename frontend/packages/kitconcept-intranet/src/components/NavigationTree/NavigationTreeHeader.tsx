@@ -2,6 +2,7 @@ import { useIntl } from 'react-intl';
 import { Button, MenuTrigger } from '@plone/components';
 import { ChevrondownIcon } from '@plone/components/Icons';
 import { messages } from './messages';
+import type { ActiveWorkspace } from './useActiveWorkspace';
 import type { SearchItem } from './useNavigationTree';
 import WorkspaceSwitcherMenu from '../WorkspaceSwitcher/WorkspaceSwitcherMenu';
 import { useWorkspaceSwitcher } from './useWorkspaceSwitcher';
@@ -13,7 +14,7 @@ import {
 interface NavigationTreeHeaderProps {
   siteTitle: string;
   workspaces: SearchItem[];
-  activeWorkspace: SearchItem | undefined;
+  activeWorkspace: ActiveWorkspace | undefined;
   isWorkspacesLoading: boolean;
 }
 

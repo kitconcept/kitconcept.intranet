@@ -197,7 +197,12 @@ test.describe('Workspace search dialog (scope dropdown)', () => {
     await searchInput(page).press('Enter');
 
     await expect(page).toHaveURL(/\/search\?SearchableText=vacation/);
-    await expect(page.getByText('Vacation request form').first()).toBeVisible();
+    // Look in the results only: the site navigation links to the page too.
+    await expect(
+      page
+        .locator('.search-items')
+        .getByRole('link', { name: 'Vacation request form' }),
+    ).toBeVisible();
   });
 
   test('"Show all results" opens the workspace-scoped results page', async ({

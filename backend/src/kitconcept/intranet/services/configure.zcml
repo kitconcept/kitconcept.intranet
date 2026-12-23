@@ -71,6 +71,11 @@
       />
 
   <adapter
+      factory=".locking.LockingExpander"
+      name="locking"
+      />
+
+  <adapter
       factory=".byline.BylineExpander"
       name="byline"
       />

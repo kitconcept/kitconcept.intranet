@@ -1,6 +1,8 @@
 import type { ConfigType } from '@plone/registry';
 import type { VLTSettings } from '@kitconcept/volto-light-theme/types';
 import FeedBackForm from '../components/FeedBackForm/FeedBackForm';
+import content from '../reducers/content';
+import UnlockError from '../components/Toolbar/UnlockError';
 import DocumentReviewPlug from '@kitconcept/intranet/components/Toolbar/DocumentReviewPlug';
 import DashboardMenu from '@kitconcept/intranet/components/Dashboard/DashboardMenu';
 import DashboardView from '@kitconcept/intranet/components/Dashboard/DashboardView';
@@ -24,11 +26,13 @@ export default function install(config: ConfigType) {
   ];
   config.addonReducers = {
     ...config.addonReducers,
+    content,
     feedbackContactForm,
   };
 
   config.settings.appExtras = [
     ...config.settings.appExtras,
+    { match: '/', component: UnlockError, props: {} },
     { match: '/', component: DocumentReviewPlug, props: {} },
     { match: '/', component: DashboardMenu, props: {} },
   ];
@@ -55,7 +59,7 @@ export default function install(config: ConfigType) {
 
   config.settings.apiExpanders = [
     ...config.settings.apiExpanders,
-    { match: '', GET_CONTENT: ['byline', 'clm', 'watch'] },
+    { match: '', GET_CONTENT: ['byline', 'clm', 'watch', 'locking'] },
   ];
 
   return config;

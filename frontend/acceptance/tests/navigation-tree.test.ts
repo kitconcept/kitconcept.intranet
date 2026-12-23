@@ -684,6 +684,74 @@ test.describe('NavigationTree', () => {
     });
   });
 
+  test.describe('workspace root', () => {
+    // The workspace list is limited to one batch, so on a site with many
+    // workspaces the current one can be missing from it. The tree must still
+    // be rooted at the workspace, not at the portal.
+    async function hideWorkspacesFromList(page: Page) {
+      await page.route(/@search\?.*portal_type=Workspace/, (route) =>
+        route.fulfill({ json: { items: [], items_total: 0 } }),
+      );
+    }
+
+    async function expectWorkspaceRoot(page: Page, workspacePath: string) {
+      await expect(page.locator('.nav-tree-site-title')).toHaveText(
+        'Nav Tree Test Workspace',
+      );
+      const root = page.locator('nav.navigation-tree').getByRole('row').first();
+      await expect(root).toHaveAttribute('data-key', workspacePath);
+    }
+
+    test('a new workspace without pages only shows itself', async ({
+      page,
+    }) => {
+      await login(page);
+      const workspaceId = `nav-tree-empty-${Date.now()}`;
+      await createContent(page, {
+        contentType: 'Workspace',
+        contentId: workspaceId,
+        contentTitle: 'Nav Tree Test Workspace',
+        path: '',
+      });
+      await hideWorkspacesFromList(page);
+      await page.goto(`/${workspaceId}`, { waitUntil: 'networkidle' });
+
+      await expectWorkspaceRoot(page, `/${workspaceId}`);
+      const rows = page.locator('nav.navigation-tree').getByRole('row');
+      await expect(rows).toHaveCount(1);
+      await expect(rows).toHaveClass(/is-current/);
+    });
+
+    test('pages in a workspace that is not in the list keep the workspace as root', async ({
+      page,
+    }) => {
+      await login(page);
+      const { workspacePath, sectionPath, childPath } =
+        await createNavTreeWikiContent(page);
+      await hideWorkspacesFromList(page);
+
+      // Client-side navigation from the workspace to a page in it.
+      await page.goto(workspacePath, { waitUntil: 'networkidle' });
+      await expectWorkspaceRoot(page, workspacePath);
+      await page
+        .locator('nav.navigation-tree')
+        .getByRole('row', { name: 'Nav Tree Test Section' })
+        .locator('.nav-tree-title')
+        .click();
+      await expect(page).toHaveURL(new RegExp(`${sectionPath}$`));
+      await expect(
+        page
+          .locator('nav.navigation-tree')
+          .getByRole('row', { name: 'Nav Tree Test Section' }),
+      ).toHaveClass(/is-current/);
+      await expectWorkspaceRoot(page, workspacePath);
+
+      // Direct visit of a nested page.
+      await page.goto(childPath, { waitUntil: 'networkidle' });
+      await expectWorkspaceRoot(page, workspacePath);
+    });
+  });
+
   test.describe('workspace switcher', () => {
     test('search filters workspaces and keeps the portal entry', async ({
       page,

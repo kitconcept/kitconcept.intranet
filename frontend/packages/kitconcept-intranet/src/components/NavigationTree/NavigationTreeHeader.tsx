@@ -5,6 +5,7 @@ import { messages } from './messages';
 import type { ActiveWorkspace } from './useActiveWorkspace';
 import type { SearchItem } from './useNavigationTree';
 import WorkspaceSwitcherMenu from '../WorkspaceSwitcher/WorkspaceSwitcherMenu';
+import { useWorkspaceSwitcher } from './useWorkspaceSwitcher';
 import {
   avatarToneClass,
   getInitials,
@@ -24,6 +25,8 @@ export function NavigationTreeHeader({
   isWorkspacesLoading,
 }: NavigationTreeHeaderProps) {
   const intl = useIntl();
+  // Only reads the shared list; useActiveWorkspace fetches it.
+  const { total } = useWorkspaceSwitcher({ enabled: false });
   const activeTitle = activeWorkspace ? activeWorkspace.title : siteTitle;
   const activeInitial = getInitials(activeTitle || 'S');
 
@@ -50,6 +53,7 @@ export function NavigationTreeHeader({
       </Button>
       <WorkspaceSwitcherMenu
         workspaces={workspaces}
+        total={total}
         isLoading={isWorkspacesLoading}
         selectedId={activeWorkspace?.['@id'] ?? null}
         showPortal

@@ -5,7 +5,19 @@ import { IntlProvider } from 'react-intl';
 import { MemoryRouter } from 'react-router-dom';
 import Tasks from './Tasks';
 
-const { post } = vi.hoisted(() => ({ post: vi.fn() }));
+// `get` answers the lookup of the workspace that contains the page.
+const { get, post } = vi.hoisted(() => ({
+  get: vi.fn(async (url: string) => {
+    const paths = new URLSearchParams(url.split('?')[1]).getAll(
+      'path.query:list',
+    );
+    const items = [{ '@id': '/work', title: 'Work' }].filter((item) =>
+      paths.includes(item['@id']),
+    );
+    return { items, items_total: items.length };
+  }),
+  post: vi.fn(),
+}));
 
 vi.mock('@plone/volto/components/manage/Toolbar/Toolbar', () => ({
   default: () => null,
@@ -16,6 +28,7 @@ vi.mock('@plone/volto/hooks/client/useClient', () => ({
 
 vi.mock('@plone/volto/helpers/Api/Api', () => ({
   default: class {
+    get = get;
     post = post;
   },
 }));
@@ -25,6 +38,7 @@ vi.mock('react-redux', () => ({
 vi.mock('../NavigationTree/useWorkspaceSwitcher', () => ({
   useWorkspaceSwitcher: () => ({
     workspaces: [{ '@id': '/work', title: 'Work' }],
+    total: 1,
     isLoading: false,
   }),
 }));

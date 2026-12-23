@@ -70,6 +70,10 @@ export const messages = defineMessages({
     defaultMessage:
       'Workspaces · {count, plural, one {# match} other {# matches}}',
   },
+  loadMoreWorkspaces: {
+    id: 'Load more',
+    defaultMessage: 'Load more',
+  },
   noWorkspaceFound: {
     id: 'navigation_tree_no_workspace_found',
     defaultMessage: 'No workspace found',

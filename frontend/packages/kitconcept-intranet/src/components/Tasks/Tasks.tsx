@@ -8,6 +8,8 @@ import { useClient } from '@plone/volto/hooks/client/useClient';
 import { AlertCircle, ArrowLeft, ArrowRight, RotateCw } from 'lucide-react';
 import Api from '@plone/volto/helpers/Api/Api';
 import { useWorkspaceSwitcher } from '../NavigationTree/useWorkspaceSwitcher';
+import { useWorkspaceLookup } from '../WorkspaceSwitcher/useWorkspaceLookup';
+import type { Workspace } from '../WorkspaceSwitcher/workspaceSearch';
 import { Tabs, TabList, Tab, TabPanel } from 'react-aria-components';
 import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 
@@ -46,24 +48,21 @@ export default function Tasks() {
   const [scope, setScope] = React.useState<'mine' | 'all'>('mine');
   const [workspaceSelection, setWorkspaceSelection] = React.useState<{
     pathname: string;
-    value: string;
+    value: Workspace | null;
   } | null>(null);
-  const { workspaces, isLoading: loadingWorkspaces } = useWorkspaceSwitcher({
-    enabled: !!token,
-  });
+  const {
+    workspaces,
+    total: workspacesTotal,
+    isLoading: loadingWorkspaces,
+  } = useWorkspaceSwitcher({ enabled: !!token });
   const containingPath = pathname.replace(/\/tasks\/?$/, '');
-  const routeWorkspace =
-    workspaces
-      .map((item) => flattenToAppURL(item['@id']))
-      .filter(
-        (path) =>
-          containingPath === path || containingPath.startsWith(path + '/'),
-      )
-      .sort((a, b) => b.length - a.length)[0] || '';
-  const workspace =
+  const { findWorkspace, isLoading: loadingRouteWorkspace } =
+    useWorkspaceLookup(token ? [containingPath] : []);
+  const selectedWorkspace =
     workspaceSelection?.pathname === pathname
       ? workspaceSelection.value
-      : routeWorkspace;
+      : findWorkspace(containingPath) ?? null;
+  const workspace = selectedWorkspace?.['@id'] ?? '';
   const [start, setStart] = React.useState(0);
   const [retry, setRetry] = React.useState(0);
   const [results, setResults] = React.useState<Results | null>(null);
@@ -76,7 +75,7 @@ export default function Tasks() {
   }, [pathname]);
 
   React.useEffect(() => {
-    if (!token || (containingPath && loadingWorkspaces)) return;
+    if (!token || loadingRouteWorkspace) return;
     // Ignore responses from an obsolete page request or an unmounted view.
     let active = true;
     setLoading(true);
@@ -97,15 +96,7 @@ export default function Tasks() {
     return () => {
       active = false;
     };
-  }, [
-    token,
-    start,
-    retry,
-    scope,
-    workspace,
-    containingPath,
-    loadingWorkspaces,
-  ]);
+  }, [token, start, retry, scope, workspace, loadingRouteWorkspace]);
 
   if (!token)
     return (
@@ -143,14 +134,13 @@ export default function Tasks() {
         <TabPanel id={scope}>
           <div className="tasks-view-filters">
             <WorkspaceFilter
-              value={workspace}
-              disabled={loadingWorkspaces}
-              workspaces={workspaces.map((item) => ({
-                path: flattenToAppURL(item['@id']),
-                title: item.title,
-              }))}
+              value={selectedWorkspace}
+              disabled={loadingRouteWorkspace}
+              workspaces={workspaces}
+              total={workspacesTotal}
+              isLoading={loadingWorkspaces}
               onChange={(value) => {
-                if (value === workspace) return;
+                if ((value?.['@id'] ?? '') === workspace) return;
                 setWorkspaceSelection({ pathname, value });
                 setStart(0);
                 setLoading(true);

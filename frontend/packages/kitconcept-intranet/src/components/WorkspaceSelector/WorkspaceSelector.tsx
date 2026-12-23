@@ -5,16 +5,18 @@ import Icon from '@plone/volto/components/theme/Icon/Icon';
 import globeSVG from '@plone/volto/icons/globe.svg';
 import WorkspaceMarker from '../WorkspaceMarker/WorkspaceMarker';
 import WorkspaceSwitcherMenu from '../WorkspaceSwitcher/WorkspaceSwitcherMenu';
+import type { Workspace } from '../WorkspaceSwitcher/workspaceSearch';
 
 type Props = {
   label: string;
   selectedPath: string | null;
   selectedTitle: string;
   allLabel: string;
-  workspaces: { '@id': string; title: string }[];
+  workspaces: Workspace[];
+  total: number;
   disabled?: boolean;
   isLoading?: boolean;
-  onChange: (path: string | null) => void;
+  onChange: (workspace: Workspace | null) => void;
 };
 
 /** Workspace chip modeled after search, opening the shared workspace switcher menu. */
@@ -24,6 +26,7 @@ export default function WorkspaceSelector({
   selectedTitle,
   allLabel,
   workspaces,
+  total,
   disabled,
   isLoading = false,
   onChange,
@@ -50,6 +53,7 @@ export default function WorkspaceSelector({
       <WorkspaceSwitcherMenu
         className="workspace-selector-menu"
         workspaces={workspaces}
+        total={total}
         isLoading={isLoading}
         selectedId={selectedPath}
         ariaLabel={label}

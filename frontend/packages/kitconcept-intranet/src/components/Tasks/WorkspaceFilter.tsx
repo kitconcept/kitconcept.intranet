@@ -1,18 +1,21 @@
 import { useIntl } from 'react-intl';
 import WorkspaceSelector from '../WorkspaceSelector/WorkspaceSelector';
-
-type Workspace = { path: string; title: string };
+import type { Workspace } from '../WorkspaceSwitcher/workspaceSearch';
 
 export default function WorkspaceFilter({
   value,
   workspaces,
+  total,
+  isLoading,
   disabled,
   onChange,
 }: {
-  value: string;
+  value: Workspace | null;
   workspaces: Workspace[];
+  total: number;
+  isLoading: boolean;
   disabled: boolean;
-  onChange: (value: string) => void;
+  onChange: (value: Workspace | null) => void;
 }) {
   const intl = useIntl();
   const all = intl.formatMessage({
@@ -25,17 +28,14 @@ export default function WorkspaceFilter({
         id: 'Workspace',
         defaultMessage: 'Workspace',
       })}
-      selectedPath={value || null}
-      selectedTitle={
-        workspaces.find((item) => item.path === value)?.title || all
-      }
+      selectedPath={value?.['@id'] ?? null}
+      selectedTitle={value?.title || all}
       allLabel={all}
-      workspaces={workspaces.map((item) => ({
-        '@id': item.path,
-        title: item.title,
-      }))}
+      workspaces={workspaces}
+      total={total}
+      isLoading={isLoading}
       disabled={disabled}
-      onChange={(path) => onChange(path || '')}
+      onChange={onChange}
     />
   );
 }

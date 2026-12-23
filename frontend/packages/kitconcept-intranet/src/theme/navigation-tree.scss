@@ -599,6 +599,12 @@
     cursor: default;
     font-size: 13px;
   }
+
+  &.is-load-more {
+    justify-content: center;
+    text-align: center;
+    text-decoration: underline;
+  }
 }
 
 .nav-tree-switcher-item-title {

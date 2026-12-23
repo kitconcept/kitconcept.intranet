@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useIntl } from 'react-intl';
 import cx from 'classnames';
-import {
-  Autocomplete,
-  Input,
-  SearchField,
-  useFilter,
-} from 'react-aria-components';
+import { Autocomplete, Input, SearchField } from 'react-aria-components';
 import {
   Button,
   Menu,
@@ -20,13 +15,17 @@ import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 import checkSVG from '@plone/volto/icons/check.svg';
 import { messages } from '../NavigationTree/messages';
 import WorkspaceMarker from '../WorkspaceMarker/WorkspaceMarker';
-
-type Workspace = { '@id': string; title: string };
+import { useWorkspaceMenuItems } from './useWorkspaceMenuItems';
+import type { Workspace } from './workspaceSearch';
 
 const PORTAL_KEY = '__portal__';
+const LOAD_MORE_KEY = '__load-more__';
 
 interface WorkspaceSwitcherMenuProps {
+  /** The first batch; the menu loads the others itself. */
   workspaces: Workspace[];
+  /** Number of all workspaces, to know if there are more than `workspaces`. */
+  total: number;
   isLoading: boolean;
   /** '@id' of the selected workspace; null selects the portal row. */
   selectedId: string | null;
@@ -40,8 +39,8 @@ interface WorkspaceSwitcherMenuProps {
   portalDescription?: string;
   /** Defaults to a marker of the portal title; pass null for no icon. */
   portalIcon?: ReactNode;
-  /** Select instead of navigate: called with the '@id', or null for the portal row. */
-  onSelect?: (id: string | null) => void;
+  /** Select instead of navigate: called with null for the portal row. */
+  onSelect?: (workspace: Workspace | null) => void;
   /** Accessible name of the menu; defaults to the sidebar's switcher label. */
   ariaLabel?: string;
   className?: string;
@@ -50,6 +49,7 @@ interface WorkspaceSwitcherMenuProps {
 /** Searchable workspace list shared by the sidebar switcher and the workspace filters. */
 export default function WorkspaceSwitcherMenu({
   workspaces,
+  total,
   isLoading,
   selectedId,
   isPortalSelected = !selectedId,
@@ -64,14 +64,12 @@ export default function WorkspaceSwitcherMenu({
 }: WorkspaceSwitcherMenuProps) {
   const intl = useIntl();
   const [query, setQuery] = useState('');
-  const { contains } = useFilter({ sensitivity: 'base' });
   const [isScrolling, setIsScrolling] = useState(false);
   const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Portal stays visible while searching, so only workspaces are filtered.
-  const filteredWorkspaces = workspaces.filter((item) =>
-    contains(item.title ?? '', query),
-  );
+  const menuItems = useWorkspaceMenuItems(workspaces, total, query);
+  const isBusy = isLoading || menuItems.isLoading;
 
   // The scrollbar is only shown while the list is being scrolled.
   const onMenuScroll = () => {
@@ -149,7 +147,17 @@ export default function WorkspaceSwitcherMenu({
         onScroll={onMenuScroll}
         onAction={
           onSelect &&
-          ((key) => onSelect(key === PORTAL_KEY ? null : String(key)))
+          ((key) => {
+            if (key === LOAD_MORE_KEY) return;
+            if (key === PORTAL_KEY) {
+              onSelect(null);
+              return;
+            }
+            const selected = menuItems.items.find(
+              (item) => item['@id'] === key,
+            );
+            if (selected) onSelect(selected);
+          })
         }
       >
         {showPortal && (
@@ -176,10 +184,10 @@ export default function WorkspaceSwitcherMenu({
           <MenuSectionHeader className="nav-tree-switcher-section">
             {intl.formatMessage(
               query ? messages.workspaceMatches : messages.allWorkspaces,
-              { count: filteredWorkspaces.length },
+              { count: menuItems.count },
             )}
           </MenuSectionHeader>
-          {filteredWorkspaces.map((item) =>
+          {menuItems.items.map((item) =>
             renderItem(
               item['@id'],
               item.title,
@@ -187,14 +195,34 @@ export default function WorkspaceSwitcherMenu({
               <WorkspaceMarker title={item.title} size={20} />,
             ),
           )}
-          {isLoading && (
+          {menuItems.isError && (
+            <MenuItem isDisabled className="nav-tree-switcher-item is-empty">
+              <span className="nav-tree-switcher-item-title">
+                {intl.formatMessage(messages.actionError)}
+              </span>
+            </MenuItem>
+          )}
+          {menuItems.hasMore && !isBusy && (
+            <MenuItem
+              id={LOAD_MORE_KEY}
+              textValue={intl.formatMessage(messages.loadMoreWorkspaces)}
+              className="nav-tree-switcher-item is-load-more"
+              shouldCloseOnSelect={false}
+              onAction={menuItems.loadMore}
+            >
+              <span className="nav-tree-switcher-item-title">
+                {intl.formatMessage(messages.loadMoreWorkspaces)}
+              </span>
+            </MenuItem>
+          )}
+          {isBusy && (
             <MenuItem isDisabled className="nav-tree-switcher-item is-empty">
               <span className="nav-tree-switcher-item-title">
                 {intl.formatMessage(messages.loading)}
               </span>
             </MenuItem>
           )}
-          {!isLoading && filteredWorkspaces.length === 0 && (
+          {!isBusy && !menuItems.isError && menuItems.items.length === 0 && (
             <MenuItem isDisabled className="nav-tree-switcher-item is-empty">
               <span className="nav-tree-switcher-item-title">
                 {intl.formatMessage(messages.noWorkspaceFound)}

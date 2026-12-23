@@ -42,6 +42,7 @@ import { getVocabulary } from '@plone/volto/actions/vocabularies/vocabularies';
 import { useWorkspaceSwitcher } from '../NavigationTree/useWorkspaceSwitcher';
 import type { SearchItem } from '../NavigationTree/useNavigationTree';
 import WorkspaceSwitcherMenu from '../WorkspaceSwitcher/WorkspaceSwitcherMenu';
+import { useWorkspaceLookup } from '../WorkspaceSwitcher/useWorkspaceLookup';
 import {
   avatarToneClass,
   getInitials,
@@ -502,6 +503,7 @@ const ScopeChip = ({
   scopeTitle,
   currentWorkspacePath,
   workspaces,
+  workspacesTotal,
   isWorkspacesLoading,
   onScopeChange,
 }: {
@@ -509,6 +511,7 @@ const ScopeChip = ({
   scopeTitle: string;
   currentWorkspacePath: string | null;
   workspaces: SearchItem[];
+  workspacesTotal: number;
   isWorkspacesLoading: boolean;
   onScopeChange: (scope: SearchScope) => void;
 }) => {
@@ -532,10 +535,8 @@ const ScopeChip = ({
       </Button>
       <WorkspaceSwitcherMenu
         className="workspace-selector-menu"
-        workspaces={workspaces.map((item) => ({
-          '@id': flattenToAppURL(item['@id']),
-          title: item.title,
-        }))}
+        workspaces={workspaces}
+        total={workspacesTotal}
         isLoading={isWorkspacesLoading}
         selectedId={selectedPath}
         isPortalSelected={scope.kind === 'everywhere'}
@@ -544,21 +545,17 @@ const ScopeChip = ({
         portalTitle={intl.formatMessage(messages.everywhere)}
         portalDescription={intl.formatMessage(messages.everywhereHint)}
         portalIcon={<Icon name={globeSVG} size="18px" />}
-        onSelect={(path) => {
-          if (path === null) {
+        onSelect={(workspace) => {
+          if (workspace === null) {
             onScopeChange({ kind: 'everywhere' });
             return;
           }
+          const path = workspace['@id'];
           if (path === currentWorkspacePath) {
             onScopeChange({ kind: 'current' });
             return;
           }
-          const workspace = workspaces.find(
-            (item) => flattenToAppURL(item['@id']) === path,
-          );
-          if (workspace) {
-            onScopeChange({ kind: 'workspace', path, title: workspace.title });
-          }
+          onScopeChange({ kind: 'workspace', path, title: workspace.title });
         }}
       />
     </MenuTrigger>
@@ -570,6 +567,7 @@ const FilterChips = ({
   scopeTitle,
   currentWorkspacePath,
   workspaces,
+  workspacesTotal,
   isWorkspacesLoading,
   creatorOptions,
   filters,
@@ -581,6 +579,7 @@ const FilterChips = ({
   scopeTitle: string;
   currentWorkspacePath: string | null;
   workspaces: SearchItem[];
+  workspacesTotal: number;
   isWorkspacesLoading: boolean;
   creatorOptions: FilterOption[];
   filters: SearchFilters;
@@ -661,6 +660,7 @@ const FilterChips = ({
           scopeTitle={scopeTitle}
           currentWorkspacePath={currentWorkspacePath}
           workspaces={workspaces}
+          workspacesTotal={workspacesTotal}
           isWorkspacesLoading={isWorkspacesLoading}
           onScopeChange={onScopeChange}
         />
@@ -944,9 +944,11 @@ const HeaderSearch = () => {
   const [scope, setScope] = useState<SearchScope>({ kind: 'current' });
   // Workspace list for the scope dropdown; fetched once the dialog
   // opens (the header itself is on every page, the list is not).
-  const { workspaces, isLoading: isWorkspacesLoading } = useWorkspaceSwitcher({
-    enabled: isSearchOpen,
-  });
+  const {
+    workspaces,
+    total: workspacesTotal,
+    isLoading: isWorkspacesLoading,
+  } = useWorkspaceSwitcher({ enabled: isSearchOpen });
 
   // Filter chips (ticket 585). The selections become extra_conditions
   // rows for the livesearch and, on Enter, for the results page URL.
@@ -1093,14 +1095,17 @@ const HeaderSearch = () => {
 
   // Location label per result row (design #570): the workspace the
   // item lives in, or "Intranet Portal" for anything outside the
-  // workspaces. Resolved against the same list the dropdown shows.
-  const locationForItem = (item: SuggestionItem): string => {
-    const path = flattenToAppURL(item['@id']);
-    const home = workspaces.find((candidate) => {
-      const workspacePath = flattenToAppURL(candidate['@id']);
-      return path === workspacePath || path.startsWith(`${workspacePath}/`);
-    });
-    return home ? home.title : intl.formatMessage(messages.intranetPortal);
+  // workspaces. Looked up on the server: the dropdown's list only has
+  // the first batch of workspaces.
+  const { findWorkspace, isLoading: isLocationLoading } = useWorkspaceLookup(
+    isSearchOpen && showResults ? suggestions.map((item) => item['@id']) : [],
+  );
+  const locationForItem = (item: SuggestionItem): string | null => {
+    const home = findWorkspace(item['@id']);
+    if (home) return home.title;
+    return isLocationLoading
+      ? null
+      : intl.formatMessage(messages.intranetPortal);
   };
 
   // Enter and the "Show all results" link go to the workspace-scoped
@@ -1210,6 +1215,7 @@ const HeaderSearch = () => {
               scopeTitle={scopeTitle}
               currentWorkspacePath={workspace.path}
               workspaces={workspaces}
+              workspacesTotal={workspacesTotal}
               isWorkspacesLoading={isWorkspacesLoading}
               creatorOptions={creatorOptions}
               filters={filters}

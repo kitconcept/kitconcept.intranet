@@ -34,7 +34,7 @@ declare module '@plone/types' {
 export default function install(config: ConfigType) {
   config.blocks.blocksConfig.html.restricted = ({ user }) =>
     !user?.roles?.includes('Site Administrator');
-
+  config.blocks.blocksConfig.html.disableEnter = true;
   const intranetListingVariations = [
     {
       id: 'listDate',

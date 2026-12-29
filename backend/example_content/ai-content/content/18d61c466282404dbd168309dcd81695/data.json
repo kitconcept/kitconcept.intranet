@@ -7,11 +7,251 @@
   "blocks": {
     "fd3329f8-1c28-4707-bbee-a54926b3dd37": {
       "@type": "title"
+    },
+    "b0d373a9-ac94-562d-8a30-2a653f9c866f": {
+      "@type": "slate",
+      "plaintext": "E-Mail-Konfiguration",
+      "value": [
+        {
+          "type": "h2",
+          "children": [
+            {
+              "text": "E-Mail-Konfiguration"
+            }
+          ]
+        }
+      ]
+    },
+    "22f63533-4b09-5f66-a1e4-bd19bdb71dda": {
+      "@type": "slate",
+      "plaintext": "DFNT-E-Mail-Server: Exchange Online (Microsoft 365)",
+      "value": [
+        {
+          "type": "h3",
+          "children": [
+            {
+              "text": "DFNT-E-Mail-Server: Exchange Online (Microsoft 365)"
+            }
+          ]
+        }
+      ]
+    },
+    "960e273f-a92d-5bdf-a0a3-c8962cc9a940": {
+      "@type": "slate",
+      "plaintext": "Outlook (Windows/macOS)",
+      "value": [
+        {
+          "type": "h3",
+          "children": [
+            {
+              "text": "Outlook (Windows/macOS)"
+            }
+          ]
+        }
+      ]
+    },
+    "b484b6fd-d8bd-58bc-8d9c-1c4aaa37055a": {
+      "@type": "slate",
+      "plaintext": "Automatische Konfiguration bei Login mit DFNT-E-Mail-Adresse",
+      "value": [
+        {
+          "type": "ul",
+          "children": [
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "Automatische Konfiguration bei Login mit DFNT-E-Mail-Adresse"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "b21ecfe5-b3bd-5197-88b6-4f4d6ca40169": {
+      "@type": "slate",
+      "plaintext": "Thunderbird",
+      "value": [
+        {
+          "type": "h3",
+          "children": [
+            {
+              "text": "Thunderbird"
+            }
+          ]
+        }
+      ]
+    },
+    "3ad5b1a7-a448-5a29-8764-112d3650e441": {
+      "@type": "slate",
+      "plaintext": "IMAP: mail.dfnt.de, Port 993 (SSL) SMTP: smtp.dfnt.de, Port 587 (STARTTLS)",
+      "value": [
+        {
+          "type": "ul",
+          "children": [
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "type": "strong",
+                      "children": [
+                        {
+                          "text": "IMAP:"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " mail.dfnt.de, Port 993 (SSL)"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "type": "strong",
+                      "children": [
+                        {
+                          "text": "SMTP:"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " smtp.dfnt.de, Port 587 (STARTTLS)"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "74efda5d-d873-5a24-901b-cd4fd68e3818": {
+      "@type": "slate",
+      "plaintext": "Mobile Ger\u00e4te (iOS/Android)",
+      "value": [
+        {
+          "type": "h3",
+          "children": [
+            {
+              "text": "Mobile Ger\u00e4te (iOS/Android)"
+            }
+          ]
+        }
+      ]
+    },
+    "00a3ec21-4e6d-5ddc-9bf7-1296c80eed7a": {
+      "@type": "slate",
+      "plaintext": "ActiveSync mit mail.dfnt.de, Port 443",
+      "value": [
+        {
+          "type": "ul",
+          "children": [
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "type": "strong",
+                      "children": [
+                        {
+                          "text": "ActiveSync"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " mit mail.dfnt.de, Port 443"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "e4374fa0-c334-5d54-b5b9-99df976c69da": {
+      "@type": "slate",
+      "plaintext": "Weitere Informationen",
+      "value": [
+        {
+          "type": "h3",
+          "children": [
+            {
+              "text": "Weitere Informationen"
+            }
+          ]
+        }
+      ]
+    },
+    "5702b0cb-4740-5979-9bfc-c9933ba27faa": {
+      "@type": "slate",
+      "plaintext": "Signatur-Vorlage im Intranet verf\u00fcgbar Spam-Quarant\u00e4ne: quarantine.dfnt.de",
+      "value": [
+        {
+          "type": "ul",
+          "children": [
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "Signatur-Vorlage im Intranet verf\u00fcgbar"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "Spam-Quarant\u00e4ne: quarantine.dfnt.de"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   },
   "blocks_layout": {
     "items": [
-      "fd3329f8-1c28-4707-bbee-a54926b3dd37"
+      "fd3329f8-1c28-4707-bbee-a54926b3dd37",
+      "b0d373a9-ac94-562d-8a30-2a653f9c866f",
+      "22f63533-4b09-5f66-a1e4-bd19bdb71dda",
+      "960e273f-a92d-5bdf-a0a3-c8962cc9a940",
+      "b484b6fd-d8bd-58bc-8d9c-1c4aaa37055a",
+      "b21ecfe5-b3bd-5197-88b6-4f4d6ca40169",
+      "3ad5b1a7-a448-5a29-8764-112d3650e441",
+      "74efda5d-d873-5a24-901b-cd4fd68e3818",
+      "00a3ec21-4e6d-5ddc-9bf7-1296c80eed7a",
+      "e4374fa0-c334-5d54-b5b9-99df976c69da",
+      "5702b0cb-4740-5979-9bfc-c9933ba27faa"
     ]
   },
   "changeNote": "",

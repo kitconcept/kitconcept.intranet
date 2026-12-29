@@ -7,11 +7,259 @@
   "blocks": {
     "806de275-d8ce-4962-a30c-dde57e2612ec": {
       "@type": "title"
+    },
+    "1a508393-e91e-5f0e-9ba4-41d1421db723": {
+      "@type": "slate",
+      "plaintext": "VPN-Zugang einrichten",
+      "value": [
+        {
+          "type": "h2",
+          "children": [
+            {
+              "text": "VPN-Zugang einrichten"
+            }
+          ]
+        }
+      ]
+    },
+    "c33b5553-1f93-50fe-9088-d1feaf7aece2": {
+      "@type": "slate",
+      "plaintext": "VPN-Client: Cisco AnyConnect",
+      "value": [
+        {
+          "type": "h3",
+          "children": [
+            {
+              "text": "VPN-Client: Cisco AnyConnect"
+            }
+          ]
+        }
+      ]
+    },
+    "3cd534dd-dad7-5d05-a694-5bbee70e6094": {
+      "@type": "slate",
+      "plaintext": "Download \u00fcber IT-Portal bei erster Einrichtung",
+      "value": [
+        {
+          "type": "ul",
+          "children": [
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "Download \u00fcber IT-Portal bei erster Einrichtung"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "0bd76c12-b3d5-5bb0-89c8-b8e37f4ceb4e": {
+      "@type": "slate",
+      "plaintext": "Windows und macOS",
+      "value": [
+        {
+          "type": "h3",
+          "children": [
+            {
+              "text": "Windows und macOS"
+            }
+          ]
+        }
+      ]
+    },
+    "4cddc44f-ebbd-5a0a-be87-6dadc6c37a35": {
+      "@type": "slate",
+      "plaintext": "Client installieren Server: vpn.dfnt.de eingeben Mit DFNT-Nutzerdaten anmelden 2-Faktor-Authentifizierung via Authenticator-App",
+      "value": [
+        {
+          "type": "ol",
+          "children": [
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "Client installieren"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "Server: "
+                    },
+                    {
+                      "type": "strong",
+                      "children": [
+                        {
+                          "text": "vpn.dfnt.de"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " eingeben"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "Mit DFNT-Nutzerdaten anmelden"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "2-Faktor-Authentifizierung via Authenticator-App"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "2afe7bce-1eb1-5120-9e74-cce610654fa9": {
+      "@type": "slate",
+      "plaintext": "Linux",
+      "value": [
+        {
+          "type": "h3",
+          "children": [
+            {
+              "text": "Linux"
+            }
+          ]
+        }
+      ]
+    },
+    "00985525-4ca3-5702-8e23-0fd069a22575": {
+      "@type": "slate",
+      "plaintext": "OpenConnect als Alternative verwenden",
+      "value": [
+        {
+          "type": "ul",
+          "children": [
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "OpenConnect als Alternative verwenden"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "13ef681d-d7fd-5b14-bff8-72cdac13ade7": {
+      "@type": "slate",
+      "plaintext": "Probleme mit Tunnelverbindung",
+      "value": [
+        {
+          "type": "h3",
+          "children": [
+            {
+              "text": "Probleme mit Tunnelverbindung"
+            }
+          ]
+        }
+      ]
+    },
+    "bf982e6b-89c4-5c1e-b665-9f102f8b5103": {
+      "@type": "slate",
+      "plaintext": "Heimnetzwerk: manuelle DNS-Einstellung erforderlich",
+      "value": [
+        {
+          "type": "ul",
+          "children": [
+            {
+              "type": "li",
+              "children": [
+                {
+                  "type": "p",
+                  "children": [
+                    {
+                      "text": "Heimnetzwerk: manuelle DNS-Einstellung erforderlich"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "bd8de5af-013b-5401-8f34-d3a0c283a8aa": {
+      "@type": "slate",
+      "plaintext": "IT-Support: +49 221 470-4500 (Montag\u2013Freitag 8:00\u201317:00 Uhr)",
+      "value": [
+        {
+          "type": "p",
+          "children": [
+            {
+              "type": "strong",
+              "children": [
+                {
+                  "text": "IT-Support:"
+                }
+              ]
+            },
+            {
+              "text": " +49 221 470-4500 (Montag\u2013Freitag 8:00\u201317:00 Uhr)"
+            }
+          ]
+        }
+      ]
     }
   },
   "blocks_layout": {
     "items": [
-      "806de275-d8ce-4962-a30c-dde57e2612ec"
+      "806de275-d8ce-4962-a30c-dde57e2612ec",
+      "1a508393-e91e-5f0e-9ba4-41d1421db723",
+      "c33b5553-1f93-50fe-9088-d1feaf7aece2",
+      "3cd534dd-dad7-5d05-a694-5bbee70e6094",
+      "0bd76c12-b3d5-5bb0-89c8-b8e37f4ceb4e",
+      "4cddc44f-ebbd-5a0a-be87-6dadc6c37a35",
+      "2afe7bce-1eb1-5120-9e74-cce610654fa9",
+      "00985525-4ca3-5702-8e23-0fd069a22575",
+      "13ef681d-d7fd-5b14-bff8-72cdac13ade7",
+      "bf982e6b-89c4-5c1e-b665-9f102f8b5103",
+      "bd8de5af-013b-5401-8f34-d3a0c283a8aa"
     ]
   },
   "changeNote": "",

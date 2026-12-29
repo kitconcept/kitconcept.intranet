@@ -126,3 +126,9 @@ pipeline produced the import from which this dump was round-tripped
 with the official `plone-exporter`. The same pipeline's `solr` variant
 produces the corpus bundled with kitconcept.solr (volto-light-theme
 blocks mapped to Volto core blocks there).
+
+The texts of 38 pages were damaged on the demo site (Markdown in a block
+without `@type`, or in a slate block without `value`) and are restored
+here as slate blocks. `scripts/fix_untyped_blocks.py` copies them to a
+running site. A new export has to keep them;
+`tests/test_example_content_blocks.py` checks the blocks.

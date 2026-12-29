@@ -6,7 +6,7 @@ myst:
 doc_type: feature
 audience: user
 status: draft
-last_updated: 2026-09-07
+last_updated: 2026-12-23
 ---
 
 # Wiki Editor
@@ -76,11 +76,13 @@ This section is the behavioural spec. Treat each rule as a testable assertion.
 - Marks: **bold** (⌘B), **italic** (⌘I), **strikethrough** (⌘⇧M), **code** (⌘E).
   _Underline is present in the code but currently disabled._
 - Blocks: headings **H1–H6** (H5/H6 via the slash menu), paragraphs,
-  **numbered / bulleted / to-do lists**, **tables**, **toggles**, **callouts**,
-  **columns**, **code blocks**, a **table of contents**, alignment, line height,
-  and "turn into" conversions.
-- Markdown and DOCX handling are enabled. **AI assistance and drag-and-drop are
-  explicitly disabled** in this editor.
+  **numbered / bulleted / to-do lists**, **tables** (see {doc}`wiki-tables`),
+  **toggles**, **columns**, **code blocks**, a **table of contents**, alignment,
+  line height, and "turn into" conversions.
+- Blocks can be moved by **drag and drop**, with the handle to the left of each
+  block.
+- Markdown and DOCX handling are enabled. **AI assistance is explicitly
+  disabled** in this editor.
 
 :::{note}
 The exact supported toolbar/block matrix is a **v3 open item**—engineering and
@@ -147,5 +149,9 @@ from the standard footer **page comments** (see {doc}`workspaces-and-wiki`).
 ## Learn more
 
 - **Related feature**—{doc}`workspaces-and-wiki`
+- **Related feature**—{doc}`wiki-tables` (editing, calculating, sorting, and
+  filtering tables)
+- **Related feature**—{doc}`wiki-page-history` (comparing versions of a page)
+- **How-to**—{doc}`/how-to-guides/wiki/index`
 - **Related feature**—{doc}`content-lifecycle-management` (ownership/byline on
   Wiki Pages), {doc}`people-and-organisation` (the people behind mentions)

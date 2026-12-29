@@ -6,7 +6,7 @@ myst:
 doc_type: feature
 audience: user
 status: draft
-last_updated: 2026-10-05
+last_updated: 2026-12-23
 ---
 
 # Features
@@ -54,6 +54,8 @@ follow its links when you need to do, configure, or extend it.
 | {doc}`Recycle bin </how-to-guides/content/restore-deleted-content>` | Keep deleted content recoverable until a manager restores or permanently removes it. | Managers | Enabled by default |
 | {doc}`workspaces-and-wiki` | Focused team knowledge areas with nested Wiki Pages, an app-like navigation tree, and a compact header. | All users | v3 |
 | {doc}`wiki-editor` | A modern Plate-powered rich-text editor for Wiki Pages, with links, images, mentions, comments, and suggestions. | Editors | v3 |
+| {doc}`wiki-tables` | Tables in Wiki Pages with drag and drop, widths, footer calculations, sorting and filtering, and tables from CSV files. | All users | v3 |
+| {doc}`wiki-page-history` | Every save is a version: compare two versions of a Wiki Page and go back to an earlier one. | Editors | v3 |
 | {doc}`search` | A live, workspace-scoped search dialog backed by Solr, with a classic results page. | All users | v3 · Beta |
 | {doc}`ai-assisted-answers` | Ask a question in the search dialog and get a grounded, single-turn answer with source links. | All users | v3 · Beta |
 
@@ -82,6 +84,8 @@ watch-content
 personal-dashboard
 workspaces-and-wiki
 wiki-editor
+wiki-tables
+wiki-page-history
 search
 ai-assisted-answers
 ```

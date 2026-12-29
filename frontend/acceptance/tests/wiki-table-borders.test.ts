@@ -3,8 +3,7 @@
  *
  * Since @plone/plate 1.0.0-alpha.26, a cell's borders are drawn by its
  * `::before` on the sides named by its `data-border-*` attributes (the
- * content styles of `@plone/plate/styles/content.css`); the intranet's table
- * shadows have to set them.
+ * content styles of `@plone/plate/styles/content.css`).
  *
  * Ticket: https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/832
  */

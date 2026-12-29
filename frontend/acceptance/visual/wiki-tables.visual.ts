@@ -6,8 +6,7 @@ import { createTablePage, type TablePageId } from '../fixtures/wiki-pages';
 import { login } from '../tests/login';
 import { expect, test } from '../tests/test';
 
-// Intranet-specific: the wiki tables use the intranet's shadow of
-// @plone/plate's table-node(-static), so snapshot both demo table pages.
+// Intranet-specific: both demo table pages, with the theme of the intranet.
 
 test.beforeEach(async ({ page }) => {
   await login(page);

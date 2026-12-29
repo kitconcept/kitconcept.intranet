@@ -5,6 +5,8 @@ import path from 'path';
 // Volto's build resolves add-on imports to their `src` folder, mirror that
 // for the add-ons whose modules the tests import
 const addonAliases = {
+  '@kitconcept/intranet': path.resolve(__dirname, 'src'),
+  '@plone/plate': path.resolve(__dirname, 'node_modules/@plone/plate'),
   '@kitconcept/volto-plate': path.resolve(
     __dirname,
     'node_modules/@kitconcept/volto-plate/src',

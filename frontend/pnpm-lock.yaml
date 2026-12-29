@@ -1673,18 +1673,9 @@ importers:
       '@kitconcept/volto-solr':
         specifier: ^3.0.0-alpha.5
         version: 3.0.0-alpha.5(react-autosuggest@10.1.0(react@18.2.0))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@platejs/code-drawing':
+      '@platejs/playwright':
         specifier: ^53.0.0
-        version: 53.0.0(@babel/runtime@7.29.10)(@codemirror/autocomplete@6.20.3)(@codemirror/language@6.13.1)(@codemirror/lint@6.9.7)(@codemirror/search@6.7.2)(@codemirror/state@6.7.6)(@codemirror/view@6.43.14)(codemirror@6.0.2)(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@platejs/diff':
-        specifier: ^53.0.0
-        version: 53.0.0(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@platejs/selection':
-        specifier: ^53.1.6
-        version: 53.1.6(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@platejs/table':
-        specifier: ^53.0.9
-        version: 53.0.9(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        version: 53.0.0(@playwright/test@1.64.0)(platejs@53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0)))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
       '@plone-collective/volto-authomatic':
         specifier: 3.1.1
         version: 3.1.1(@plone/components@core+packages+components)(@plone/registry@core+packages+registry)(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(@types/react@18.3.31)(react@18.2.0))(react@18.2.0)(semantic-ui-react@2.1.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))
@@ -1695,8 +1686,11 @@ importers:
         specifier: workspace:*
         version: link:../../core/packages/components
       '@plone/helpers':
-        specifier: ^2.0.0-alpha.14
-        version: 2.0.0-alpha.14(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+        specifier: ^2.0.0-alpha.15
+        version: 2.0.0-alpha.15(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@plone/plate':
+        specifier: file:../../.local-packages/plone-plate
+        version: file:.local-packages/plone-plate(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@emoji-mart/data@1.2.1)(@playwright/test@1.64.0)(@plone/icons@1.0.0-alpha.7(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.2)(supports-color@8.1.1)(typescript@5.9.3)(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1)))(@plone/registry@core+packages+registry)(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@5.9.3))(@types/hoist-non-react-statics@3.3.7(@types/react@18.3.31))(@types/lodash@4.17.25)(@types/node@24.19.1)(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(rollup@4.64.2)(scheduler@0.23.2)(supports-color@8.1.1)(typescript@5.9.3)(use-sync-external-store@1.7.0(react@18.2.0))(vite@6.4.4(@types/node@24.19.1)(jiti@2.7.0)(less@3.13.1)(lightningcss@1.33.0)(sass@1.58.0)(terser@5.51.3)(yaml@2.9.1))
       '@plone/volto-form-block':
         specifier: ^1.0.0-alpha.3
         version: 1.0.0-alpha.3(@internationalized/date@3.12.4)(@loadable/component@5.16.7(react@18.2.0))(classnames@2.5.1)(promise-file-reader@1.0.2)(query-string@9.5.1)(react-dom@18.2.0(react@18.2.0))(react-intl@3.12.1(@types/react@18.3.31)(react@18.2.0))(react-redux@8.1.2(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(redux@4.2.1))(react-router-dom@5.2.0(react@18.2.0))(react-toastify@5.5.0(react-dom@18.2.0(react@18.2.0))(react@18.2.0))(react@18.2.0)(semantic-ui-react@2.1.5(react-dom@18.2.0(react@18.2.0))(react@18.2.0))
@@ -1706,15 +1700,6 @@ importers:
       '@plonegovbr/volto-social-media':
         specifier: ^2.0.0-alpha.10
         version: 2.0.0(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(storybook@8.6.18(prettier@3.2.5)(supports-color@8.1.1))
-      '@radix-ui/react-dropdown-menu':
-        specifier: ^2.1.16
-        version: 2.1.25(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      '@radix-ui/react-popover':
-        specifier: ^1.1.15
-        version: 1.2.0(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
-      class-variance-authority:
-        specifier: ^0.7.1
-        version: 0.7.1
       classnames:
         specifier: 2.5.1
         version: 2.5.1
@@ -1724,9 +1709,6 @@ importers:
       lucide-react:
         specifier: ^0.544.0
         version: 0.544.0(react@18.2.0)
-      papaparse:
-        specifier: ^5.7.0
-        version: 5.7.0
       platejs:
         specifier: ^53.3.15
         version: 53.3.15(@types/lodash@4.17.25)(@types/react@18.3.31)(immer@10.2.0)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)(scheduler@0.23.2)(use-sync-external-store@1.7.0(react@18.2.0))
@@ -1767,9 +1749,6 @@ importers:
       '@types/lodash':
         specifier: ^4.14.201
         version: 4.17.25
-      '@types/papaparse':
-        specifier: ^5.5.2
-        version: 5.5.2
       '@types/react':
         specifier: ^18.3.1
         version: 18.3.31
@@ -5145,16 +5124,6 @@ packages:
       react-dom:
         optional: true
 
-  '@plone/helpers@2.0.0-alpha.14':
-    resolution: {integrity: sha512-pdGcbHtdQVeY8qNP2H5Lsda766ffllwaqbupZRNl3lkIqWpAWk422VEVzpFRMIAmeyT0pSHJ379sVaFSpDAVkQ==}
-    peerDependencies:
-      '@plone/registry': workspace:*
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-    peerDependenciesMeta:
-      react-dom:
-        optional: true
-
   '@plone/helpers@2.0.0-alpha.15':
     resolution: {integrity: sha512-vOShMcihwbw0pvQHM23TMaZOyd7pdyugOYyXUFmIiycSC+xfM30uZHy1lEuJDK4Np6DhRukg8c8WH3SFPtB7NQ==}
     peerDependencies:
@@ -6684,9 +6653,6 @@ packages:
 
   '@types/node@24.19.1':
     resolution: {integrity: sha512-aS3/DG0oM05K0RIXXP+hKjinGG5IgSSVGzswZxW3O0sS3pH4/fycXundUC9XsszgKCk4gHXylTEK6hyFxVxnoQ==}
-
-  '@types/papaparse@5.5.2':
-    resolution: {integrity: sha512-gFnFp/JMzLHCwRf7tQHrNnfhN4eYBVYYI897CGX4MY1tzY9l2aLkVyx2IlKZ/SAqDbB3I1AOZW5gTMGGsqWliA==}
 
   '@types/parse-json@4.0.2':
     resolution: {integrity: sha512-dISoDXWWQwUquiKsyZ4Ng+HX2KsPL7LyHKHQwgGFEA3IaKac4Obd+h2a/a6waisAoepJlBcx9paWqjA8/HVjCw==}
@@ -19228,20 +19194,6 @@ snapshots:
     optionalDependencies:
       react-dom: 18.2.0(react@18.2.0)
 
-  '@plone/helpers@2.0.0-alpha.14(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
-    dependencies:
-      '@plone/registry': link:core/packages/registry
-      jotai: 2.20.3(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@types/react@18.3.31)(react@18.2.0)
-      jotai-optics: 0.4.0(jotai@2.20.3(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@types/react@18.3.31)(react@18.2.0))(optics-ts@2.4.1)
-      optics-ts: 2.4.1
-      react: 18.2.0
-    optionalDependencies:
-      react-dom: 18.2.0(react@18.2.0)
-    transitivePeerDependencies:
-      - '@babel/core'
-      - '@babel/template'
-      - '@types/react'
-
   '@plone/helpers@2.0.0-alpha.15(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@plone/registry@core+packages+registry)(@types/react@18.3.31)(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
     dependencies:
       '@plone/registry': link:core/packages/registry
@@ -21007,10 +20959,6 @@ snapshots:
   '@types/node@24.19.1':
     dependencies:
       undici-types: 7.24.6
-
-  '@types/papaparse@5.5.2':
-    dependencies:
-      '@types/node': 24.19.1
 
   '@types/parse-json@4.0.2': {}
 

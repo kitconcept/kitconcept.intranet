@@ -1,25 +1,23 @@
 /**
  * OVERRIDE wiki-renderer.ts
- * REASON: Register `FindPathCachePlugin` so read-only rendering (view,
- *         history diff) of large pages is linear instead of quadratic.
+ * REASON: The wiki has no callouts (work item 916): the callout plugin is
+ *         left out, so old callouts render as ordinary text in the view, the
+ *         CSV table block and the history diff.
  *         Relative imports are made absolute (shadowed files resolve
- *         relative imports against this package). Render old callouts as ordinary text (#916).
- * FILE: https://github.com/kitconcept/volto-plate/blob/1.0.0a38/frontend/packages/volto-plate/src/plate/presets/wiki-renderer.ts
- * FILE VERSION: @kitconcept/volto-plate 1.0.0-alpha.38
- * DATE: 2026-10-01
- * TICKET: https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/655
- * DEVELOPER: @reekitconcept
+ *         relative imports against this package). Everything else is
+ *         unchanged.
+ * FILE: https://github.com/kitconcept/volto-plate/blob/1.0.0a48/frontend/packages/volto-plate/src/plate/presets/wiki-renderer.ts
+ * FILE VERSION: @kitconcept/volto-plate 1.0.0-alpha.48
+ * DATE: 2026-12-22
+ * TICKET: https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/916
+ * DEVELOPER: @iRohitSingh, @reekitconcept
  * CHANGELOG:
  *  - Merge volto-plate 1.0.0-alpha.38: register `ViewCommentKit` for
  *    view-mode inline comments. @sneridagh
- *  - Register `WikiTableCustomWidthPlugin`: the view and the history diff
- *    render a table's custom width (`tableWidth`); the table plugin gets
- *    `disableMarginLeft`, a stored table indent is ignored.
- *    https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/824
- *    @reekitconcept
- *  - Register `WikiTableAlignPlugin`: the view and the history diff centre
- *    a table with `tableAlign: 'center'`.
- *    https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/836
+ *  - Drop the table plugins and options, they are in @plone/plate's table
+ *    kit now, and `FindPathCachePlugin`: @plone/plate and volto-plate no
+ *    longer look up the path of every element in read-only rendering.
+ *    https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/668
  *    @reekitconcept
  */
 
@@ -28,30 +26,14 @@ import type { PlateConfig } from '@plone/plate/types';
 import { PloneBlockAdapterRendererPlugin } from '@plone/plate/components/editor/plugins/plone-block-adapter-renderer';
 import { wikiBaseEditorKit } from '@kitconcept/volto-plate/plate/kits/wiki-base-kit';
 
-import { FindPathCachePlugin } from '@kitconcept/intranet/components/WikiRenderer/findPathCachePlugin';
-import { WikiTableCustomWidthPlugin } from '@kitconcept/intranet/components/WikiTable/wikiTableCustomWidth';
-import { WikiTableAlignPlugin } from '@kitconcept/intranet/components/WikiTable/wikiTableAlign';
 import { TitleRendererBlock } from '@kitconcept/volto-plate/plate/plugins/volto-title-renderer';
 import { ViewCommentKit } from '@kitconcept/volto-plate/plate/plugins/view-comment-kit';
 
 const wikiEditorRenderer: PlateConfig = {
   readOnly: true,
   plugins: [
-    // OVERRIDE
-    FindPathCachePlugin,
-    // OVERRIDE (824): a stored table indent (`marginLeft`) is ignored, as
-    // in the editor (wiki-editor-kit.tsx).
-    ...wikiBaseEditorKit
-      .filter((plugin) => plugin.key !== KEYS.callout)
-      .map((plugin) =>
-        plugin.key === KEYS.table
-          ? plugin.configure({ options: { disableMarginLeft: true } } as never)
-          : plugin,
-      ),
-    // OVERRIDE (824): custom table width
-    WikiTableCustomWidthPlugin,
-    // OVERRIDE (836): centred tables
-    WikiTableAlignPlugin,
+    // OVERRIDE (916)
+    ...wikiBaseEditorKit.filter((plugin) => plugin.key !== KEYS.callout),
     ...ViewCommentKit,
     TitleRendererBlock,
     PloneBlockAdapterRendererPlugin,

@@ -95,6 +95,8 @@ Fixtures for tests of the Plate editor live under `frontend/acceptance/fixtures`
 
 - `editor.ts`, `pages.ts`, `native-blocks.ts`: copied unchanged from `@kitconcept/volto-plate` (`frontend/acceptance/fixtures/` there). Editor value and selection helpers, the slash menu, paste through `editor.tf.insertData`, `openInEditor` / `openInView`, and Plate values for each native block. Keep them in sync with volto-plate; do not edit them here.
 - `table.ts`, `table-editor.ts`, `table-clipboard.ts`, `wiki-pages.ts`: intranet-specific helpers for wiki tables and the history diff.
+- `language.ts`: the languages of a test. Wiki tables calculate and sort in the content language (the language of the page, or the site's default language for a page without one); the test site is English. `setSiteLanguage`, `setPageLanguage`, and `useInterfaceLanguage`, which sets the interface language of the test; a page with a language is still shown in that language when the interface has it.
+- `table-language.ts`: the table demo pages in German and in English notation, and the sites and pages they are tested on (`TABLE_LANGUAGES`, `SITE_LANGUAGES`). Tests of calculations and sorting run over them; the English numbers and dates live here, not in the demo content.
 - `wiki-tables.json`, `wiki-diff.json`: the wiki demo content, exported with `backend/scripts/export_acceptance_fixtures.py`. Re-run the script after changing the demo content.
 
 The backend is reset around every test, so each test creates the page it needs through the REST API.

@@ -11,6 +11,24 @@ import { defineMessages } from 'react-intl';
 import PersonResultItem from './components/SolrSearch/resultItems/PersonResultItem';
 import personSVG from '@plone/volto/icons/user.svg';
 
+// Texts of volto-plate and @plone/plate that the intranet words differently:
+// the catalogs of this package give them in German and in English.
+defineMessages({
+  csvFileHelp: {
+    id: 'A CSV file of this site. Pick it with the browse button or paste its address.',
+    defaultMessage:
+      'A CSV file inside the intranet. Pick it with the browse button or paste its address.',
+  },
+  csvFileOutside: {
+    id: 'Only CSV files of this site can be shown.',
+    defaultMessage: 'Only CSV files inside the intranet can be shown.',
+  },
+  centreTable: {
+    id: 'plate.table.centerTable',
+    defaultMessage: 'Centre table',
+  },
+});
+
 defineMessages({
   listDate: {
     id: 'List with date',
@@ -45,103 +63,11 @@ defineMessages({
     id: 'Search...',
     defaultMessage: 'Search...',
   },
-  // Wiki table shadows (#655). The i18n extraction does not scan shadowed
-  // files, so the messages of
-  //   customizations/@kitconcept/volto-plate/plate/wiki/floating-toolbar-buttons.tsx
-  //   customizations/@plone/plate/components/ui/table-node.tsx
-  // are repeated here. Remove them once the shadows move to volto-plate.
-  insertTable: {
-    id: 'Insert table',
-    defaultMessage: 'Insert table',
-  },
-  headerRow: {
-    id: 'Header row',
-    defaultMessage: 'Header row',
-  },
-  moveRowUp: {
-    id: 'Move row up',
-    defaultMessage: 'Move row up',
-  },
-  moveRowDown: {
-    id: 'Move row down',
-    defaultMessage: 'Move row down',
-  },
-  moveColumnLeft: {
-    id: 'Move column left',
-    defaultMessage: 'Move column left',
-  },
-  moveColumnRight: {
-    id: 'Move column right',
-    defaultMessage: 'Move column right',
-  },
-  // Slash menu shadow (#751):
-  //   customizations/@kitconcept/volto-plate/plate/wiki/slash-menu.tsx
-  csvTable: {
-    id: 'CSV table',
-    defaultMessage: 'CSV table',
-  },
-  // Table shadow (#750): customizations/@plone/plate/components/ui/table-node.tsx
-  footerRow: {
-    id: 'Footer row',
-    defaultMessage: 'Footer row',
-  },
-  calculation: {
-    id: 'Calculation',
-    defaultMessage: 'Calculation',
-  },
-  none: {
-    id: 'None',
-    defaultMessage: 'None',
-  },
-  sum: {
-    id: 'Sum',
-    defaultMessage: 'Sum',
-  },
-  average: {
-    id: 'Average',
-    defaultMessage: 'Average',
-  },
-  minimum: {
-    id: 'Minimum',
-    defaultMessage: 'Minimum',
-  },
-  maximum: {
-    id: 'Maximum',
-    defaultMessage: 'Maximum',
-  },
+  // Column of the taxonomy control panel (@eeacms/volto-taxonomy), which has no
+  // German translation for it
   count: {
     id: 'Count',
     defaultMessage: 'Count',
-  },
-  // Table shadow (#823, #825): customizations/@plone/plate/components/ui/table-node.tsx
-  width: {
-    id: 'Width',
-    defaultMessage: 'Width',
-  },
-  widthDefault: {
-    id: 'Text width',
-    defaultMessage: 'Text width',
-  },
-  widthMedium: {
-    id: 'Medium',
-    defaultMessage: 'Medium',
-  },
-  widthLayout: {
-    id: 'Wide',
-    defaultMessage: 'Wide',
-  },
-  widthFull: {
-    id: 'Full width',
-    defaultMessage: 'Full width',
-  },
-  widthNested: {
-    id: 'The table takes the width of the surrounding block',
-    defaultMessage: 'The table takes the width of the surrounding block',
-  },
-  // Table shadow (#836): the alignment toggle
-  centerTable: {
-    id: 'Centre table',
-    defaultMessage: 'Centre table',
   },
 });
 

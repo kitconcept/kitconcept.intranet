@@ -64,7 +64,7 @@ export function cellOf(table: Locator, row: number, col: number) {
 
 /** The sort button in header cell `col` (view). */
 export function sortButton(table: Locator, col: number) {
-  return table.locator('th').nth(col).locator('button.wiki-table-sort');
+  return table.locator('th').nth(col).locator('button.block-table__sort');
 }
 
 /**
@@ -82,7 +82,7 @@ export function clearFilterButtonOf(table: Locator) {
 
 /** The "x of y rows" count next to the filter field of `table`. */
 export function filterCountOf(table: Locator) {
-  return filterAreaOf(table).locator('.wiki-table-filter-count');
+  return filterAreaOf(table).locator('.block-table__filter-count');
 }
 
 /**
@@ -91,7 +91,7 @@ export function filterCountOf(table: Locator) {
  */
 function filterAreaOf(table: Locator) {
   return table.locator(
-    'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " overflow-x-auto ")][1]/..',
+    'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " block-table__scroll ")][1]/..',
   );
 }
 
@@ -263,7 +263,7 @@ export function tableFrameOf(table: Locator) {
  * the editor (824, 836), right of the frame.
  */
 export function resizeHandle(table: Locator) {
-  return tableFrameOf(table).locator('> .wiki-table-resize-handle');
+  return tableFrameOf(table).locator('> .block-table__resize-handle');
 }
 
 /**
@@ -271,7 +271,7 @@ export function resizeHandle(table: Locator) {
  * in the editor, on the frame's right edge (836).
  */
 export function columnEdge(table: Locator) {
-  return tableFrameOf(table).locator('> .wiki-table-column-edge');
+  return tableFrameOf(table).locator('> .block-table__column-edge');
 }
 
 /** The border right of column `col` of a top-level table (836). */

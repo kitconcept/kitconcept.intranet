@@ -16,10 +16,23 @@ WP6 Transfer;45000;Lena Fischer
 WP7 Abschluss;15000;Beck, Clara
 `;
 
-/** Creates `fileId` holding `text` in the container at `path`. */
+/**
+ * Creates `fileId` holding `text` in the container at `path`. A `Buffer`
+ * gives the bytes of the file as they are, for a file that is not UTF-8.
+ */
 export async function createCsvFile(
   page: Page,
-  { path, fileId, text }: { path: string; fileId: string; text: string },
+  {
+    path,
+    fileId,
+    text,
+    contentType = 'text/csv',
+  }: {
+    path: string;
+    fileId: string;
+    text: string | Buffer;
+    contentType?: string;
+  },
 ) {
   await createContent(page, {
     contentType: 'File',
@@ -29,10 +42,13 @@ export async function createCsvFile(
     bodyModifier: (body) => ({
       ...body,
       file: {
-        data: Buffer.from(text, 'utf8').toString('base64'),
+        data: (typeof text === 'string'
+          ? Buffer.from(text, 'utf8')
+          : text
+        ).toString('base64'),
         encoding: 'base64',
         filename: fileId,
-        'content-type': 'text/csv',
+        'content-type': contentType,
       },
     }),
   });

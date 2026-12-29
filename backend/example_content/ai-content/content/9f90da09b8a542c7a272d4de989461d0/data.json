@@ -7,11 +7,121 @@
   "blocks": {
     "143a8001-1ac1-46f1-bf8e-110882692d98": {
       "@type": "title"
+    },
+    "b765c8d9-01c2-5d7a-8791-efaddb04598c": {
+      "@type": "slate",
+      "plaintext": "Willkommen am DFNT!",
+      "value": [
+        {
+          "type": "h2",
+          "children": [
+            {
+              "text": "Willkommen am DFNT!"
+            }
+          ]
+        }
+      ]
+    },
+    "5b2f29b7-b9b7-59c0-98e3-2361be75e6eb": {
+      "@type": "slate",
+      "plaintext": "Wir freuen uns \u00fcber Ihren Start bei uns. Diese Seite f\u00fchrt Sie durch alles, was Sie f\u00fcr einen guten Beginn ben\u00f6tigen:",
+      "value": [
+        {
+          "type": "p",
+          "children": [
+            {
+              "text": "Wir freuen uns \u00fcber Ihren Start bei uns. Diese Seite f\u00fchrt Sie durch alles, was Sie f\u00fcr einen guten Beginn ben\u00f6tigen:"
+            }
+          ]
+        }
+      ]
+    },
+    "822e4291-92b7-5a38-8900-8f5de5e66d74": {
+      "@type": "slate",
+      "plaintext": "Erste Schritte: Personalausweis vorlegen, IT-Konto aktivieren, Geb\u00e4ude-Transponder abholen (Empfang Geb\u00e4ude A), Einweisung Arbeitssicherheit (innerhalb Woche 1)",
+      "value": [
+        {
+          "type": "p",
+          "children": [
+            {
+              "type": "strong",
+              "children": [
+                {
+                  "text": "Erste Schritte:"
+                }
+              ]
+            },
+            {
+              "text": " Personalausweis vorlegen, IT-Konto aktivieren, Geb\u00e4ude-Transponder abholen (Empfang Geb\u00e4ude A), Einweisung Arbeitssicherheit (innerhalb Woche 1)"
+            }
+          ]
+        }
+      ]
+    },
+    "a0665985-5826-54fc-b371-b1668ee5da1b": {
+      "@type": "slate",
+      "plaintext": "Ihr Buddy: Wir stellen Ihnen in den ersten Tagen eine erfahrene Kollegin oder einen Kollegen zur Seite. Buddy-Zuteilung \u00fcber HR. Kontakt buddy-programm@dfnt.de",
+      "value": [
+        {
+          "type": "p",
+          "children": [
+            {
+              "type": "strong",
+              "children": [
+                {
+                  "text": "Ihr Buddy:"
+                }
+              ]
+            },
+            {
+              "text": " Wir stellen Ihnen in den ersten Tagen eine erfahrene Kollegin oder einen Kollegen zur Seite. Buddy-Zuteilung \u00fcber HR. Kontakt "
+            },
+            {
+              "type": "link",
+              "data": {
+                "url": "mailto:buddy-programm@dfnt.de"
+              },
+              "children": [
+                {
+                  "text": "buddy-programm@dfnt.de"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "30531537-1ebe-5211-8f25-6f0aa33f3db9": {
+      "@type": "slate",
+      "plaintext": "Checkliste: Auf SharePoint finden Sie die vollst\u00e4ndige Onboarding-Checkliste (intern.dfnt.de/onboarding/checkliste) mit allen To-dos in den ersten 30 Tagen.",
+      "value": [
+        {
+          "type": "p",
+          "children": [
+            {
+              "type": "strong",
+              "children": [
+                {
+                  "text": "Checkliste:"
+                }
+              ]
+            },
+            {
+              "text": " Auf SharePoint finden Sie die vollst\u00e4ndige Onboarding-Checkliste (intern.dfnt.de/onboarding/checkliste) mit allen To-dos in den ersten 30 Tagen."
+            }
+          ]
+        }
+      ]
     }
   },
   "blocks_layout": {
     "items": [
-      "143a8001-1ac1-46f1-bf8e-110882692d98"
+      "143a8001-1ac1-46f1-bf8e-110882692d98",
+      "b765c8d9-01c2-5d7a-8791-efaddb04598c",
+      "5b2f29b7-b9b7-59c0-98e3-2361be75e6eb",
+      "822e4291-92b7-5a38-8900-8f5de5e66d74",
+      "a0665985-5826-54fc-b371-b1668ee5da1b",
+      "30531537-1ebe-5211-8f25-6f0aa33f3db9"
     ]
   },
   "changeNote": "",

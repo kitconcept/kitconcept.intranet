@@ -96,7 +96,7 @@ const frameWidth = async (tableLocator: Locator) =>
 /** How far the scroll container around a table scrolls. */
 const overflowOf = (tableLocator: Locator) =>
   tableLocator
-    .locator('xpath=ancestor::div[contains(@class, "overflow-x-auto")][1]')
+    .locator('xpath=ancestor::div[contains(@class, "block-table__scroll")][1]')
     .evaluate((el) => el.scrollWidth - el.clientWidth);
 
 /** The space left and right of a table's frame in its block. */
@@ -116,8 +116,16 @@ async function marginsOf(tableLocator: Locator) {
 /** How far the scroll container around a table is scrolled. */
 const scrollLeftOf = (tableLocator: Locator) =>
   tableLocator
-    .locator('xpath=ancestor::div[contains(@class, "overflow-x-auto")][1]')
+    .locator('xpath=ancestor::div[contains(@class, "block-table__scroll")][1]')
     .evaluate((el) => el.scrollLeft);
+
+/**
+ * The number of elements in a table's frame and at the end of the page, where
+ * a drag can draw something: its label is one of them.
+ */
+const drawnWith = async (page: Page, tableLocator: Locator) =>
+  (await tableFrameOf(tableLocator).locator('> *').count()) +
+  (await page.locator('body > *').count());
 
 /** Left edge of the text column: the frame of the paragraph `text` (editor). */
 async function textColumnX(page: Page, text: string) {
@@ -172,13 +180,13 @@ test.describe('Wiki tables: resize handle', () => {
     const pointerX = await dragTableWidth(page, editor, 960, {
       beforeRelease: async () => {
         // Live preview: the label and the frame follow the mouse.
-        await expect(page.locator('.wiki-table-resize-label')).toHaveText(
+        await expect(page.locator('.block-table__resize-label')).toHaveText(
           '960px',
         );
         await expect.poll(() => frameWidth(editor)).toBe(960);
       },
     });
-    await expect(page.locator('.wiki-table-resize-label')).toHaveCount(0);
+    await expect(page.locator('.block-table__resize-label')).toHaveCount(0);
     // The handle stayed under the pointer, the frame's left edge stayed at
     // the text column (#826).
     expect(Math.abs((await resizeHandleX(editor)) - pointerX)).toBeLessThan(3);
@@ -205,7 +213,7 @@ test.describe('Wiki tables: resize handle', () => {
     });
     await expect.poll(() => frameWidth(viewTable(page, 0))).toBe(960);
     // The view has no handle.
-    await expect(page.locator('.wiki-table-resize-handle')).toHaveCount(0);
+    await expect(page.locator('.block-table__resize-handle')).toHaveCount(0);
 
     await openInEditor(page, contentPath);
     await expect.poll(() => frameWidth(editorTable(page, 0))).toBe(960);
@@ -220,7 +228,7 @@ test.describe('Wiki tables: resize handle', () => {
     // 4px short of Medium: snaps, the label names the step.
     await dragTableWidth(page, editor, 1036, {
       beforeRelease: async () => {
-        await expect(page.locator('.wiki-table-resize-label')).toHaveText(
+        await expect(page.locator('.block-table__resize-label')).toHaveText(
           'Medium (1040px)',
         );
       },
@@ -245,7 +253,7 @@ test.describe('Wiki tables: resize handle', () => {
     const room = block.x + block.width - 32 - frame.x;
     await dragTableWidth(page, editor, room - 6, {
       beforeRelease: async () => {
-        await expect(page.locator('.wiki-table-resize-label')).toHaveText(
+        await expect(page.locator('.block-table__resize-label')).toHaveText(
           /^Wide \(\d+px\)$/,
         );
       },
@@ -341,13 +349,14 @@ test.describe('Wiki tables: resize handle', () => {
         await expect
           .poll(async () =>
             Number.parseInt(
-              (await page.locator('.wiki-table-resize-label').textContent()) ??
-                '',
+              (await page
+                .locator('.block-table__resize-label')
+                .textContent()) ?? '',
               10,
             ),
           )
           .toBeLessThan(1700);
-        await expect(page.locator('.wiki-table-resize-label')).toHaveText(
+        await expect(page.locator('.block-table__resize-label')).toHaveText(
           /‹‹$/,
         );
       },
@@ -385,7 +394,7 @@ test.describe('Wiki tables: resize handle', () => {
     // label says so (the table's step, not "Full width").
     await dragHandleBy(page, resizeHandle(editor), -3, {
       beforeRelease: async () => {
-        await expect(page.locator('.wiki-table-resize-label')).toHaveText(
+        await expect(page.locator('.block-table__resize-label')).toHaveText(
           /^Wide \(\d+px\)$/,
         );
       },
@@ -487,7 +496,7 @@ test.describe('Wiki tables: resize handle', () => {
       ),
     ).toBeLessThanOrEqual(0);
     const scroller = view.locator(
-      'xpath=ancestor::div[contains(@class, "overflow-x-auto")][1]',
+      'xpath=ancestor::div[contains(@class, "block-table__scroll")][1]',
     );
     expect(
       await scroller.evaluate((el) => el.scrollWidth - el.clientWidth),
@@ -547,11 +556,11 @@ test.describe('Wiki tables: resize handle', () => {
     );
     // The diff renders the newer version's custom width.
     await expect(changedTable().locator('.block-table').last()).toHaveClass(
-      /wiki-table-custom-width/,
+      /block-table--custom-width/,
     );
     await expect(changedTable().locator('.block-table').last()).toHaveAttribute(
       'style',
-      /--wiki-table-width: 1180px/,
+      /--block-table-width: 1180px/,
     );
     // The table starts at the text column in the diff too, inside the
     // change wrapper (its border and padding are compensated).
@@ -573,7 +582,7 @@ test.describe('Wiki tables: resize handle', () => {
       '· Width: 1180px → Wide',
     );
     await expect(changedTable().locator('.block-table').last()).not.toHaveClass(
-      /wiki-table-custom-width/,
+      /block-table--custom-width/,
     );
 
     // The alignment (#836).
@@ -582,7 +591,7 @@ test.describe('Wiki tables: resize handle', () => {
       '· Alignment: Left → Centred',
     );
     await expect(changedTable().locator('.block-table').last()).toHaveClass(
-      /wiki-table-centered/,
+      /block-table--centered/,
     );
     // Centred in the diff, too.
     const [diffLeft, diffRight] = await marginsOf(
@@ -614,7 +623,7 @@ test.describe('Wiki tables: resize handle', () => {
     await expect(resizeHandle(top)).toHaveCount(1);
     await expect(resizeHandle(full)).toHaveCount(1);
     await expect(resizeHandle(nested)).toHaveCount(0);
-    await expect(page.locator('.wiki-table-resize-handle')).toHaveCount(2);
+    await expect(page.locator('.block-table__resize-handle')).toHaveCount(2);
 
     // Plate's column resize handle on the right edge of a column: not in
     // the last column of a top-level table (the table handle is there),
@@ -800,7 +809,7 @@ test.describe('Wiki tables: resize handle', () => {
     await expect(editor).toBeVisible();
     expect(await frameWidth(editor)).toBeLessThan(780);
     await editor.hover();
-    await expect(page.locator('.wiki-table-resize-handle')).toHaveCount(0);
+    await expect(page.locator('.block-table__resize-handle')).toHaveCount(0);
     const tables = await getTables(page);
     expect(tables.map((node) => [node.blockWidth, node.tableWidth])).toEqual([
       ['medium', undefined],
@@ -1024,7 +1033,7 @@ test.describe('Wiki tables: resize handle', () => {
     const block = editor.locator(
       'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " block-table ")][1]',
     );
-    await expect(block).not.toHaveClass(/wiki-table-custom-width/);
+    await expect(block).not.toHaveClass(/block-table--custom-width/);
     await expect.poll(() => frameWidth(editor)).toBe(780);
     expect(await storedWidth(page)).toEqual({
       blockWidth: 'default',
@@ -1043,7 +1052,7 @@ test.describe('Wiki tables: resize handle', () => {
     // 60px into the neighbour: the two share, the table stays a step.
     await dragHandleBy(page, columnBorder(editor, 0), 60, {
       beforeRelease: async () => {
-        await expect(page.locator('.wiki-table-resize-label')).toHaveText(
+        await expect(page.locator('.block-table__resize-label')).toHaveText(
           '320px | 200px',
         );
       },
@@ -1058,7 +1067,7 @@ test.describe('Wiki tables: resize handle', () => {
     // 140px further: the neighbour stops at 120px, the table grows by 60px.
     await dragHandleBy(page, columnBorder(editor, 0), 140, {
       beforeRelease: async () => {
-        await expect(page.locator('.wiki-table-resize-label')).toHaveText(
+        await expect(page.locator('.block-table__resize-label')).toHaveText(
           '460px | 120px · Table 840px',
         );
       },
@@ -1102,7 +1111,7 @@ test.describe('Wiki tables: resize handle', () => {
     // 50px wider: only the last column, the table follows.
     await dragHandleBy(page, columnEdge(first), 50, {
       beforeRelease: async () => {
-        await expect(page.locator('.wiki-table-resize-label')).toHaveText(
+        await expect(page.locator('.block-table__resize-label')).toHaveText(
           '410px · Table 1010px',
         );
       },
@@ -1161,7 +1170,7 @@ test.describe('Wiki tables: resize handle', () => {
     // The frame's right edge at the room; the room from the text column.
     const roomEdge = Math.round(block.x + block.width - 32);
     const room = roomEdge - (await tableFrameOf(editor).boundingBox())!.x;
-    const label = page.locator('.wiki-table-resize-label');
+    const label = page.locator('.block-table__resize-label');
     const labelWidth = async () =>
       Number.parseInt(
         ((await label.textContent()) ?? '').replace(/^.*Table /, ''),
@@ -1172,13 +1181,14 @@ test.describe('Wiki tables: resize handle', () => {
     const box = (await handle.boundingBox())!;
     const y = Math.round(box.y + 20);
     await page.mouse.move(Math.round(box.x + 4), y);
+    const atRest = await drawnWith(page, editor);
     await page.mouse.down();
     await expect(handle).toHaveAttribute('data-resizing', 'true');
     // 40px past the room's edge, then held still: it keeps growing fast.
     await page.mouse.move(roomEdge + 40, y, { steps: 10 });
     // No zones are drawn; the label's arrows show the speed.
     await expect(label).toHaveText(/››$/);
-    await expect(page.locator('.wiki-table-zones')).toHaveCount(0);
+    expect(await drawnWith(page, editor)).toBe(atRest + 1);
     await expect.poll(labelWidth).toBeGreaterThan(room + 200);
     // The frame scrolls to the growing edge; the page never scrolls
     // sideways.
@@ -1226,7 +1236,9 @@ test.describe('Wiki tables: resize handle', () => {
         Math.abs((await cellOf(tableLocator, 0, 0).boundingBox())!.x - x),
       ).toBeLessThanOrEqual(1);
       await tableLocator
-        .locator('xpath=ancestor::div[contains(@class, "overflow-x-auto")][1]')
+        .locator(
+          'xpath=ancestor::div[contains(@class, "block-table__scroll")][1]',
+        )
         .evaluate((el) => {
           el.scrollLeft = el.scrollWidth;
         });
@@ -1344,7 +1356,7 @@ test.describe('Wiki tables: resize handle', () => {
     ]);
     const editor = editorTable(page, 0);
     await expect(editor).toBeVisible();
-    const label = page.locator('.wiki-table-resize-label');
+    const label = page.locator('.block-table__resize-label');
     const border = columnBorder(editor, 0);
     await border.hover();
     const box = (await border.boundingBox())!;
@@ -1521,7 +1533,7 @@ test.describe('Wiki tables: resize handle', () => {
       .boundingBox())!;
     const roomEdge = Math.round(block.x + block.width - 32);
     const room = roomEdge - (await tableFrameOf(editor).boundingBox())!.x;
-    const label = page.locator('.wiki-table-resize-label');
+    const label = page.locator('.block-table__resize-label');
     const labelWidth = async () =>
       Number.parseInt(
         ((await label.textContent()) ?? '').replace(/^.*Table /, ''),
@@ -1582,7 +1594,7 @@ test.describe('Wiki tables: resize handle', () => {
       table(3, { tableWidth: 1800, colSizes: [600, 600, 600] }),
     ]);
     await expect(editorTable(page, 2)).toBeVisible();
-    const label = page.locator('.wiki-table-resize-label');
+    const label = page.locator('.block-table__resize-label');
     const labelWidth = async () => {
       const text = (await label.textContent()) ?? '';
       const match =
@@ -1626,16 +1638,16 @@ test.describe('Wiki tables: resize handle', () => {
         }
       };
       await page.mouse.move(x, y);
+      const atRest = await drawnWith(page, editor);
       await page.mouse.down();
       await expect(handle).toHaveAttribute('data-resizing', 'true');
       await slowly(roomEdge + grabbed);
-      // No step guides are drawn (snapping stays).
-      await expect(page.locator('.wiki-table-guides')).toHaveCount(0);
-      // The table is at the room now; no speed zones are drawn.
+      // The table is at the room now. Only the label is drawn: no step guides
+      // (snapping stays) and no speed zones.
       await expect
         .poll(labelWidth, { message: name })
         .toBeGreaterThanOrEqual(Math.floor(room) - 1);
-      await expect(page.locator('.wiki-table-zones')).toHaveCount(0);
+      expect(await drawnWith(page, editor), name).toBe(atRest + 1);
       // 15px further: past the edge for the column edge and the border,
       // past where it was grabbed for the table's handle (the mockup
       // measures the handle's distance from there).
@@ -1861,7 +1873,7 @@ test.describe('Wiki tables: resize handle', () => {
     await page.mouse.move(x, y);
     await page.mouse.down();
     await page.mouse.move(x + 120, y, { steps: 8 });
-    await expect(page.locator('.wiki-table-resize-label')).toHaveText(
+    await expect(page.locator('.block-table__resize-label')).toHaveText(
       `${Math.round(before.width) + 120}px`,
     );
     const during = (await tableFrameOf(first).boundingBox())!;
@@ -1896,7 +1908,7 @@ test.describe('Wiki tables: resize handle', () => {
     ]);
     const editor = editorTable(page, 0);
     const edge = columnEdge(editor);
-    const label = page.locator('.wiki-table-resize-label');
+    const label = page.locator('.block-table__resize-label');
     await editor.hover();
     await edge.hover();
     const box = (await edge.boundingBox())!;

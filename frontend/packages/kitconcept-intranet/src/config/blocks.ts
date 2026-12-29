@@ -8,16 +8,11 @@ import TableTemplate from '../components/Blocks/Listing/Table/TableTemplate';
 import { tableColumnsSchemaEnhancer } from '../components/Blocks/Listing/Table/schema';
 import { composeSchema } from '@plone/volto/helpers/Extensions';
 import { ContactListStylingSchema } from '../components/Blocks/ContactList/schema';
-import CsvTableEdit from '../components/Blocks/CsvTable/Edit';
-import CsvTableView from '../components/Blocks/CsvTable/View';
-import { CsvTableSchema } from '../components/Blocks/CsvTable/schema';
-import tableSVG from '@plone/volto/icons/table.svg';
 
 declare module '@plone/types' {
   export interface BlocksConfigData {
     rssBlock: BlockConfigBase;
     contactList: BlockConfigBase;
-    csvtable: BlockConfigBase;
   }
 
   export interface BlockConfigBase {
@@ -95,46 +90,6 @@ export default function install(config: ConfigType) {
 
   config.blocks.blocksConfig.contactList.schemaEnhancer =
     ContactListStylingSchema;
-
-  // CSV table: a CSV file inside the intranet shown as a read-only wiki
-  // table. A Plone block inside Wiki Pages only (inserted from the slash
-  // menu, like the wiki image), hence `restricted`.
-  // https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/751
-  config.blocks.blocksConfig.csvtable = {
-    id: 'csvtable',
-    title: 'CSV table',
-    icon: tableSVG,
-    group: 'common',
-    view: CsvTableView,
-    edit: CsvTableEdit,
-    blockSchema: CsvTableSchema,
-    restricted: true,
-    mostUsed: false,
-    sidebarTab: 1,
-    // Required by this package's own `BlockConfigBase` augmentation above.
-    templates: {},
-  };
-
-  // Wiki Page (Plate) tables can leave the text column: "Medium"
-  // (`medium`), "Wide" (`layout`) and "Full width" (`full`), set from the
-  // table cell toolbar; the widths themselves are in
-  // theme/components/_wikiTable.scss. `default`, `layout` and `full` are
-  // the theme's width definitions (`config.blocks.widths`); `medium` is a
-  // table-only step, not in that list, so @plone/plate's block width plugin
-  // sets no inline `--block-width` for it and the stylesheet styles it
-  // through the `slate-blockWidth-medium` class the plugin adds to the
-  // block. The plugin resets any value outside this list. volto-plate
-  // registers every native block with `default` only, and its config runs
-  // before this one.
-  // https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/823
-  // https://gitlab.kitconcept.io/kitconcept/distribution-kitconcept-intranet/-/work_items/825
-  config.blocks.plateBlocksConfig.table = {
-    ...config.blocks.plateBlocksConfig.table,
-    blockWidth: {
-      defaultWidth: 'default',
-      widths: ['default', 'medium', 'layout', 'full'],
-    },
-  };
 
   return config;
 }

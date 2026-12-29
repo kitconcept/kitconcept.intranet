@@ -20,3 +20,7 @@ packages/*
 /playwright/__screenshots__/
 # Wiki baselines: machine specific, taken locally around upgrades
 /acceptance/visual/__screenshots__/
+
+# TEMPORARY: the local @plone/plate and @kitconcept/volto-plate, see
+# scripts/link-local-packages.sh
+/.local-packages/

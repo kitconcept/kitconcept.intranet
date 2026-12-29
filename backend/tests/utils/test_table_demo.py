@@ -222,8 +222,8 @@ class TestWidthsPage:
         assert sum(small["colSizes"]) == 780
 
     def test_medium_and_wide_get_the_columns_a_paste_gives_them(self):
-        """Medium 6-7 columns, Wide 8-9 (wikiTableWidthPlugin.ts, work items
-        823, 825)."""
+        """Medium 6-7 columns, Wide 8-9 (`table-width-plugin.ts` of @plone/plate,
+        work items 823, 825)."""
         medium, wide = (len(t["children"][0]["children"]) for t in self.tables[1:3])
         assert 6 <= medium <= 7
         assert 8 <= wide <= 9

@@ -400,4 +400,38 @@ test.describe('Wiki tables: width, save, view (E)', () => {
     await expect(viewTable(page, 0).locator('tr')).toHaveCount(191);
     expect(errors).toEqual([]);
   });
+
+  test('a stored row with stray text shows its cells only, and the editor repairs it', async ({
+    page,
+  }) => {
+    // Pasted HTML left such rows (`cleanTableRows` in the view,
+    // `WikiTableNormalizePlugin` in the editor).
+    const table = smallTable();
+    table.children![1].children!.push({ text: 'stray' });
+    table.children!.push({ type: 'tr', children: [{ text: '' }] });
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    const { contentPath } = await createWikiPageWithValue(page, {
+      contentId: 'stray-row-text',
+      title: 'Stray row text',
+      value: [paragraph('Before'), table],
+    });
+    await openInView(page, contentPath);
+    await expect(viewTable(page, 0).locator('tr')).toHaveCount(3);
+    await expect(viewTable(page, 0)).not.toContainText('stray');
+    expect(errors).toEqual([]);
+
+    await openInEditor(page, contentPath);
+    await clickCell(page, editorTable(page, 0), 1, 0);
+    await page.keyboard.type('x');
+    await savePage(page, contentPath);
+    const stored = (await getWikiValue(page, contentPath))[2];
+    expect(
+      stored.children!.map((row) => row.children!.map(({ type }) => type)),
+    ).toEqual([
+      ['th', 'th', 'th'],
+      ['td', 'td', 'td'],
+      ['td', 'td', 'td'],
+    ]);
+  });
 });

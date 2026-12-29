@@ -20,6 +20,7 @@ const PIXEL_PNG_BASE64 =
 import { setSelection } from '@platejs/playwright';
 
 import { getValue, nodeText } from '../fixtures/editor';
+import { useInterfaceLanguage } from '../fixtures/language';
 import { openInEditor } from '../fixtures/pages';
 import { savePage, tableFrameOf } from '../fixtures/table';
 import { expectSelectionIn } from '../fixtures/table-editor';
@@ -30,6 +31,7 @@ import {
   getContent,
   getWikiValue,
   patchContent,
+  plateRegion,
   MAIN_REGION,
   PLATE_TYPE,
   TABLES,
@@ -531,16 +533,18 @@ test.describe('Wiki Page history diff', () => {
     // The view has the controls, the diff does not.
     await page.goto(contentPath, { waitUntil: 'networkidle' });
     await expect(
-      page.locator('main button.wiki-table-sort').first(),
+      page.locator('main button.block-table__sort').first(),
     ).toBeVisible();
-    await expect(page.locator('main .wiki-table-filter').first()).toBeVisible();
+    await expect(
+      page.locator('main .block-table__filter').first(),
+    ).toBeVisible();
 
     for (const view of ['split', 'unified'] as const) {
       await openDiff(page, contentPath, 0, 1, view);
       const diff = page.locator(`.plate-diff-${view}`);
       await expect(diff.locator('table').first()).toBeVisible();
-      await expect(diff.locator('button.wiki-table-sort')).toHaveCount(0);
-      await expect(diff.locator('.wiki-table-filter')).toHaveCount(0);
+      await expect(diff.locator('button.block-table__sort')).toHaveCount(0);
+      await expect(diff.locator('.block-table__filter')).toHaveCount(0);
       await expect(diff.locator('th button')).toHaveCount(0);
       // The moved row: removed at the old place, inserted at the new one.
       await expect(
@@ -701,7 +705,61 @@ test.describe('Wiki Page history diff', () => {
 
     await openDiff(page, contentPath, 2, 3, 'split');
     // Left-aligned on the older side, centred on the newer one.
-    await expect(blockOf('left')).not.toHaveClass(/wiki-table-centered/);
-    await expect(blockOf('right')).toHaveClass(/wiki-table-centered/);
+    await expect(blockOf('left')).not.toHaveClass(/block-table--centered/);
+    await expect(blockOf('right')).toHaveClass(/block-table--centered/);
+  });
+
+  test('a callout of an old version shows as ordinary text and is named a callout', async ({
+    page,
+  }) => {
+    // The wiki has no callouts any more (work item 916); versions from before
+    // still hold them.
+    const { contentPath } = await createWikiPageWithValue(page, {
+      contentId: 'old-callout',
+      title: 'Old callout',
+      value: [
+        {
+          id: 'note',
+          type: 'callout',
+          variant: 'info',
+          icon: '💡',
+          children: [{ text: 'Bitte bis Freitag melden.' }],
+        },
+      ],
+    });
+    const { blocks } = await getContent(page, contentPath);
+    const region = plateRegion(blocks)!;
+    await patchContent(page, contentPath, {
+      blocks: {
+        ...blocks,
+        [MAIN_REGION]: {
+          ...region,
+          value: [
+            region.value![0],
+            {
+              id: 'note',
+              type: 'p',
+              children: [{ text: 'Bitte bis Freitag melden.' }],
+            },
+          ],
+        },
+      },
+    });
+
+    await openDiff(page, contentPath, 0, 1, 'split');
+    const diff = page.locator('.plate-diff-split');
+    await expect(diff.getByText('Bitte bis Freitag melden.')).toHaveCount(2);
+    // No callout box, on neither side.
+    await expect(diff.locator('.slate-callout')).toHaveCount(0);
+    await expect(diff.locator('.plate-diff-label').first()).toContainText(
+      'Block type: Callout → Paragraph',
+    );
+
+    // In German.
+    await useInterfaceLanguage(page, 'de');
+    await openDiff(page, contentPath, 0, 1, 'split');
+    await expect(diff.locator('.plate-diff-label').first()).toContainText(
+      'Hinweisbox → Absatz',
+    );
   });
 });

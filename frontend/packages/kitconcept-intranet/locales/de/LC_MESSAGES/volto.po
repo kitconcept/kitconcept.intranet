@@ -17,8 +17,8 @@ msgid "(Default)"
 msgstr "(Standard)"
 
 #. Default: "A CSV file inside the intranet. Pick it with the browse button or paste its address."
-#: components/Blocks/CsvTable/schema
-msgid "A CSV file inside the intranet. Pick it with the browse button or paste its address."
+#: index
+msgid "A CSV file of this site. Pick it with the browse button or paste its address."
 msgstr "Eine CSV-Datei im Intranet. Mit der Durchsuchen-Schaltfläche auswählen oder die Adresse einfügen."
 
 #. Default: "AI Overview"
@@ -86,11 +86,6 @@ msgstr "Beauftragte Person: *"
 msgid "Author"
 msgstr "Autor:innen"
 
-#. Default: "Average"
-#: index
-msgid "Average"
-msgstr "Durchschnitt"
-
 #. Default: "Beta"
 #: components/Header/HeaderSearch
 msgid "Beta"
@@ -106,33 +101,12 @@ msgstr "Vita"
 msgid "Building"
 msgstr "Gebäude"
 
-#. Default: "CSV file"
-#: components/Blocks/CsvTable/schema
-msgid "CSV file"
-msgstr "CSV-Datei"
-
-#. Default: "CSV table"
-#: components/Blocks/CsvTable/schema
-#: index
-msgid "CSV table"
-msgstr "CSV-Tabelle"
-
-#. Default: "Calculation"
-#: index
-msgid "Calculation"
-msgstr "Berechnung"
-
 #. Default: "Cancel"
 #: components/ContentReviewSidebar/DelegateReview
 #: components/ContentReviewSidebar/PostponeReview
 #: components/FeedBackForm/FeedBackForm
 msgid "Cancel"
 msgstr "Abbrechen"
-
-#. Default: "Centre table"
-#: index
-msgid "Centre table"
-msgstr "Tabelle zentrieren"
 
 #. Default: "Change workflow"
 #: components/widgets/ContentTypeWorkflow
@@ -149,20 +123,10 @@ msgstr "Arbeitsablauf ändern?"
 msgid "Changing the workflow updates the state and permissions of all existing items of this type according to the selected state mapping. This cannot be undone automatically."
 msgstr "Beim Ändern des Arbeitsablaufs werden Status und Berechtigungen aller vorhandenen Elemente dieses Typs gemäß der gewählten Statuszuordnung aktualisiert. Dies kann nicht automatisch rückgängig gemacht werden."
 
-#. Default: "Choose a CSV file in the sidebar."
-#: components/Blocks/CsvTable/CsvTable
-msgid "Choose a CSV file in the sidebar."
-msgstr "Wählen Sie eine CSV-Datei in der Seitenleiste."
-
 #. Default: "Choose the new state for existing items in each current state. The change is applied when you save."
 #: components/widgets/ContentTypeWorkflow
 msgid "Choose the new state for existing items in each current state. The change is applied when you save."
 msgstr "Wählen Sie für vorhandene Elemente in jedem aktuellen Status den neuen Status. Die Änderung wird beim Speichern übernommen."
-
-#. Default: "Clear filter"
-#: components/WikiTable/TableViewControls
-msgid "Clear filter"
-msgstr "Filter löschen"
 
 #. Default: "Close search"
 #: components/SearchCloseBar/SearchCloseBar
@@ -258,16 +222,6 @@ msgstr "Tiefe"
 msgid "Document Review"
 msgstr "Review dokumentieren"
 
-#. Default: "Drag to move the column"
-#: components/WikiTable/useTableDragAndDrop
-msgid "Drag to move the column"
-msgstr "Ziehen, um die Spalte zu verschieben"
-
-#. Default: "Drag to move the row"
-#: components/WikiTable/useTableDragAndDrop
-msgid "Drag to move the row"
-msgstr "Ziehen, um die Zeile zu verschieben"
-
 #. Default: "Due"
 #: components/Tasks/Tasks
 msgid "Due"
@@ -345,30 +299,10 @@ msgstr "Feedback an:"
 msgid "File"
 msgstr "Datei"
 
-#. Default: "Filter rows…"
-#: components/WikiTable/TableViewControls
-msgid "Filter rows…"
-msgstr "Zeilen filtern …"
-
-#. Default: "Filter table"
-#: components/WikiTable/TableViewControls
-msgid "Filter table"
-msgstr "Tabelle filtern"
-
 #. Default: "Folder"
 #: components/Header/HeaderSearch
 msgid "Folder"
 msgstr "Ordner"
-
-#. Default: "Footer row"
-#: index
-msgid "Footer row"
-msgstr "Fußzeile"
-
-#. Default: "Full width"
-#: index
-msgid "Full width"
-msgstr "Vollbreite"
 
 #. Default: "Generating answer…"
 #: components/Header/HeaderSearch
@@ -379,11 +313,6 @@ msgstr "Antwort wird erstellt …"
 #: slots/AboutThisContent/AboutThisContent
 msgid "Give feedback on this page"
 msgstr "Feedback zu dieser Seite geben"
-
-#. Default: "Header row"
-#: index
-msgid "Header row"
-msgstr "Kopfzeile"
 
 #. Default: "Home"
 #: components/Header/HeaderBreadcrumbs
@@ -424,11 +353,6 @@ msgstr "Nicht hochgeladene Bilder"
 #: components/Header/HeaderSearch
 msgid "In review"
 msgstr "In Prüfung"
-
-#. Default: "Insert table"
-#: index
-msgid "Insert table"
-msgstr "Tabelle einfügen"
 
 #. Default: "Intranet Portal"
 #: components/Header/HeaderSearch
@@ -506,11 +430,6 @@ msgstr "Benachrichtigungen werden geladen …"
 msgid "Loading tasks"
 msgstr "Aufgaben werden geladen..."
 
-#. Default: "Loading the CSV file…"
-#: components/Blocks/CsvTable/CsvTable
-msgid "Loading the CSV file…"
-msgstr "CSV-Datei wird geladen …"
-
 #. Default: "Location"
 #: components/Blocks/EventMetadata/View
 msgid "Location"
@@ -535,41 +454,6 @@ msgstr "Als geprüft markieren"
 #: components/Notifications/helpers
 msgid "Mark as read"
 msgstr "Als gelesen markieren"
-
-#. Default: "Maximum"
-#: index
-msgid "Maximum"
-msgstr "Maximum"
-
-#. Default: "Medium"
-#: index
-msgid "Medium"
-msgstr "Mittel"
-
-#. Default: "Minimum"
-#: index
-msgid "Minimum"
-msgstr "Minimum"
-
-#. Default: "Move column left"
-#: index
-msgid "Move column left"
-msgstr "Spalte nach links verschieben"
-
-#. Default: "Move column right"
-#: index
-msgid "Move column right"
-msgstr "Spalte nach rechts verschieben"
-
-#. Default: "Move row down"
-#: index
-msgid "Move row down"
-msgstr "Zeile nach unten verschieben"
-
-#. Default: "Move row up"
-#: index
-msgid "Move row up"
-msgstr "Zeile nach oben verschieben"
 
 #. Default: "My tasks"
 #: components/Tasks/Tasks
@@ -646,11 +530,6 @@ msgstr "Keine Auswahl"
 msgid "No workflow"
 msgstr "Kein Arbeitsablauf"
 
-#. Default: "None"
-#: index
-msgid "None"
-msgstr "Keine"
-
 #. Default: "Notification filter"
 #: components/Notifications/helpers
 msgid "Notification filter"
@@ -673,8 +552,8 @@ msgid "Offset"
 msgstr "Offset"
 
 #. Default: "Only CSV files inside the intranet can be shown."
-#: components/Blocks/CsvTable/CsvTable
-msgid "Only CSV files inside the intranet can be shown."
+#: index
+msgid "Only CSV files of this site can be shown."
 msgstr "Es können nur CSV-Dateien aus dem Intranet angezeigt werden."
 
 #. Default: "Only internal e-mail addresses are permitted."
@@ -749,21 +628,6 @@ msgstr "Privat"
 #: components/Header/HeaderSearch
 msgid "Published"
 msgstr "Veröffentlicht"
-
-#. Default: "Resize column"
-#: components/WikiTable/TableWidthDrag
-msgid "Resize column"
-msgstr "Spaltenbreite ändern"
-
-#. Default: "Resize table"
-#: components/WikiTable/TableWidthDrag
-msgid "Resize table"
-msgstr "Tabellenbreite ändern"
-
-#. Default: "Resize the last column"
-#: components/WikiTable/TableWidthDrag
-msgid "Resize the last column"
-msgstr "Breite der letzten Spalte ändern"
 
 #. Default: "Responsibilities"
 #: index
@@ -928,11 +792,6 @@ msgstr "Beim Liken dieses Beitrags ist ein Fehler aufgetreten."
 msgid "Something went wrong while unliking this post."
 msgstr "Beim Entliken dieses Beitrags ist ein Fehler aufgetreten."
 
-#. Default: "Sort by {column}"
-#: components/WikiTable/TableViewControls
-msgid "Sort by {column}"
-msgstr "Nach {column} sortieren"
-
 #. Default: "Sort on"
 #: components/widgets/QuerystringWidget
 msgid "Sort on"
@@ -982,21 +841,11 @@ msgstr "Betreff Seite/URL"
 msgid "Success"
 msgstr "Erfolg"
 
-#. Default: "Sum"
-#: index
-msgid "Sum"
-msgstr "Summe"
-
 #. Default: "Table"
 #: components/Blocks/Listing/Table/TableTemplate
 #: index
 msgid "Table"
 msgstr "Tabelle"
-
-#. Default: "Table {width}"
-#: components/WikiTable/TableWidthDrag
-msgid "Table {width}"
-msgstr "Tabelle {width}"
 
 #. Default: "Task"
 #: components/Tasks/Tasks
@@ -1024,25 +873,10 @@ msgstr "Aufgabenauswahl"
 msgid "Tasks"
 msgstr "Aufgaben"
 
-#. Default: "Text width"
-#: index
-msgid "Text width"
-msgstr "Lesespalte"
-
 #. Default: "The AI answer is currently unavailable. Please try again."
 #: components/Header/HeaderSearch
 msgid "The AI answer is currently unavailable. Please try again."
 msgstr "Die KI-Antwort ist momentan nicht verfügbar. Bitte versuchen Sie es erneut."
-
-#. Default: "The CSV file could not be loaded."
-#: components/Blocks/CsvTable/CsvTable
-msgid "The CSV file could not be loaded."
-msgstr "Die CSV-Datei konnte nicht geladen werden."
-
-#. Default: "The CSV file holds no rows."
-#: components/Blocks/CsvTable/CsvTable
-msgid "The CSV file holds no rows."
-msgstr "Die CSV-Datei enthält keine Zeilen."
 
 #. Default: "The dashboard could not be created."
 #: components/Dashboard/DashboardView
@@ -1063,11 +897,6 @@ msgstr "Das Bild „{name}“ ({size, number} MB) ist größer als {limit, numbe
 #: components/WikiEditor/messages
 msgid "The image “{name}” could not be uploaded."
 msgstr "Das Bild „{name}“ konnte nicht hochgeladen werden."
-
-#. Default: "The table takes the width of the surrounding block"
-#: index
-msgid "The table takes the width of the surrounding block"
-msgstr "Die Tabelle übernimmt die Breite des umgebenden Blocks"
 
 #. Default: "The workflow controls which states items of this type can be in and who can view or edit them in each state. If no workflow is set, the visibility of items of this type is determined by the folder they are in."
 #: components/widgets/ContentTypeWorkflow
@@ -1164,16 +993,6 @@ msgstr "Website"
 #: slots/AboutThisContent/AboutThisContent
 msgid "What is unclear, outdated or missing?"
 msgstr "Was ist unklar, veraltet oder fehlt?"
-
-#. Default: "Wide"
-#: index
-msgid "Wide"
-msgstr "Breit"
-
-#. Default: "Width"
-#: index
-msgid "Width"
-msgstr "Breite"
 
 #. Default: "Workflow"
 #: components/widgets/ContentTypeWorkflow
@@ -1507,320 +1326,10 @@ msgstr "Ungelesen ({count})"
 msgid "oneOpenDiscussion"
 msgstr "1 offener Kommentar im Text"
 
-#. Default: "Added"
-#: components/PlateDiff/messages
-msgid "plateDiff.added"
-msgstr "Hinzugefügt"
-
-#. Default: "Changed"
-#: components/PlateDiff/messages
-msgid "plateDiff.changed"
-msgstr "Geändert"
-
-#. Default: "Link"
-#: components/PlateDiff/messages
-msgid "plateDiff.linkTarget"
-msgstr "Link"
-
-#. Default: "Not in this version"
-#: components/PlateDiff/messages
-msgid "plateDiff.notInThisVersion"
-msgstr "Nicht in dieser Version"
-
-#. Default: "Alignment"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.align"
-msgstr "Ausrichtung"
-
-#. Default: "Alternative text"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.alt"
-msgstr "Alternativtext"
-
-#. Default: "Background colour"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.backgroundColor"
-msgstr "Hintergrundfarbe"
-
-#. Default: "Width"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.blockWidth"
-msgstr "Breite"
-
-#. Default: "Caption"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.caption"
-msgstr "Bildunterschrift"
-
-#. Default: "Checked"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.checked"
-msgstr "Abgehakt"
-
-#. Default: "Column widths"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.colSizes"
-msgstr "Spaltenbreiten"
-
-#. Default: "Text colour"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.color"
-msgstr "Textfarbe"
-
-#. Default: "Link"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.href"
-msgstr "Link"
-
-#. Default: "Icon"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.icon"
-msgstr "Symbol"
-
-#. Default: "Indentation"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.indent"
-msgstr "Einrückung"
-
-#. Default: "Language"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.lang"
-msgstr "Sprache"
-
-#. Default: "Line height"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.lineHeight"
-msgstr "Zeilenhöhe"
-
-#. Default: "List start"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.listStart"
-msgstr "Listenbeginn"
-
-#. Default: "List type"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.listStyleType"
-msgstr "Listentyp"
-
-#. Default: "Block type"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.type"
-msgstr "Blocktyp"
-
-#. Default: "Source"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.url"
-msgstr "Quelle"
-
-#. Default: "Variant"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.variant"
-msgstr "Variante"
-
-#. Default: "Size"
-#: components/PlateDiff/messages
-msgid "plateDiff.prop.width"
-msgstr "Größe"
-
-#. Default: "Removed"
-#: components/PlateDiff/messages
-msgid "plateDiff.removed"
-msgstr "Entfernt"
-
-#. Default: "Removed in this version"
-#: components/PlateDiff/messages
-msgid "plateDiff.removedInThisVersion"
-msgstr "In dieser Version entfernt"
-
-#. Default: "Centred"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.align.center"
-msgstr "Zentriert"
-
-#. Default: "Justified"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.align.justify"
-msgstr "Blocksatz"
-
-#. Default: "Left"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.align.left"
-msgstr "Links"
-
-#. Default: "Right"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.align.right"
-msgstr "Rechts"
-
-#. Default: "Standard"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.blockWidth.default"
-msgstr "Standard"
-
-#. Default: "Full width"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.blockWidth.full"
-msgstr "Volle Breite"
-
-#. Default: "Wide"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.blockWidth.layout"
-msgstr "Breit"
-
-#. Default: "Medium"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.blockWidth.medium"
-msgstr "Mittel"
-
-#. Default: "Narrow"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.blockWidth.narrow"
-msgstr "Schmal"
-
-#. Default: "Wide"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.blockWidth.wide"
-msgstr "Breit"
-
-#. Default: "{sizes} px"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.colSizes"
-msgstr "{sizes} px"
-
-#. Default: "Bulleted list"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.list.bulleted"
-msgstr "Aufzählung"
-
-#. Default: "Numbered list"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.list.numbered"
-msgstr "Nummerierte Liste"
-
-#. Default: "To-do list"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.list.todo"
-msgstr "Aufgabenliste"
-
-#. Default: "no"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.no"
-msgstr "nein"
-
-#. Default: "not set"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.notSet"
-msgstr "nicht gesetzt"
-
-#. Default: "Large"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.size.l"
-msgstr "Groß"
-
-#. Default: "Medium"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.size.m"
-msgstr "Mittel"
-
-#. Default: "Small"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.size.s"
-msgstr "Klein"
-
-#. Default: "Quote"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.blockquote"
-msgstr "Zitat"
-
-#. Default: "Code"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.code_block"
-msgstr "Code"
-
-#. Default: "Heading 1"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.h1"
-msgstr "Überschrift 1"
-
-#. Default: "Heading 2"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.h2"
-msgstr "Überschrift 2"
-
-#. Default: "Heading 3"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.h3"
-msgstr "Überschrift 3"
-
-#. Default: "Heading 4"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.h4"
-msgstr "Überschrift 4"
-
-#. Default: "Heading 5"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.h5"
-msgstr "Überschrift 5"
-
-#. Default: "Heading 6"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.h6"
-msgstr "Überschrift 6"
-
-#. Default: "Divider"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.hr"
-msgstr "Trennlinie"
-
-#. Default: "Image"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.img"
-msgstr "Bild"
-
-#. Default: "Paragraph"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.p"
-msgstr "Absatz"
-
-#. Default: "Table"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.table"
-msgstr "Tabelle"
-
-#. Default: "Toggle"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.type.toggle"
-msgstr "Aufklappbereich"
-
-#. Default: "Error"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.variant.error"
-msgstr "Fehler"
-
-#. Default: "Info"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.variant.info"
-msgstr "Info"
-
-#. Default: "Note"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.variant.note"
-msgstr "Notiz"
-
-#. Default: "Success"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.variant.success"
-msgstr "Erfolg"
-
-#. Default: "Warning"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.variant.warning"
-msgstr "Warnung"
-
-#. Default: "yes"
-#: components/PlateDiff/messages
-msgid "plateDiff.value.yes"
-msgstr "ja"
+#. Default: "Centre table"
+#: index
+msgid "plate.table.centerTable"
+msgstr "Tabelle zentrieren"
 
 #. Default: "If you wish, you can leave a comment here, for example, the reason for the postponement."
 #: components/ContentReviewSidebar/PostponeReview
@@ -1885,8 +1394,3 @@ msgstr "{done} von {total} fertig."
 #: components/WikiEditor/messages
 msgid "{done} of {total} done. Please wait before saving."
 msgstr "{done} von {total} fertig. Bitte warten Sie mit dem Speichern."
-
-#. Default: "{shown} of {total} rows"
-#: components/WikiTable/TableViewControls
-msgid "{shown} of {total} rows"
-msgstr "{shown} von {total} Zeilen"

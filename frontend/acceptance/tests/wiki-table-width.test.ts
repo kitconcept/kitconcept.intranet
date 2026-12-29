@@ -117,10 +117,10 @@ const csv = (cols: number) =>
     )
     .join('\n');
 
-/** The scroll container around a table (Plate's `overflow-x-auto`). */
+/** The scroll container around a table (`block-table__scroll`). */
 function scrollerOf(tableLocator: Locator) {
   return tableLocator.locator(
-    'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " overflow-x-auto ")][1]',
+    'xpath=ancestor::div[contains(concat(" ", normalize-space(@class), " "), " block-table__scroll ")][1]',
   );
 }
 
@@ -358,13 +358,13 @@ test.describe('Wiki tables: width', () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await openPage(page, 'panels', [paragraph('Intro'), table(8)]);
-    const toolbar = page.locator('.wiki-table-toolbar');
+    const toolbar = page.locator('.block-table__toolbar');
     // Volto's sidebar trigger ("Shrink sidebar" / "Expand sidebar").
     const sidebarToggle = page.locator('#sidebar button.trigger');
     const edges = () =>
       page.evaluate(() => {
         const box = (el: Element | null) => el?.getBoundingClientRect();
-        const toolbar = box(document.querySelector('.wiki-table-toolbar'));
+        const toolbar = box(document.querySelector('.block-table__toolbar'));
         const sidebar = box(
           document.querySelector('#sidebar .sidebar-container'),
         );

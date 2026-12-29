@@ -127,15 +127,25 @@ function withBlocks(blocks: Blocks, blocksLayout: Blocks) {
   });
 }
 
-/** Creates one of the two table demo pages (published). */
-export async function createTablePage(page: Page, id: TablePageId) {
+/**
+ * Creates one of the two table demo pages (published). `modifyBlocks` gives
+ * the page other blocks than the demo has, such as other number notation.
+ */
+export async function createTablePage(
+  page: Page,
+  id: TablePageId,
+  modifyBlocks: (blocks: Blocks) => Blocks = (blocks) => blocks,
+) {
   const fixture = tableFixtures.find((item) => item.id === id);
   if (!fixture) throw new Error(`No table fixture ${id}`);
   const { contentPath } = await createWikiPage(page, {
     contentId: fixture.id,
     contentTitle: fixture.title,
     transition: 'publish',
-    bodyModifier: withBlocks(fixture.blocks, fixture.blocks_layout),
+    bodyModifier: withBlocks(
+      modifyBlocks(fixture.blocks),
+      fixture.blocks_layout,
+    ),
   });
   return { contentPath, title: fixture.title };
 }

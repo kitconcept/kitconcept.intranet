@@ -31,6 +31,9 @@ overrides:
   '@kitconcept/volto-keywordmanager': 'workspace:*'
   '@plone/registry': 'workspace:*'
   react-aria-components: 'catalog:'
+  # TEMPORARY: see scripts/link-local-packages.sh
+  '@plone/plate': 'file:.local-packages/plone-plate'
+  '@kitconcept/volto-plate': 'file:.local-packages/volto-plate'
 
 allowBuilds:
   cypress: false
